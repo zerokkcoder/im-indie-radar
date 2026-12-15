@@ -1,0 +1,38 @@
+name: Daily AI Indie Radar
+
+on:
+  schedule:
+    - cron: '0 0 * * *'  # 每天 UTC 00:00（北京时间 08:00）自动运行
+  workflow_dispatch:       # 支持在 GitHub 页面手动一键触发测试
+
+permissions:
+  contents: write
+
+jobs:
+  run-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Radar Pipeline
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: python main.py
+
+      - name: Commit and push daily report & DB
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "AI Radar Bot"
+          git add data/ output/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update daily radar report" && git push)
