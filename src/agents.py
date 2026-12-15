@@ -2,7 +2,7 @@ import json
 import os
 import time
 from openai import OpenAI
-from src.prompts import AGENT_A_BATCH_SYSTEM, AGENT_B_ANALYST_SYSTEM
+from src.prompts import AGENT_A_BATCH_SYSTEM, AGENT_B_ANALYST_SYSTEM, AGENT_C_SOCIAL_SYSTEM
 
 
 def get_client() -> OpenAI:
@@ -84,3 +84,28 @@ def generate_deep_dive(title: str, url: str, full_context: str) -> str:
         temperature=0.5,
         json_mode=False,
     )
+
+def generate_social_posts(daily_report_md: str) -> dict[str, str]:
+    """Agent C: 将每日技术简报一键改写为公众号长文 + X Thread 推文串"""
+    raw_output = _call_with_fallback(
+        messages=[
+            {"role": "system", "content": AGENT_C_SOCIAL_SYSTEM},
+            {"role": "user", "content": f"以下是今日技术简报内容：\n\n{daily_report_md}"},
+        ],
+        temperature=0.65,
+        json_mode=False,
+    )
+
+    wechat_post = ""
+    x_thread = ""
+
+    if "===WECHAT_START===" in raw_output and "===WECHAT_END===" in raw_output:
+        wechat_post = raw_output.split("===WECHAT_START===")[1].split("===WECHAT_END===")[0].strip()
+
+    if "===X_THREAD_START===" in raw_output and "===X_THREAD_END===" in raw_output:
+        x_thread = raw_output.split("===X_THREAD_START===")[1].split("===X_THREAD_END===")[0].strip()
+
+    return {
+        "wechat": wechat_post or raw_output,
+        "x_thread": x_thread,
+    }

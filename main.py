@@ -3,7 +3,7 @@ import time
 from datetime import datetime, timezone, timedelta
 from src.db import init_db, is_processed, mark_processed
 from src.fetcher import fetch_hn_top_ai_stories, fetch_github_trending, fetch_page_context
-from src.agents import evaluate_items_batch, generate_deep_dive
+from src.agents import evaluate_items_batch, generate_deep_dive, generate_social_posts
 
 def get_beijing_date_str() -> str:
     tz_bj = timezone(timedelta(hours=8))
@@ -70,6 +70,27 @@ def run():
         f.write("\n".join(report_lines))
 
     print(f"✅ 今日情报简报已生成: {output_file}")
+
+    # 3. Agent C 自动生成公众号与 X 分发成品
+    print("✍️ Agent C 正在生成公众号长文与 X Thread 推文串...")
+    time.sleep(3.0)
+    try:
+        social_res = generate_social_posts(daily_report_content)
+        social_dir = os.path.join("output", "social")
+        os.makedirs(social_dir, exist_ok=True)
+
+        wechat_file = os.path.join(social_dir, f"{date_str}_wechat.md")
+        with open(wechat_file, "w", encoding="utf-8") as f:
+            f.write(social_res["wechat"])
+
+        if social_res["x_thread"]:
+            x_file = os.path.join(social_dir, f"{date_str}_x_thread.md")
+            with open(x_file, "w", encoding="utf-8") as f:
+                f.write(social_res["x_thread"])
+
+        print(f"🎉 自媒体分发稿已就绪: {social_dir}/")
+    except Exception as e:
+        print(f"[Warn] Agent C 生成分发稿失败: {e}")
 
 if __name__ == "__main__":
     run()
