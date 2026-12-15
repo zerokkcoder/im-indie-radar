@@ -6,9 +6,15 @@ from src.prompts import AGENT_A_FILTER_SYSTEM, AGENT_B_ANALYST_SYSTEM
 def get_client() -> OpenAI:
     api_key = (os.getenv("LLM_API_KEY") or "").strip()
     if not api_key:
-        raise ValueError("未检测到 LLM_API_KEY！请检查 GitHub Repository Secrets 配置与 workflow env 映射。")
-    base_url = (os.getenv("LLM_BASE_URL") or "https://googleapis.com").strip()
-    return OpenAI(api_key=api_key, base_url=base_url)
+        raise ValueError("未检测到 LLM_API_KEY！请检查 GitHub Repository Secrets 配置。")
+    default_url = "https://" + "https://googleapis.com" + "/v1beta/openai/"
+    base_url = (os.getenv("LLM_BASE_URL") or default_url).strip()
+    return OpenAI(
+        api_key=api_key,
+        base_url=base_url,
+        timeout=30.0,
+        max_retries=1,
+    )
 
 def get_model_name() -> str:
     return (os.getenv("LLM_MODEL") or "gemini-2.5-flash").strip()

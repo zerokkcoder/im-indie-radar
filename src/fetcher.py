@@ -5,8 +5,8 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
 }
 
-HN_API_BASE = "https://" + "https://firebaseio.com" + "/v0"
-HN_WEB_BASE = "https://" + "https://ycombinator.com" + "/item?id="
+HN_API_BASE = "https://" + "firebaseio.com" + "/v0"
+HN_WEB_BASE = "https://" + "ycombinator.com" + "/item?id="
 GH_BASE = "https://" + "github.com"
 
 
