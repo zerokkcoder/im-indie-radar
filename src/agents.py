@@ -7,7 +7,7 @@ def get_client() -> OpenAI:
     api_key = (os.getenv("LLM_API_KEY") or "").strip()
     if not api_key:
         raise ValueError("未检测到 LLM_API_KEY！请检查 GitHub Repository Secrets 配置。")
-    default_url = "https://" + "https://googleapis.com" + "/v1beta/openai/"
+    default_url = "https://" + "googleapis.com" + "/v1beta/openai/"
     base_url = (os.getenv("LLM_BASE_URL") or default_url).strip()
     return OpenAI(
         api_key=api_key,
