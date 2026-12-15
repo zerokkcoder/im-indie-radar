@@ -1,3 +1,4 @@
+import re
 import httpx
 from bs4 import BeautifulSoup
 
@@ -9,10 +10,13 @@ HN_HOST = "hacker-news" + "." + "firebaseio" + "." + "com"
 HN_WEB = "news" + "." + "ycombinator" + "." + "com"
 GH_HOST = "github" + "." + "com"
 
+# 使用 \b 单词边界正则，避免 Hawaiian、campaign、raid 等词被误匹配
+HN_PATTERN = re.compile(r"\b(ai|llm|agent|mcp|open[- ]source|indie|saas|gpt|claude|rag|workflow)\b", re.I)
+GH_PATTERN = re.compile(r"\b(ai|llm|agent|mcp|rag|gpt|claude|model|automation|crawler|bot)\b", re.I)
+
 
 def fetch_hn_top_ai_stories(limit: int = 30) -> list[dict]:
-    """抓取 Hacker News 热门帖并关键词初筛"""
-    keywords = ("ai", "llm", "agent", "mcp", "open source", "indie", "saas", "gpt", "claude", "rag", "workflow")
+    """抓取 Hacker News 热门帖并正则精准初筛"""
     results = []
     api_base = f"https://{HN_HOST}/v0"
     try:
@@ -22,8 +26,7 @@ def fetch_hn_top_ai_stories(limit: int = 30) -> list[dict]:
                 item = client.get(f"{api_base}/item/{item_id}.json").json()
                 if not item or "title" not in item:
                     continue
-                title_lower = item["title"].lower()
-                if any(k in title_lower for k in keywords):
+                if HN_PATTERN.search(item["title"]):
                     results.append({
                         "id": f"hn_{item_id}",
                         "source": "Hacker News",
@@ -37,8 +40,7 @@ def fetch_hn_top_ai_stories(limit: int = 30) -> list[dict]:
 
 
 def fetch_github_trending() -> list[dict]:
-    """抓取 GitHub 每日 Trending 榜单并筛选 AI/独立开发相关项目"""
-    keywords = ("ai", "llm", "agent", "mcp", "rag", "gpt", "claude", "model", "automation", "crawler", "bot")
+    """抓取 GitHub 每日 Trending 榜单并正则精准筛选 AI/独立开发相关项目"""
     results = []
     try:
         with httpx.Client(timeout=10.0, headers=HEADERS) as client:
@@ -51,8 +53,7 @@ def fetch_github_trending() -> list[dict]:
                 repo_path = h2["href"].strip("/")
                 desc_tag = article.select_one("p")
                 desc = desc_tag.get_text(strip=True) if desc_tag else ""
-                combined = f"{repo_path} {desc}".lower()
-                if any(k in combined for k in keywords):
+                if GH_PATTERN.search(f"{repo_path} {desc}"):
                     results.append({
                         "id": f"gh_{repo_path}",
                         "source": "GitHub Trending",
