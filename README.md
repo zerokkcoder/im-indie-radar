@@ -26,6 +26,25 @@
 
 ---
 
+## 📱 实际运行效果（飞书直推 + 莫奈黄公众号工作台）
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/feishu_demo.png" alt="飞书每日情报卡片实拍" width="280" style="border-radius: 12px;" />
+      <br />
+      <sub><b>1. 飞书交互式卡片直达推送</b><br />备选标题 + X 推文串 + 工作台跳转按钮</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/wechat_workbench.png" alt="莫奈黄公众号排版工作台" width="280" style="border-radius: 12px;" />
+      <br />
+      <sub><b>2. 莫奈黄公众号发布工作台</b><br />标题单点复制 + 适配深色模式富文本一键复制</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 🏗️ 多 Agent 漏斗系统架构
 
 ```text

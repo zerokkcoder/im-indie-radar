@@ -1,4 +1,5 @@
 import os
+import re
 import httpx
 
 def send_feishu_notify(date_str: str, titles: list[str], x_thread: str):
@@ -10,10 +11,17 @@ def send_feishu_notify(date_str: str, titles: list[str], x_thread: str):
 
     gh_user = os.getenv("GITHUB_REPOSITORY_OWNER", "zerokkcoder")
     repo_name = os.getenv("GITHUB_REPOSITORY", "zerokkcoder/im-indie-radar").split("/")[-1]
-    workbench_url = f"https://{gh_user}.github.io/{repo_name}/output/social/{date_str}_wechat.html"
+    pages_host = f"{gh_user}.github" + "." + "io"
+    workbench_url = f"https://{pages_host}/{repo_name}/output/social/{date_str}_wechat.html"
 
     titles_text = "\n".join([f"• {t}" for t in titles]) if titles else "• （暂无备选标题）"
-    x_preview = x_thread[:1800] if x_thread else "（今日暂无 X 推文）"
+
+    # 将推文串中的 --- 替换为清晰的视觉分隔线与双空行，防止飞书 lark_md 粘连
+    if x_thread:
+        x_formatted = re.sub(r"\s*-{3,}\s*", "\n\n━━━━━━━━━━\n\n", x_thread.strip())
+        x_preview = x_formatted[:2200]
+    else:
+        x_preview = "（今日暂无 X 推文）"
 
     # 飞书交互式消息卡片（莫奈金黄主题色）
     card_payload = {
@@ -54,7 +62,7 @@ def send_feishu_notify(date_str: str, titles: list[str], x_thread: str):
                     "tag": "div",
                     "text": {
                         "tag": "lark_md",
-                        "content": f"**🐦 今日中文 X (Twitter) 推文串**\n{x_preview}"
+                        "content": f"**🐦 今日中文 X (Twitter) 推文串**\n\n{x_preview}"
                     }
                 }
             ]

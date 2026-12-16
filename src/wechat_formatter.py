@@ -96,9 +96,9 @@ def convert_md_to_wechat_html(md_text: str, titles: list[str] | None = None) -> 
 {titles_panel}
 
 <div style="max-width:650px; margin:0 auto; background:#FFFFFF; border:1px solid #EAE2D0; border-radius:12px; padding:16px 20px 26px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
-    <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #F0E6CE; padding-bottom:12px; margin-bottom:18px;">
-        <span style="font-size:13px; font-weight:bold; color:#7A5210;">📄 公众号正文预览（已适配深色模式）</span>
-        <button id="copy-body-btn" onclick="copyRichBody(this)" style="background:#D49B2A; color:#FFFFFF; border:none; border-radius:6px; padding:7px 14px; font-size:13px; font-weight:bold; cursor:pointer;">✨ 一键复制公众号正文</button>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid #F0E6CE; padding-bottom:12px; margin-bottom:18px;">
+        <span style="font-size:13px; font-weight:bold; color:#7A5210;">📄 正文预览（适配深色模式）</span>
+        <button id="copy-body-btn" onclick="copyRichBody(this)" style="flex-shrink:0; white-space:nowrap; background:#D49B2A; color:#FFFFFF; border:none; border-radius:6px; padding:7px 14px; font-size:13px; font-weight:bold; cursor:pointer;">✨ 一键复制正文</button>
     </div>
 
     <section id="wechat-article-body" style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
@@ -133,7 +133,7 @@ function copyRichBody(btn) {{
         document.execCommand('copy');
         selection.removeAllRanges();
         const orig = btn.innerText;
-        btn.innerText = '已复制富文本，去公众号粘贴吧 ✓';
+        btn.innerText = '已复制，去粘贴 ✓';
         btn.style.background = '#2E7D32';
         setTimeout(() => {{
             btn.innerText = orig;
