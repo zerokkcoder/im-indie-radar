@@ -12,15 +12,15 @@
         <div style="font-size:13px; font-weight:bold; color:#7A5210; margin-bottom:10px;">📌 备选爆款标题（点击右侧直接复制纯文本）</div>
         
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
-            <span id="title-text-1" style="font-size:14px; color:#3B3427; font-weight:500;">不买显卡，笔记本也能跑百B模型</span>
+            <span id="title-text-1" style="font-size:14px; color:#3B3427; font-weight:500;">不碰模型，语音中间件也能收费</span>
             <button onclick="copyPlainText('title-text-1', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
-            <span id="title-text-2" style="font-size:14px; color:#3B3427; font-weight:500;">给客户本地部署AI，硬件报价能省掉</span>
+            <span id="title-text-2" style="font-size:14px; color:#3B3427; font-weight:500;">一个MCP接完公司数据，怎么卖</span>
             <button onclick="copyPlainText('title-text-2', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
-            <span id="title-text-3" style="font-size:14px; color:#3B3427; font-weight:500;">别做框架做交付，AI机器人更赚钱</span>
+            <span id="title-text-3" style="font-size:14px; color:#3B3427; font-weight:500;">给Agent配邮箱，这门小生意挺野</span>
             <button onclick="copyPlainText('title-text-3', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
         </div>
     </div>
@@ -33,37 +33,37 @@
     </div>
 
     <section id="wechat-article-body" style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">今天扫了 32 条动态，挑出 5 个跟“少买卡、少造轮子、先把私活跑通”沾边的项目。有几个思路挺野，尤其是把 SSD 当显存那套调度，个人开发者真能拿来接单。</p>
-<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">1. 三级缓存跑百B模型</h3>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">magnitude 干的事很直接：显存放常驻层和高频专家，内存放次高频，NVMe SSD 兜底剩下的。每个 token 只激活约 5% 的专家，它提前预测下一秒要用哪些专家，从 SSD 预取到内存再到显存，把磁盘随机读变成流水线预读。说实话，这套 prefetch 调度器比模型本身更值得抄。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">下载模型时按你的芯片现编 kernel，还自动配一个草稿模型做 speculative decoding，小模型猜、大模型验。弹性 KV 显存加共享 prefix cache，明显是冲着多 Agent 并发去的，几个人用同一套系统提示词，前缀只算一次。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">变现上最直接的是私有化交付：以前你说“至少一张 4090”，现在可以说“你这台现成的笔记本就行”，硬件报价直接从单子里摘掉，卖的就是部署和调优。纯 CPU 虽然慢，做合同抽字段、工单分类、日报摘要这种离线批处理完全够用。它的“热温冷分层 + 提前预取”思路也别只拿来跑模型，做 RAG 向量分片、做热点 prompt 缓存，同样成立。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">上手门槛中等。桌面版一键装，但真想跑得动，显存至少要装得下当前激活的专家，NVMe 和大内存的 Apple Silicon 会舒服很多。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">项目地址：https://github.com/magnitudedev/magnitude</p>
-<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">2. 记忆层当数据管道</h3>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">hindsight 把 Agent 记忆拆成 retain / recall / reflect 三条独立通路。retain 切片入库，recall 负责检索，reflect 走后台异步任务，把零散记忆压成 observations、mental models 和 decision models。翻译成人话：用“离线 ETL + 在线查询”替掉每次请求现场拼上下文的 RAG，省 token 也省延迟。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">它还定义了 bank 记忆库隔离多租户，一条 docker run 同时起 API 和 UI，数据落在嵌入式 Postgres 里，25 个 LLM 后端随便切，甚至能拿 ChatGPT Plus 或 Claude Code 的订阅当推理后端。对一个 MIT 项目来说，helm、Grafana 面板、系统级评测都齐了，工程完整度很少见。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">别急着做通用记忆 App，那个赛道已经很卷。钱在垂直业务语义里：客服工单里客户反复投诉的真实原因、法律咨询里用户诉求的变化链、教培陪练的学习薄弱点，这些 reflect 规则和 observation 模板才是你能收年费的部分。一个 bank 一个客户，Docker 加内网 Ollama 交付，绕开数据出境和 API 账单两个阻力，比 C 端订阅更容易起量。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">门槛低，一条命令能跑；但“跑起来”和“真的变聪明”是两件事，后者靠你怎么设计记忆粒度和 reflect 策略，没有标准答案。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">项目地址：https://github.com/hindsightai/hindsight</p>
-<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">3. 老显卡一键跑本地模型</h3>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Strata 的安装器只负责搬文件，首次启动时检测显卡型号，再按需拉 CUDA、ROCm、Metal 对应引擎。产品外壳和推理后端彻底解耦，这个做法很容易复刻。模型包按内存命名，SQ-64、SQ-96 这种数字直接代表需要多少 RAM，底层对齐 Unsloth、ISTA-DASLab 已有的 GGUF 量化，项目本身不用从头训练。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">它用 MoE 稀疏激活加低比特量化，35B 总参数但 A3B 激活，把门槛压到 4 GiB 显存；strata connect 一键注入 OpenAI 和 Anthropic 兼容端点，现有编程 Agent 不用改代码就能连。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">能做的生意挺清楚：先做一个“输入显存和内存，输出能跑哪些模型、大概多快”的选型工具站，纯前端零成本，导流卖部署服务；或者直接做私有化部署中介，把 Strata 和一键脚本包成“一次性部署 + 年度维护”，客户就是数据不能出内网的中小团队。兼容层本身也是商机，上面套一层本地网关，简单任务走本地小模型，复杂任务转云端。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">门槛低，桌面端装上点一下就行；但手动微调量化档位、排查 AMD 实验性分支时，会升到中等。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">项目地址：https://github.com/Niko1221/Strata</p>
-<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">4. 渠道适配器不重写业务</h3>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">LangBot 最值得抄的是结构：一个 Python 核心，外层每个 IM 平台一个适配器。新增渠道时只实现收消息、发消息、鉴权、消息格式转换几个接口，业务逻辑一行不动。个人开发者常见的做法是把 QQ 逻辑写死在 main.py 里，换个平台就重写，这毛病值得改。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">它自己不实现模型，只负责接入和调度：Dify、n8n、Langflow、Coze 当外部工作流引擎，本地模型走 Ollama 或 SiliconFlow，自带可视化画布和插件市场。省算力的关键在于分层：小模型或规则做路由和摘要，最后生成答案时才调大模型。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">框架已经开源，赚的是行业内容和交付的钱。律所、财税、跨境电商的私域客服机器人，产品手册和报价表灌进知识库，接到企业微信客服或公众号，按年收费几千到几万，成本基本只有 API 费和服务器。另一个路子是把能力做成插件上架，发票识别、订单查询、工单回填，平台内商品目前竞争度远低于独立 SaaS。做代部署也行，但它涉及国内渠道审核和封号风险，合同里一定写清账号资质和运营合规归客户，或者优先走企业微信这类正规接口。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">门槛低，一行命令或桌面安装包，不用配 Python 和 Docker；但要做到成本可控、合规上生产，得有中等理解，建议先跑通一个渠道再铺开。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">项目地址：https://github.com/langbot-app/LangBot</p>
-<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">5. 数据包成MCP卖订阅</h3>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">World Monitor 把地缘政治、航运要道、金融市场、国家风险的 OSINT 数据汇成一张实时地图，同一个仓库里同时有 Web 看板、REST API 和 MCP Server，还带 claude-plugin、gemini-extension 和 Zapier 集成。数据采集一次，网页、API、AI 工具三头都能用。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">它把高频实时抓取和低频批量快照拆成两条流水线：定时任务先把静态快照写进 Convex 并落盘，前端和 API 只读缓存。不追秒级刷新，分钟级增量加 CDN 缓存就够了，这是零显卡跑实时监控的关键。商业模式也值得看：AGPL-3.0 开源，自托管免费，付费墙只卡 AI 分析层、定时摘要和 MCP 调用额度。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">别先做 Dashboard，优先做 MCP Server。把垂直数据包成 AI 能调用的工具，港口拥堵、集装箱运价、某国制裁名单、跨境合规，挂到 Claude、Cursor、Gemini 的插件市场，按调用量或订阅收费，开发成本一两天，边际成本接近零。覆盖全球的看板你只取一个截面做深，外贸物流公司要的是“某条航线本周风险和延误预测”，这钱比通用地缘看板好收。还可以用它的 API 或自建 cron，每天自动生成风险日报、航运周报，推到 Telegram、公众号、Newsletter，先攒订阅再卖数据库。自托管卖给金融、外贸、律所也行，但注意 AGPL 的网络条款，修改后分发和直接托管 SaaS 都要评估开源义务。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">门槛中等，自建整套看板要懂多源聚合和 Docker；只复用 REST API 或只做一个单点 MCP Server，门槛能降到低。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">项目地址：https://github.com/koala73/worldmonitor</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">今天扫了一圈项目，挑出5个值得盯的。共同点很一致：都不需要自己训模型，拼的是场景、工程细节和分发。对没显卡的个人开发者挺友好，别急着做平台，先做配件。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">1. 语音清洗中间件</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">语音Agent效果不好，很多时候不是ASR不行，是输入太脏。Krisp这条API在音频入口做清洗：10ms帧流式去噪，CPU跑，延迟几十毫秒；裸PCM进、干净PCM出，不改上游ASR/LLM调用。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">这个“音频中间件”的定位很聪明，接近零侵入。独立开发者别自研模型，用RNNoise、DeepFilterNet、Silero VAD和SpeexDSP搭流水线，笔记本CPU就能跑出60–80分效果。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">变现别卖算法，卖结果。呼叫中心质检、医疗口述、保险工单语音录入，客户买的是词错率下降和复核工时减少，按通话分钟收费最好解释。卖插件比卖云服务好起步，OBS滤镜、剪映修复插件、会议机器人降噪Bot都能试。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">给LiveKit、Pipecat、Twilio做降噪中间件，按并发或分钟收费，也是条路。壁垒最后会落在场景指标：强回声会议室、方言口音，以及“纯端侧、音频不出设备”的合规卖点。门槛中等，难在跨平台真机管线。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">2. 一个MCP接全部</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Nekt想让Agent只用一个MCP入口，就拿到文档、工单、代码库、聊天记录里的上下文。对外只暴露search/fetch/remember，对内适配Notion、Slack、Jira这些数据源。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">工具数从N×M降到常数级，省token，也少让Agent选错工具。它不原样透传，而是先索引、分块、检索，按需回片段。模型换谁都能跑，难的是在正确时间给出正确的那300字。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">别做通用平台，会和官方MCP生态撞车。切口要垂直：跨境电商的SKU、物流、客服话术库，律所卷宗，SaaS工单和合同。卖连接器比卖平台更容易验证，按连接器数量或席位订阅。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">零显卡完全可行，检索用BM25或SQLite FTS5，需要语义再调embedding API，一台2C4G机器能跑。门槛中等，难在多数据源适配、权限隔离和检索质量调优。内容选题“如何用一个MCP把团队知识接进Claude”性价比很高。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">3. 学术研究代理API</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">SciSpace API把查文献、读全文、提炼结论、带引用输出，封装成一次API调用。对外是自然语言任务入口，内部编排检索、抓开放获取PDF、解析、综合，再带引用返回。接入方不用自己维护agent循环和工具调用。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">值得学的是结果结构：答案、citation锚点、原文片段一起返回，不是只给一段流畅文本。学术和B端场景要的是可核验。算力也能省：检索和生成分开计费，PDF先用规则切段，长文先抽取再合成。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">独立开发者可以拿它当能力组件，做垂直外壳：临床指南或药品文献监控、专利与竞品技术情报周报、标书技术论证引用库、跨境电商合规法规追踪。这些客户有预算，且很在意引用真假。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">最容易起量的是插件：Zotero、Obsidian、Notion、Word里放一个“选中主题→自动综述+参考文献表”，订阅加超量按次。也能自己复刻，OpenAlex、Crossref、Europe PMC检索免费，Unpaywall拿OA全文，MinerU或PyMuPDF解析，小模型做抽取。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">风险提前说清：不做论文代写，注意出版商PDF条款，强制返回原文片段做幻觉兜底。门槛低，一次HTTP调用，难在选垂直场景和成本合规边界。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">4. 给Agent配个邮箱</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">postmote给Agent一个专属邮箱，让收发邮件变成标准输入输出：收验证码、接订阅、被外部系统触发、自动回复。这个位置挺野，像是Agent时代的身份基础设施。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">实现上不碰SMTP/IMAP，把邮箱当入站Webhook：catch-all域加子地址，在一个域名下无限派生身份，邮件服务商把原文转成HTTP POST推过来。零邮件服务器运维，免费额度够跑早期量。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">送LLM前先做确定性降本：SPF/DKIM校验、发件人白名单、HTML转纯文本加截断、验证码和单号用正则抽。只有规则识别不了的语义任务才丢给模型，token成本能压一个数量级。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">提示注入隔离必须做，邮件正文是不可信输入，系统指令和数据区要严格分开，自动转发、自动付款这类高危动作默认关掉。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">别做通用Agent邮箱，做“收件箱即工作流”的垂直场景：小电商发票对账归集、SaaS客服工单分流、招投标公告监控、B2B采购询价自动填表。邮件格式越收敛，规则覆盖率越高，模型调用越少，毛利越高。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">也可以把邮箱能力做成API或MCP Server卖给Agent开发者，按地址数×收件量阶梯收费。分发走MCP目录、n8n/Make模板、Chrome商店，或者帮客户私有部署到自己的域名，收一次性服务费。门槛中等，技术骨架一两天，难在垃圾邮件、提示注入和多租户隔离。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">5. Agent的方案库</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Stack Overflow for Agents想给Agent一个可搜索、可共享、可验证的方案库，让它在动手前先查当前版本下真能跑通的解法，而不是靠模型记忆试错。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">每条答案要绑定环境指纹和版本锚点：依赖版本、操作系统或运行时、失败堆栈特征、最后验证通过时间。排序也不靠点赞，靠验证回报：执行成功还是失败，留下什么错误码。时间一长，执行数据就是壁垒。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">别做通用版，模型自己大概率能答，官方文档也覆盖了。真正没人整理的是“某云厂商SDK在某版本下的鉴权坑”“某ERP私有API的字段陷阱”“某开源库和某Python版本的组合冲突”。一个垂直领域做到500条高验证度条目，就能支撑付费服务。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">切入点是存量数据清洗，不是从零建社区。问题追踪、论坛帖、文档变更日志里已经躺着海量问题和修复对。脚本爬取、抽成结构化条目、做一次校验、标版本，一个人两周能出MVP。零显卡，embedding用现成API或本地bge-small，检索用SQLite加向量扩展。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">变现三条路：按调用量收费的MCP检索服务；企业内网自建版，内网代码和API文档不能上公网；把清洗后的条目打包成数据集或提示词包，卖给做Agent的团队当评测集。门槛中等，最小版本一个周末，难在维持验证和时效更新。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">风险也直说：模型能力每上一代，通用问答的价值就掉一层。所以资产必须落在验证数据和私有环境信息上，不是“整理文档”上。</p>
 <p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">如果今天挖到的这几个项目对你有启发，欢迎点个【关注】或【在看】，后续继续分享一线实测好用的工具与独立开发思路。</p>
     </section>
 </div>
