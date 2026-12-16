@@ -4,10 +4,12 @@
 
 **零服务器成本 · 多 Agent 漏斗架构 · 自动聚合 · 一键生成自媒体排版工作台**
 
-[![Python 3.11+](https://shields.io)](https://python.org)
-[![GitHub Actions](https://shields.io)](https://github.com)
-[![Zero Cost](https://shields.io)](https://github.com)
-[![License: MIT](https://shields.io)](LICENSE)
+<p align="center">
+  <kbd>🐍 Python 3.11+</kbd> &nbsp;
+  <kbd>⚙️ GitHub Actions 自动化</kbd> &nbsp;
+  <kbd>💰 $0/月 零服务器成本</kbd> &nbsp;
+  <a href="LICENSE"><kbd>⚖️ MIT License</kbd></a>
+</p>
 
 *每天全自动扫描 GitHub Trending、Hacker News 与 Product Hunt，用多 Agent 剔除套壳噪声、拆解技术与独立开发变现思路，并自动渲染莫奈黄公众号排版工作台与 X 推文串，直推飞书。*
 
