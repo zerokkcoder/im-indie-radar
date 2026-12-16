@@ -4,7 +4,7 @@ from datetime import datetime, timezone, timedelta
 from src.db import init_db, is_processed, mark_processed
 from src.fetcher import fetch_hn_top_ai_stories, fetch_github_trending, fetch_page_context
 from src.agents import evaluate_items_batch, generate_deep_dive, generate_social_posts
-
+from src.wechat_formatter import convert_md_to_wechat_html
 
 def get_beijing_date_str() -> str:
     tz_bj = timezone(timedelta(hours=8))
@@ -12,7 +12,7 @@ def get_beijing_date_str() -> str:
 
 
 def run_social_step(date_str: str):
-    """读取当天已有的技术简报，生成（或重跑更新）公众号与 X 分发稿"""
+    """读取当天已有的技术简报，生成公众号 MD/HTML 排版稿与中文 X Thread"""
     output_file = os.path.join("output", f"{date_str}.md")
     if not os.path.exists(output_file):
         print("📭 今日暂无主简报文件，跳过 Agent C。")
@@ -21,16 +21,24 @@ def run_social_step(date_str: str):
     with open(output_file, "r", encoding="utf-8") as f:
         daily_report_content = f.read()
 
-    print("✍️ Agent C 正在生成公众号长文与 X Thread 推文串...")
+    print("✍️ Agent C 正在生成公众号排版稿与中文 X Thread...")
     try:
         social_res = generate_social_posts(daily_report_content)
         social_dir = os.path.join("output", "social")
         os.makedirs(social_dir, exist_ok=True)
 
-        wechat_file = os.path.join(social_dir, f"{date_str}_wechat.md")
-        with open(wechat_file, "w", encoding="utf-8") as f:
+        # 1. 保存公众号 Markdown 备份
+        wechat_md_file = os.path.join(social_dir, f"{date_str}_wechat.md")
+        with open(wechat_md_file, "w", encoding="utf-8") as f:
             f.write(social_res["wechat"])
 
+        # 2. 生成可直接全选复制粘贴进公众号后台的 HTML 排版文件
+        wechat_html = convert_md_to_wechat_html(social_res["wechat"])
+        wechat_html_file = os.path.join(social_dir, f"{date_str}_wechat.html")
+        with open(wechat_html_file, "w", encoding="utf-8") as f:
+            f.write(wechat_html)
+
+        # 3. 保存中文 X Thread
         if social_res["x_thread"]:
             x_file = os.path.join(social_dir, f"{date_str}_x_thread.md")
             with open(x_file, "w", encoding="utf-8") as f:
