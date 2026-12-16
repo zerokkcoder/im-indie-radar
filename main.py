@@ -6,6 +6,8 @@ from src.fetcher import fetch_all_sources, fetch_page_context
 from src.agents import evaluate_items_batch, generate_deep_dive, generate_social_posts
 from src.wechat_formatter import convert_md_to_wechat_html
 from src.notifier import send_feishu_notify
+from src.site_builder import build_site_index
+from src.rss_builder import build_rss_feed
 
 def get_beijing_date_str() -> str:
     tz_bj = timezone(timedelta(hours=8))
@@ -53,6 +55,10 @@ def run_social_step(date_str: str):
             titles=social_res.get("titles", []),
             x_thread=social_res.get("x_thread", ""),
         )
+
+        # 5. 更新站点主页 index.html（聚合所有历史日期简报）
+        build_site_index()
+        build_rss_feed()
     except Exception as e:
         print(f"[Warn] Agent C 或推送步骤异常: {e}")
 
