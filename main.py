@@ -2,7 +2,7 @@ import os
 import time
 from datetime import datetime, timezone, timedelta
 from src.db import init_db, is_processed, mark_processed
-from src.fetcher import fetch_hn_top_ai_stories, fetch_github_trending, fetch_page_context
+from src.fetcher import fetch_all_sources, fetch_page_context
 from src.agents import evaluate_items_batch, generate_deep_dive, generate_social_posts
 from src.wechat_formatter import convert_md_to_wechat_html
 
@@ -55,7 +55,7 @@ def run():
     init_db()
     date_str = get_beijing_date_str()
 
-    raw_items = fetch_github_trending() + fetch_hn_top_ai_stories(limit=40)
+    raw_items = fetch_all_sources()
     unprocessed = [it for it in raw_items if not is_processed(it["id"])]
     print(f"📡 初筛获取 {len(raw_items)} 条候选，其中新增未处理 {len(unprocessed)} 条")
 
