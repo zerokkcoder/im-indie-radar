@@ -85,8 +85,8 @@ def generate_deep_dive(title: str, url: str, full_context: str) -> str:
         json_mode=False,
     )
 
-def generate_social_posts(daily_report_md: str) -> dict[str, str]:
-    """Agent C: 将每日技术简报一键改写为公众号长文 + X Thread 推文串"""
+def generate_social_posts(daily_report_md: str) -> dict:
+    """Agent C: 将每日技术简报改写为公众号（标题+正文分离）与中文 X Thread"""
     raw_output = _call_with_fallback(
         messages=[
             {"role": "system", "content": AGENT_C_SOCIAL_SYSTEM},
@@ -96,8 +96,13 @@ def generate_social_posts(daily_report_md: str) -> dict[str, str]:
         json_mode=False,
     )
 
+    titles = []
     wechat_post = ""
     x_thread = ""
+
+    if "===WECHAT_TITLES_START===" in raw_output and "===WECHAT_TITLES_END===" in raw_output:
+        raw_titles = raw_output.split("===WECHAT_TITLES_START===")[1].split("===WECHAT_TITLES_END===")[0].strip()
+        titles = [line.strip().lstrip("-•123.、 ") for line in raw_titles.splitlines() if line.strip()]
 
     if "===WECHAT_START===" in raw_output and "===WECHAT_END===" in raw_output:
         wechat_post = raw_output.split("===WECHAT_START===")[1].split("===WECHAT_END===")[0].strip()
@@ -106,6 +111,7 @@ def generate_social_posts(daily_report_md: str) -> dict[str, str]:
         x_thread = raw_output.split("===X_THREAD_START===")[1].split("===X_THREAD_END===")[0].strip()
 
     return {
+        "titles": titles,
         "wechat": wechat_post or raw_output,
         "x_thread": x_thread,
     }

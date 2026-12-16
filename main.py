@@ -27,13 +27,14 @@ def run_social_step(date_str: str):
         social_dir = os.path.join("output", "social")
         os.makedirs(social_dir, exist_ok=True)
 
-        # 1. 保存公众号 Markdown 备份
+        # 1. 保存公众号 Markdown 备份（头部附上备选标题方便查看）
         wechat_md_file = os.path.join(social_dir, f"{date_str}_wechat.md")
+        titles_md = "\n".join([f"- {t}" for t in social_res.get("titles", [])])
         with open(wechat_md_file, "w", encoding="utf-8") as f:
-            f.write(social_res["wechat"])
+            f.write(f"### 备选标题\n{titles_md}\n\n---\n\n{social_res['wechat']}")
 
-        # 2. 生成可直接全选复制粘贴进公众号后台的 HTML 排版文件
-        wechat_html = convert_md_to_wechat_html(social_res["wechat"])
+        # 2. 生成带【标题单独复制 + 正文一键复制】的 HTML 工作台
+        wechat_html = convert_md_to_wechat_html(social_res["wechat"], social_res.get("titles", []))
         wechat_html_file = os.path.join(social_dir, f"{date_str}_wechat.html")
         with open(wechat_html_file, "w", encoding="utf-8") as f:
             f.write(wechat_html)
