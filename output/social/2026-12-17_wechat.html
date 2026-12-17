@@ -12,15 +12,15 @@
         <div style="font-size:13px; font-weight:bold; color:#7A5210; margin-bottom:10px;">📌 备选爆款标题（点击右侧直接复制纯文本）</div>
         
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
-            <span id="title-text-1" style="font-size:14px; color:#3B3427; font-weight:500;">给旧工具套个MCP壳，就能做Agent生意</span>
+            <span id="title-text-1" style="font-size:14px; color:#3B3427; font-weight:500;">客服工单自动变PR，这方向真能抄</span>
             <button onclick="copyPlainText('title-text-1', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
-            <span id="title-text-2" style="font-size:14px; color:#3B3427; font-weight:500;">免费IDE把付费功能全做了，值得抄哪三点</span>
+            <span id="title-text-2" style="font-size:14px; color:#3B3427; font-weight:500;">零显卡复刻AI修Bug，一周出MVP</span>
             <button onclick="copyPlainText('title-text-2', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
-            <span id="title-text-3" style="font-size:14px; color:#3B3427; font-weight:500;">不换模型也能砍半账单，这门生意更赚</span>
+            <span id="title-text-3" style="font-size:14px; color:#3B3427; font-weight:500;">把SAFE协议接进AI客户端卖钱</span>
             <button onclick="copyPlainText('title-text-3', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
         </div>
     </div>
@@ -33,28 +33,41 @@
     </div>
 
     <section id="wechat-article-body" style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">今天扫了 39 条动态，挑出 5 个真能落地的。有个趋势越来越明显：赚到钱的不是训模型的人，而是把现成能力包一层壳去喂 Agent 的人。没显卡、没算力，照样能切进这条赛道。</p>
-<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">1. 免费IDE塞满付费功能</h3>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Passenger 是个 MIT 开源的 C#/.NET 桌面 IDE，把 Visual Studio 和 Rider 里要付费才有的回退调试、CPU/内存分析、XAML 实时预览、多库数据库客户端全塞进去了。说实话，个人玩家别想着复刻，九千多次提交的体量摆在那儿。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">真正值钱的是它的一个决定：把 build、test、debug、profile 直接暴露成 MCP 工具，让 Claude Code、Codex 这类 Agent 调。人用的界面，变成了 Agent 的操作台。这招换个场景照样能用——不用做 IDE，把你手上的命令行工具套一层 MCP 外壳，日志查询、数据库巡检、CI 看板，Agent 立刻能用。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">收费也不用愁，按订阅或私有部署卖，不烧一张显卡，不付一分模型费。多数据库客户端本来就是成熟付费市场，TablePlus、Navicat 早验证过，拿开源驱动自拼一个精简版，买断或年费都跑得通。</p>
-<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">2. 七周造出生产级RAG</h3>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">大多数 RAG 教程讲到向量搜索就收工了。这个 7 周的项目不一样，从 BM25 关键词检索一步步走到 Agentic RAG，顺序很讲究：先用关键词过滤掉九成无关内容，再叠语义召回做混合检索。很多团队一上来就接向量库，召回飘忽不说，出了问题也查不出来。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">省钱的顺序照着抄：BM25 加过滤先筛，embedding 走 Jina 这类免费 API，别在本地部署模型，高频问答用 Redis 缓存。这三步对没显卡的人是性价比最高的组合。第 6 周还接了 Langfuse 链路追踪，这一步决定了 RAG 是停在 demo 还是能上线运营。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">变现别再做 ChatPDF 克隆。把 arXiv 换成招投标公告、医疗器械注册文档、地方政策法规这类付费意愿强的语料，交付直接用 Telegram Bot，省掉整套前端。它每周一个 release 分支，本身就能拆成 7 篇系列内容。</p>
-<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">3. 同一模型把账单砍半</h3>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Minimax 开源的 mcode，核心就一句话：同一个模型，把 token 账单压下去。它抓的问题很实在——主流 coding agent 分数都差不多，单任务消耗却能差三倍，省下的钱最后变成你盯着好几个窗口的注意力税。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">关键在 PTC：让模型在 QuickJS 沙箱里写一段 JS，批量并行调 read、grep、glob，本地过滤聚合之后再回填精简结果。这一招直接砍掉“上下文二次重读”那部分平方级开销。再配上 SQLite 状态账本、会话压缩、跨任务复用的 skill 包，跑通的流程能反复复利。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">最现实的切入点不是做模型，是做成本优化层。用无头模式接进 CI，做“PR 自动审查 + 变更风险摘要”的小工具，按仓库数收订阅；或者把某个垂直流程打包成插件卖模板。还有个容易接到预算的活：给已经在跑 agent 的团队做 token 账单体检，按次收费。</p>
-<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">4. 让两个Agent互相交接</h3>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Zots 想解决的是单个 coding agent 工作空间太窄的问题：一个大任务跨多个代码库时，让几个 agent 互相交任务、传上下文、别重复干活。它的产品页被反爬拦了，具体实现我没拿到，下面按同类方案的工程对比讲讲能抄的部分。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">协作中最烧钱的浪费，是重复往上下文塞同一批文件。做得好的做法是结构化地下传“任务描述 + 变更摘要 + 关键文件路径指针”，接手的那个按需再拉内容，别把整段对话历史一起递过去。这一条决定账单是 1 倍还是 5 倍。另外编排层和执行层必须解耦，编排不耗算力，也不绑死任何一家模型。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">别跟通用编排器硬碰。挑一条具体流水线，比如“前端改文案 + 后端改接口 + 同步改测试”，打包给中小 SaaS 团队按月订阅。老板愿意为“少雇一个人”付钱，不太愿意为“更酷的 agent”付钱。真想签单，就往成本控制那侧靠。</p>
-<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">5. Linux上说话变文字</h3>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Blip AI for Linux 干的事很朴素：在任何窗口里说话变文字。Linux 桌面一直缺统一的全局听写能力，这个空白确实存在。项目页同样被拦了，以下是我按同类工具的通行做法推的，细节你得自己验证。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">真正的门槛在注入层，不在识别层。Linux 上没有通用 SendInput 那套 API，主流做法是剪贴板写入加模拟粘贴，Wayland 下安全模型收紧，粘贴基本成了唯一可靠方案。谁能把这套做稳，产品就成立。识别端反倒好办，whisper.cpp 的量化小模型跑 CPU 就够，配一个 VAD 切静音，显卡都不用。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">通用听写收不上钱，系统厂商和输入法都白送。能收费的是垂直场景：中英混说加技术术语词表、IDE 里语音写 prompt 和注释、客服与医疗的固定话术录入。热词词表是最容易挂付费的设置。另外工业、医疗桌面大量跑 Linux，无障碍合规是刚需，打包企业版卖，客单价比个人订阅高得多。</p>
-<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">这 5 个东西的共同点很清楚：模型是别人的，算力可以不要，价值全在中间那层编排和封装上。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">今天扫到的几个项目，共性挺明显——没一个在拼模型有多强，全在拼“上下文采得全不全”和“流程卡得死不死”。这个转向对个人开发者其实是好消息，护城河从算力挪到了工程细节上，而工程细节恰恰是能一个人啃下来的。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">1. 工单自动变PR</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Gleap 2 的思路是这样的：用户点“报bug”的时候，SDK 顺手把会话回放、控制台日志、网络请求、设备版本全采下来，然后 agent 拿着这份“案发现场”去沙箱复现、定位代码、跑 CI、开 PR。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">说实话这才是真正的门槛。绝大多数 ticket 转代码的方案翻车，不是因为模型笨，而是拿到手里就一句“登录按钮点不动”。缺的不是 agent，是可复现的证据。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">它走的是可验证闭环：解析工单、复现、定位、打 patch、跑测试、开 PR、人工 review 再合入。每一步都有能不能过的判定信号，过了才往下走，过不了就交回人。而它嵌在 Git 和 PR 里，不要求团队换工作台，这是 B2B 落地最省摩擦的方式。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">对没显卡的个人开发者完全可行，纯调用 API 就行。复刻的时候别做通用 coding agent，挑现有玩家没吃透的端：微信小程序、Flutter、浏览器插件、Node 服务端 SDK。谁把报错现场抓得全，谁的 agent 成功率就高。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">变现落点可以放在外包公司——给他们做“客户反馈到自动 PR 草稿”的内部工具，或者给中小 SaaS 做带自动复现的报错上报。卖点写成“客服工单平均处理周期从3天降到3小时”，老板一听就懂。定价按“自动解决的工单数”来，比按席位有说服力得多。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">低成本验证也简单：先别想着做 SDK，写个浏览器 bookmarklet，一键把当前 DOM、报错日志、操作步骤打包成结构化 ticket，一个人一周能出 MVP。拿三个种子客户免费试，只看一个指标，自动开的 PR 有多少能被合。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">风险也是真实的：愿意让 agent 直接合进主干的客户极少。默认只开 PR 加人工确认，自动合并做成要显式打开的高阶开关。一次误合并，信任就没了。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">2. 决策小脑省钱法</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">NVIDIA 的 Nemotron 3.5 Decision 定位很特别，它不写长文不聊天，只干一件事：判断这一步调哪个工具、走哪条分支、继续还是喊停。把 agent 里最烧钱的路由环节压成一次廉价调用。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">技术账算得很清楚。稀疏 MoE，总参数大但单次激活少，推理成本按激活部分算，同样预算能跑更多次决策调用，而 agent 循环恰恰最吃调用次数。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">另一个点是接口形式：输出被约束成“动作加参数加置信度”的短结构，不是自由文本。省掉解析失败重试，置信度还能直接当兜底阈值：低于阈值就升级给大模型或人工，形成便宜模型筛一遍、贵模型兜底的两级漏斗。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">最值得做的产品是成本优化中间件。前面挡一层便宜决策模型做路由，只有它标不确定才升级大模型。客户省的是真金白银，按省下的 token 费分成或者收月费都好谈，而且不需要自己有钱训模型。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">另一个方向是窄场景的“决策层外包”：工单分类分发、电商调价选品、发票字段校验后的分支判断。卖的是流程而不是又一个聊天框。窄场景的好处是评估集自己就能造，不用养标注团队。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">有一点要留意，NVIDIA Open Model License 是开放权重不是 OSI 开源，商用、改名再分发之前把条款读完。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">3. Agent传话层</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Zots 的定位是给编码 agent 之间加一层交接层，让写代码的、做 review 的、跑测试的互相派活回传结果。这个页面被 Cloudflare 挡住了，具体细节没验证到，下面更多是模式推演。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">核心难点不在发消息，在上下文剪裁。只把子任务相关的片段传给下游，拿回结构化结果，比如 diff、结论、失败原因，而不是把完整对话历史一遍遍塞进 token。这是这类层唯一有技术含量的地方，也是省算力的关键。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">别做通用 agent 总线，那条赛道大厂和协议方早就占着了。值得做的是垂直角色化：比如“只负责 PR 安全审查并输出阻断结论”的 agent，能力边界很窄，但甲方愿意为确定性输出付钱。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">另一块生意是 schema 校验。团队真正卡住的不是缺 agent，而是 A 的输出格式塞不进 B 的输入。做一层校验加失败重试，正好能挂进企业工作流收钱。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">多 agent 跑起来之后，“谁花了多少钱、哪一步在反复重试”没人看得清。做个可观测面板，纯前端加日志，成本很低，但属于刚需付费项。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">4. SAFE协议变工具</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Cap Table by Lovie 做的是把一堆 SAFE 协议自动换算成股权结构表。它那个“AI first”细节值得注意，不是加个聊天框，而是把数据和计算逻辑封装成 MCP Server，用户在自己常用的 AI 客户端里直接问“再融200万、pre-money 一千万，我稀释到多少”。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">真正的工程纪律在分工上：模型只负责从文档里抽条款，valuation cap、discount、MFN、pro-rata 这些，抽完交给确定性计算引擎去算。股权是审计级数字，一旦让模型自己算数，产品就没法交付给 B 端。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">这条流水线可以直接迁移：非结构化文档、LLM 抽字段、确定性规则引擎、再用 MCP 暴露给 Agent。跨境税务申报、社保公积金核算、租赁合同比对、供应商对账、保险理赔前置审核，每一个都是一个人做得完的窄 B2B。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">MCP 入口相当于新的 SEO 渠道。先发免费小工具，比如 SAFE 稀释计算器，作为公开 MCP 服务攒用户，再对持续账本、多人协作和审计导出收费。冷启动名单是现成的：加速器和孵化器每期都要帮一批公司整理 SAFE，免费给它们用换批量数据。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">门槛不在技术，在法务细节。YC post-money SAFE 换代后的各种变体、多轮 SAFE 堆叠转换、MFN 触发条件，算错一次 B 端客户就没了，这既是障碍也是壁垒。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">5. 蒸馏你自己的模型</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Freesolo Gym 想解决的问题很直白：把你现在靠长 prompt 加第三方 API 跑的产品，用真实交互数据蒸馏成权重归自己的小模型，摆脱按 token 付费和随时涨价断供。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">核心不是模型技术，是轨迹沉淀。每一次输入输出、工具调用、用户采纳还是驳回，都存成可训练样本。产品跑得越久，数据越多，越不依赖供应商。这个思路比“换一个更好的模型”更值得照搬。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">名字里的 Gym 指的是一套评测和切换沙盒：先用 student 模型对 teacher 的输出做回归比对，确认没掉点再切流量。没有评测的微调都是赌博，蒸馏只负责降成本，不保证不退化。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">零显卡的路径其实很清晰：用 API 批量生成三千到一万条样本，几美金的事；清洗成 JSONL；云端按量租 4090 或 L40S 跑 LoRA，几块钱一小时；导出 GGUF 丢进 Ollama。本地只负责推理，全程不用买卡。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">可以直接卖两个东西：一是“prompt 转微调数据集”的生成器，按条数收费；二是模型替换后的回归评测服务，这是同行不愿意干、客户又最怕的环节。再加上“我如何用十分之一成本跑起来”的实测内容，获客成本能压得很低。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">前提是数据得干净。没有一千条以上干净样本，不要开始。</p>
 <p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">如果今天挖到的这几个项目对你有启发，欢迎点个【关注】或【在看】，后续继续分享一线实测好用的工具与独立开发思路。</p>
     </section>
 </div>
