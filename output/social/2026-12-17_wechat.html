@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微信公众号发布工作台（莫奈黄定制版）</title>
+</head>
+<body style="margin:0; padding:16px; background-color:#F6F3EC; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
+
+
+    <div style="max-width:650px; margin:0 auto 18px; background:#FAF5E8; border:1px solid #EAD8B1; border-radius:12px; padding:16px;">
+        <div style="font-size:13px; font-weight:bold; color:#7A5210; margin-bottom:10px;">📌 备选爆款标题（点击右侧直接复制纯文本）</div>
+        
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-1" style="font-size:14px; color:#3B3427; font-weight:500;">给旧工具套个MCP壳，就能做Agent生意</span>
+            <button onclick="copyPlainText('title-text-1', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-2" style="font-size:14px; color:#3B3427; font-weight:500;">免费IDE把付费功能全做了，值得抄哪三点</span>
+            <button onclick="copyPlainText('title-text-2', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-3" style="font-size:14px; color:#3B3427; font-weight:500;">不换模型也能砍半账单，这门生意更赚</span>
+            <button onclick="copyPlainText('title-text-3', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+    </div>
+    
+
+<div style="max-width:650px; margin:0 auto; background:#FFFFFF; border:1px solid #EAE2D0; border-radius:12px; padding:16px 20px 26px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid #F0E6CE; padding-bottom:12px; margin-bottom:18px;">
+        <span style="font-size:13px; font-weight:bold; color:#7A5210;">📄 正文预览（适配深色模式）</span>
+        <button id="copy-body-btn" onclick="copyRichBody(this)" style="flex-shrink:0; white-space:nowrap; background:#D49B2A; color:#FFFFFF; border:none; border-radius:6px; padding:7px 14px; font-size:13px; font-weight:bold; cursor:pointer;">✨ 一键复制正文</button>
+    </div>
+
+    <section id="wechat-article-body" style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">今天扫了 39 条动态，挑出 5 个真能落地的。有个趋势越来越明显：赚到钱的不是训模型的人，而是把现成能力包一层壳去喂 Agent 的人。没显卡、没算力，照样能切进这条赛道。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">1. 免费IDE塞满付费功能</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Passenger 是个 MIT 开源的 C#/.NET 桌面 IDE，把 Visual Studio 和 Rider 里要付费才有的回退调试、CPU/内存分析、XAML 实时预览、多库数据库客户端全塞进去了。说实话，个人玩家别想着复刻，九千多次提交的体量摆在那儿。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">真正值钱的是它的一个决定：把 build、test、debug、profile 直接暴露成 MCP 工具，让 Claude Code、Codex 这类 Agent 调。人用的界面，变成了 Agent 的操作台。这招换个场景照样能用——不用做 IDE，把你手上的命令行工具套一层 MCP 外壳，日志查询、数据库巡检、CI 看板，Agent 立刻能用。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">收费也不用愁，按订阅或私有部署卖，不烧一张显卡，不付一分模型费。多数据库客户端本来就是成熟付费市场，TablePlus、Navicat 早验证过，拿开源驱动自拼一个精简版，买断或年费都跑得通。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">2. 七周造出生产级RAG</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">大多数 RAG 教程讲到向量搜索就收工了。这个 7 周的项目不一样，从 BM25 关键词检索一步步走到 Agentic RAG，顺序很讲究：先用关键词过滤掉九成无关内容，再叠语义召回做混合检索。很多团队一上来就接向量库，召回飘忽不说，出了问题也查不出来。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">省钱的顺序照着抄：BM25 加过滤先筛，embedding 走 Jina 这类免费 API，别在本地部署模型，高频问答用 Redis 缓存。这三步对没显卡的人是性价比最高的组合。第 6 周还接了 Langfuse 链路追踪，这一步决定了 RAG 是停在 demo 还是能上线运营。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">变现别再做 ChatPDF 克隆。把 arXiv 换成招投标公告、医疗器械注册文档、地方政策法规这类付费意愿强的语料，交付直接用 Telegram Bot，省掉整套前端。它每周一个 release 分支，本身就能拆成 7 篇系列内容。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">3. 同一模型把账单砍半</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Minimax 开源的 mcode，核心就一句话：同一个模型，把 token 账单压下去。它抓的问题很实在——主流 coding agent 分数都差不多，单任务消耗却能差三倍，省下的钱最后变成你盯着好几个窗口的注意力税。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">关键在 PTC：让模型在 QuickJS 沙箱里写一段 JS，批量并行调 read、grep、glob，本地过滤聚合之后再回填精简结果。这一招直接砍掉“上下文二次重读”那部分平方级开销。再配上 SQLite 状态账本、会话压缩、跨任务复用的 skill 包，跑通的流程能反复复利。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">最现实的切入点不是做模型，是做成本优化层。用无头模式接进 CI，做“PR 自动审查 + 变更风险摘要”的小工具，按仓库数收订阅；或者把某个垂直流程打包成插件卖模板。还有个容易接到预算的活：给已经在跑 agent 的团队做 token 账单体检，按次收费。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">4. 让两个Agent互相交接</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Zots 想解决的是单个 coding agent 工作空间太窄的问题：一个大任务跨多个代码库时，让几个 agent 互相交任务、传上下文、别重复干活。它的产品页被反爬拦了，具体实现我没拿到，下面按同类方案的工程对比讲讲能抄的部分。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">协作中最烧钱的浪费，是重复往上下文塞同一批文件。做得好的做法是结构化地下传“任务描述 + 变更摘要 + 关键文件路径指针”，接手的那个按需再拉内容，别把整段对话历史一起递过去。这一条决定账单是 1 倍还是 5 倍。另外编排层和执行层必须解耦，编排不耗算力，也不绑死任何一家模型。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">别跟通用编排器硬碰。挑一条具体流水线，比如“前端改文案 + 后端改接口 + 同步改测试”，打包给中小 SaaS 团队按月订阅。老板愿意为“少雇一个人”付钱，不太愿意为“更酷的 agent”付钱。真想签单，就往成本控制那侧靠。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">5. Linux上说话变文字</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Blip AI for Linux 干的事很朴素：在任何窗口里说话变文字。Linux 桌面一直缺统一的全局听写能力，这个空白确实存在。项目页同样被拦了，以下是我按同类工具的通行做法推的，细节你得自己验证。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">真正的门槛在注入层，不在识别层。Linux 上没有通用 SendInput 那套 API，主流做法是剪贴板写入加模拟粘贴，Wayland 下安全模型收紧，粘贴基本成了唯一可靠方案。谁能把这套做稳，产品就成立。识别端反倒好办，whisper.cpp 的量化小模型跑 CPU 就够，配一个 VAD 切静音，显卡都不用。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">通用听写收不上钱，系统厂商和输入法都白送。能收费的是垂直场景：中英混说加技术术语词表、IDE 里语音写 prompt 和注释、客服与医疗的固定话术录入。热词词表是最容易挂付费的设置。另外工业、医疗桌面大量跑 Linux，无障碍合规是刚需，打包企业版卖，客单价比个人订阅高得多。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">这 5 个东西的共同点很清楚：模型是别人的，算力可以不要，价值全在中间那层编排和封装上。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">如果今天挖到的这几个项目对你有启发，欢迎点个【关注】或【在看】，后续继续分享一线实测好用的工具与独立开发思路。</p>
+    </section>
+</div>
+
+<script>
+function copyPlainText(elementId, btn) {
+    const text = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '已复制 ✓';
+        btn.style.background = '#D49B2A';
+        btn.style.color = '#FFF';
+        setTimeout(() => {
+            btn.innerText = orig;
+            btn.style.background = '#FDF3D7';
+            btn.style.color = '#7A5210';
+        }, 1800);
+    });
+}
+
+function copyRichBody(btn) {
+    const container = document.getElementById('wechat-article-body');
+    const range = document.createRange();
+    range.selectNodeContents(container);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try {
+        document.execCommand('copy');
+        selection.removeAllRanges();
+        const orig = btn.innerText;
+        btn.innerText = '已复制，去粘贴 ✓';
+        btn.style.background = '#2E7D32';
+        setTimeout(() => {
+            btn.innerText = orig;
+            btn.style.background = '#D49B2A';
+        }, 2500);
+    } catch (err) {
+        alert('复制失败，请手动选中正文区域复制');
+    }
+}
+</script>
+</body>
+</html>
