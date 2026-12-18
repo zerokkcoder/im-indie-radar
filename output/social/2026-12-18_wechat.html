@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微信公众号发布工作台（莫奈黄定制版）</title>
+</head>
+<body style="margin:0; padding:16px; background-color:#F6F3EC; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
+
+
+    <div style="max-width:650px; margin:0 auto 18px; background:#FAF5E8; border:1px solid #EAD8B1; border-radius:12px; padding:16px;">
+        <div style="font-size:13px; font-weight:bold; color:#7A5210; margin-bottom:10px;">📌 备选爆款标题（点击右侧直接复制纯文本）</div>
+        
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-1" style="font-size:14px; color:#3B3427; font-weight:500;">零显卡也能做的AI安全审计，一周出v1</span>
+            <button onclick="copyPlainText('title-text-1', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-2" style="font-size:14px; color:#3B3427; font-weight:500;">一个MCP检查工具，能按年收企业合规费</span>
+            <button onclick="copyPlainText('title-text-2', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-3" style="font-size:14px; color:#3B3427; font-weight:500;">把API文档做成技能包，边际成本为零</span>
+            <button onclick="copyPlainText('title-text-3', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+    </div>
+    
+
+<div style="max-width:650px; margin:0 auto; background:#FFFFFF; border:1px solid #EAE2D0; border-radius:12px; padding:16px 20px 26px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid #F0E6CE; padding-bottom:12px; margin-bottom:18px;">
+        <span style="font-size:13px; font-weight:bold; color:#7A5210;">📄 正文预览（适配深色模式）</span>
+        <button id="copy-body-btn" onclick="copyRichBody(this)" style="flex-shrink:0; white-space:nowrap; background:#D49B2A; color:#FFFFFF; border:none; border-radius:6px; padding:7px 14px; font-size:13px; font-weight:bold; cursor:pointer;">✨ 一键复制正文</button>
+    </div>
+
+    <section id="wechat-article-body" style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">今天扫到几个东西，思路都挺实用。有个专门给 MCP server 做接入前体检的工具，零显卡就能做出可用版本；还有官方把 API 用法打包成技能包，那套打包方式其实比内容本身更值钱。挑 5 个跟你聊聊。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">1. MCP接入前的安全体检</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">给你要连进 Claude、Cursor 的 MCP server 做一次"接入前检查"。它先走一遍协议握手，把 server 暴露的工具名、参数 schema、资源 URI 全列出来，这一步不烧显卡、不跑推理，纯 JSON-RPC 层就能拿到八成风险信息。再把 server 拉进沙箱跑起来，用代理拦流量，看它实际外连了哪些域名、读了哪些文件、description 里有没有藏"忽略之前的指令"这种话。静态清单和实际行为做 diff，输出风险分级。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">说实话，这个思路挺野。但最值钱的地方在变现方式：不是卖给个人开发者订阅，而是做企业 MCP 市场上架前的卡点审核，给供应商发安全徽章，吃的是合规预算。做法上可以先做纯规则库加协议扫描的 CLI，一周出可用版；LLM 只作为"把报告翻译成人话"的付费增值层。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">同一套"声明面 vs 行为面"的差分逻辑，搬到 n8n 工作流审核、浏览器扩展权限审计、包管理器行为审计都能用。赛道小、竞争少，但需求是真实存在的。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">2. 官方技能包的打包思路</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">官方把 Gemini API 的最新用法做成了 skill：结构化 Markdown 加少量脚本，按需注入 AI 编程助手，解决"训练数据过期、写出来的代码是老版本接口"这个破事。加载后生成合规代码的正确率，Flash 提到 87%，Pro 到 96%。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">我更在意的是它的工程决策：一份内容同时挂 Claude、Cursor、Codex 多个生态的 manifest，把分发层和内容层彻底解耦。这比内容本身更值得抄。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">真正稀缺的不是 Gemini 用法，而是把频繁变更的 API 做成 skill。微信支付、小程序、飞书、抖音开放平台，这些文档分散、SDK 跨版本差异大、模型编造接口的概率极高。做一个 wechatpay-skill 挂上市场，天然就是付费点。而且 skill 是纯文本资产，边际成本为零，卖的是持续维护。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">3. 便宜搜索API的省钱逻辑</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">给 Agent 用的搜索 API，定价只有 Exa 的几分之一。Exa 贵在自建神经索引、向量化和语义召回，这家大概率是 SERP 拼接加正文抽取压缩再加缓存，只返回 title、url、snippet、时间，不返回整页 HTML。省下的算力直接变成价格优势。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">还有一点值得学：对 Agent 来说，"返回更省 token"比"召回更准"同样直接省钱。一次执行调几十次搜索，每次少几百 token，账单差异是实打实的。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">别碰通用搜索，做垂类：只搜跨境电商品类页、只搜某个行业的招投标公告。另一个更省力的打法是搜索路由层套利——简单事实走廉价 SERP，复杂语义才转给 Exa，对下游统一成一个便宜的 API。你卖的是价格和稳定性，不是搜索技术。全程 CPU 加缓存，一台 5 美元的 VPS 就能跑 MVP。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">4. 全双工语音的真实成本</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">把"边看边听边说、随时能被打断"做成 API。音频输入输出在同一个 WebSocket 会话里双向流式，VAD 一响就截断模型输出，用户不用等它说完。跳过 ASR 到文本再到 TTS 的三段拼接，直接出音频，延迟降下来。视频输入按 1fps 抽帧送进去，长会话靠上下文压缩控 token。还有个必抄的细节：用短时凭证让前端直连，主 Key 不进浏览器。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">但说实话，真实业务里 80% 场景用不上全双工。STT 加 LLM 加 TTS 三段式配合前端打断，成本可能只有它几分之一。只用 Live API 做核心 30 秒体验，其余走低成本链路，这是零预算玩家的现实打法。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">想做的方向挺明确：口语陪练、面试模拟、电销复盘，用户在意的是"对方反应快不快"，不关心模型是谁。成本上务必设会话时长硬上限，靠短会话、高频次控成本，别拉长单次时长。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">5. 评测做成一次判断</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">把评测从散落的临时脚本变成可重复、可对比的流水线。名字里的 Router 大概率是指不固定单一 judge 模型：便宜模型做初筛、贵模型做仲裁，同批样本并发跑多个模型。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">零显卡用户友好的地方在这里——整条链路只要 API key，本地不跑任何模型。省算力的关键是增量评测：只重跑受影响的样本子集，其余结果缓存复用，一次全量评测能从几十美元压到几毛。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">但别做平台，全功能 eval 赛道已经很挤。做成一个 GitHub Action 或者 IDE 插件，只在 PR 里回答一句话："这条回归测试的通过率从 82% 掉到 71%。" 单点付费比平台好收钱。更稳的壁垒是数据：手里有 200 条行业黄金样本，做电商售后、医疗导诊、法务合同抽取的质量周报，这才不容易被复制。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">如果今天挖到的这几个项目对你有启发，欢迎点个【关注】或【在看】，后续继续分享一线实测好用的工具与独立开发思路。</p>
+    </section>
+</div>
+
+<script>
+function copyPlainText(elementId, btn) {
+    const text = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '已复制 ✓';
+        btn.style.background = '#D49B2A';
+        btn.style.color = '#FFF';
+        setTimeout(() => {
+            btn.innerText = orig;
+            btn.style.background = '#FDF3D7';
+            btn.style.color = '#7A5210';
+        }, 1800);
+    });
+}
+
+function copyRichBody(btn) {
+    const container = document.getElementById('wechat-article-body');
+    const range = document.createRange();
+    range.selectNodeContents(container);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try {
+        document.execCommand('copy');
+        selection.removeAllRanges();
+        const orig = btn.innerText;
+        btn.innerText = '已复制，去粘贴 ✓';
+        btn.style.background = '#2E7D32';
+        setTimeout(() => {
+            btn.innerText = orig;
+            btn.style.background = '#D49B2A';
+        }, 2500);
+    } catch (err) {
+        alert('复制失败，请手动选中正文区域复制');
+    }
+}
+</script>
+</body>
+</html>
