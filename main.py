@@ -9,7 +9,7 @@ from src.agents import evaluate_items_batch, generate_social_posts
 from src.config import OUTPUT, today
 from src.fetcher import fetch_all_sources
 from src.ranking import eligible, select
-from src.reports import read_json, report, save_json, social
+from src.reports import SOCIAL, read_json, report, save_json, social
 from src.rss_builder import build_rss_feed
 from src.site_builder import build_site_index
 from src.trends import trends, weekly
@@ -73,6 +73,27 @@ def build(day, force_weekly=False):
     build_rss_feed()
 
 
+def queue_notification(day):
+    """A complete edition can predate the notification marker or the JSON card format."""
+    marker = Path("data/notification.json")
+    pending = read_json(marker) if marker.exists() else {}
+    ready = (OUTPUT / f"{day}.md").is_file() and all(
+        (SOCIAL / f"{day}_{suffix}").is_file()
+        for suffix in ("wechat.md", "wechat.html", "x_thread.md")
+    )
+    if ready and pending.get("day") != day:
+        pending = {"day": day, "sent": False}
+        save_json(marker, pending)
+    if pending and not pending["sent"]:
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            print(f"edition={pending['day']}", file=out)
+        print(f"[飞书] {pending['day']} 待部署后推送")
+    elif ready:
+        print(f"[飞书] {day} 已发送，跳过重复推送")
+    else:
+        print(f"[飞书] {day} 没有完整的分发稿，跳过推送")
+
+
 def run(day=None):
     day = day or today()
     new = False
@@ -88,14 +109,7 @@ def run(day=None):
     finally:
         build(day)
     if os.getenv("GITHUB_OUTPUT"):
-        # Persist before deployment. A failed Pages job can retry without another LLM call.
-        marker = Path("data/notification.json")
-        if new:
-            save_json(marker, {"day": day, "sent": False})
-        pending = read_json(marker) if marker.exists() else {}
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-            if pending and not pending["sent"]:
-                print(f"edition={pending['day']}", file=out)
+        queue_notification(day)
     return new
 
 

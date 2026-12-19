@@ -72,6 +72,36 @@ class Sources(unittest.TestCase):
 
 class Publishing(Offline):
 
+    def test_existing_legacy_edition_can_notify_once_without_regeneration(self):
+        os.environ["GITHUB_OUTPUT"] = "step.txt"
+        step = Path("step.txt")
+        social = Path("output/social")
+        social.mkdir(parents=True)
+        Path(f"output/{DAY}.md").write_text("# Daily", encoding="utf-8")
+        (social / f"{DAY}_wechat.md").write_text(
+            "### 备选标题\n- 标题一\n- 标题二\n\n---\n\n- 正文", encoding="utf-8")
+        (social / f"{DAY}_wechat.html").write_text("<article>Daily</article>")
+        (social / f"{DAY}_x_thread.md").write_text("X draft")
+        main.run(DAY)
+        self.assertEqual(step.read_text().strip(), "edition=" + DAY)
+        with patch("src.notifier.send_feishu_notify", return_value=True) as send:
+            notify_edition(DAY)
+            send.assert_called_once_with(DAY, ["标题一", "标题二"], "X draft")
+        step.write_text("")
+        main.run(DAY)
+        self.assertEqual(step.read_text(), "")
+        self.fetch.assert_not_called()
+        self.model.assert_not_called()
+
+    def test_missing_webhook_does_not_consume_notification(self):
+        os.environ["GITHUB_OUTPUT"] = "step.txt"
+        main.run(DAY)
+        notify_edition(DAY)
+        step = Path("step.txt")
+        step.write_text("")
+        main.run(DAY)
+        self.assertEqual(step.read_text().strip(), "edition=" + DAY)
+
     def test_revisit_does_not_count_as_a_second_mention(self):
         repo = dict(item(), id="gh_x/y", url="https://github.com/x/y", score=9,
                     source="GitHub Trending", stars=100)

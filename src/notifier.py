@@ -4,12 +4,12 @@ import httpx
 from src.config import OUTPUT, site_url
 from src.reports import SOCIAL, read_json, save_json
 
-def send_feishu_notify(date_str: str, titles: list[str], x_thread: str):
+def send_feishu_notify(date_str: str, titles: list[str], x_thread: str) -> bool:
     """通过飞书自定义机器人发送每日情报交互式卡片"""
     webhook_url = (os.getenv("FEISHU_WEBHOOK_URL") or "").strip()
     if not webhook_url:
         print("ℹ️ 未配置 FEISHU_WEBHOOK_URL，跳过飞书推送。")
-        return
+        return False
 
     workbench_url = f"{site_url()}/output/social/{date_str}_wechat.html"
 
@@ -71,8 +71,9 @@ def send_feishu_notify(date_str: str, titles: list[str], x_thread: str):
     try:
         with httpx.Client(timeout=15.0) as client:
             resp = client.post(webhook_url, json=card_payload).raise_for_status().json()
-            if resp.get("code") == 0 or resp.get("StatusCode") == 0:
+            if resp.get("code", resp.get("StatusCode")) == 0:
                 print("📲 飞书卡片推送成功！")
+                return True
             else:
                 raise RuntimeError("飞书拒绝了推送请求")
     except (httpx.HTTPError, ValueError):
@@ -80,10 +81,15 @@ def send_feishu_notify(date_str: str, titles: list[str], x_thread: str):
 
 
 def notify_edition(day):
-    data = read_json(OUTPUT / "cards" / f"{day}.json")
-    titles = [entry["title"] for entry in data["editorial"]["titles"]]
-    send_feishu_notify(day, titles, (SOCIAL / f"{day}_x_thread.md").read_text(encoding="utf-8"))
-    save_json("data/notification.json", {"day": day, "sent": True})
+    path = OUTPUT / "cards" / f"{day}.json"
+    if path.is_file():
+        titles = [entry["title"] for entry in read_json(path)["editorial"]["titles"]]
+    else:
+        header = (SOCIAL / f"{day}_wechat.md").read_text(encoding="utf-8").partition("\n---")[0]
+        titles = re.findall(r"^- (.+)$", header, re.MULTILINE)
+    thread = (SOCIAL / f"{day}_x_thread.md").read_text(encoding="utf-8")
+    if send_feishu_notify(day, titles, thread):
+        save_json("data/notification.json", {"day": day, "sent": True})
 
 
 if __name__ == "__main__":
