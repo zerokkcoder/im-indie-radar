@@ -2,39 +2,81 @@ name: Daily AI Indie Radar
 
 on:
   schedule:
-    - cron: '0 0 * * *'  # 每天 UTC 00:00（北京时间 08:00）自动运行
-  workflow_dispatch:       # 支持在 GitHub 页面手动一键触发测试
+    - cron: '0 0 * * *'
+  workflow_dispatch:
 
-permissions:
-  contents: write
+concurrency:
+  group: daily-indie-radar
+  cancel-in-progress: false
 
 jobs:
   run-radar:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Run Radar Pipeline
+      - name: Generate edition
+        id: radar
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
-          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          LLM_FALLBACK_MODELS: ${{ vars.LLM_FALLBACK_MODELS }}
+          RADAR_INTERESTS: ${{ vars.RADAR_INTERESTS }}
+          RADAR_ISSUES: ${{ vars.RADAR_ISSUES }}
+          SITE_URL: ${{ vars.SITE_URL }}
         run: python -u main.py
 
-      - name: Commit and push daily report & DB
+      - name: Persist reports and retry queue
+        if: always() && (steps.radar.outcome == 'success' || steps.radar.outcome == 'failure')
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "AI Radar Bot"
-          git add data/ output/ index.html feed.xml
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update daily radar report" && git push)
+          git add data/radar.db output/
+          for page in index.html feed.xml data/notification.json; do
+            if test -f "$page"; then git add "$page"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update daily radar report"
+            git push
+          fi
+
+      - name: Prepare static site
+        run: |
+          mkdir -p _site/output
+          cp index.html _site/
+          if test -f feed.xml; then cp feed.xml _site/; fi
+          for dir in fragments social; do
+            if test -d "output/$dir"; then cp -r "output/$dir" _site/output/; fi
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Notify after deployment
+        if: steps.radar.outputs.edition != ''
+        env:
+          EDITION: ${{ steps.radar.outputs.edition }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          SITE_URL: ${{ vars.SITE_URL || steps.deploy.outputs.page_url }}
+        run: |
+          python -m src.notifier
+          git add data/notification.json
+          git commit -m "chore: record radar notification status"
+          git push

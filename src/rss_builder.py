@@ -1,10 +1,10 @@
 import glob
 import os
-import re
 from datetime import datetime, timezone, timedelta
 from email.utils import format_datetime
 import xml.etree.ElementTree as ET
-import markdown
+from src.config import site_url as public_url
+from src.render import render_md
 
 def build_rss_feed(limit: int = 20):
     """扫描最近 N 期简报生成标准 RSS 2.0 订阅源 feed.xml"""
@@ -13,13 +13,10 @@ def build_rss_feed(limit: int = 20):
         print("ℹ️ 暂无简报文件，跳过 feed.xml 生成。")
         return
 
-    gh_user = os.getenv("GITHUB_REPOSITORY_OWNER", "zerokkcoder")
-    repo_name = os.getenv("GITHUB_REPOSITORY", "zerokkcoder/im-indie-radar").split("/")[-1]
-    pages_host = f"{gh_user}.github" + "." + "io"
-    site_url = f"https://{pages_host}/{repo_name}"
+    site_url = public_url()
     feed_url = f"{site_url}/feed.xml"
 
-    rss = ET.Element("rss", version="2.0", attrib={"xmlns:atom": "http://w3.org"})
+    rss = ET.Element("rss", version="2.0", attrib={"xmlns:atom": "http://www.w3.org/2005/Atom"})
     channel = ET.SubElement(rss, "channel")
 
     ET.SubElement(channel, "title").text = "🛰️ AI 开源与海外独立开发情报雷达"
@@ -35,8 +32,7 @@ def build_rss_feed(limit: int = 20):
         with open(path, "r", encoding="utf-8") as f:
             raw_md = f.read()
 
-        cleaned_md = re.sub(r"^#\s+.*?\n+", "", raw_md.strip(), count=1)
-        html_content = markdown.markdown(cleaned_md, extensions=["extra", "sane_lists"])
+        html_content = render_md(raw_md, strip_heading=True)
 
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = f"📡 {date_str} AI 开源与独立开发精选拆解"

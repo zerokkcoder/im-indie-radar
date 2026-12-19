@@ -1,126 +1,149 @@
 import re
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlsplit
+
 import feedparser
 import httpx
 from bs4 import BeautifulSoup
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
-}
+from src.config import WORKERS, options
+from src.db import canonical, product_id
 
-HN_HOST = "hacker-news" + "." + "firebaseio" + "." + "com"
-HN_WEB = "news" + "." + "ycombinator" + "." + "com"
-GH_HOST = "github" + "." + "com"
-PH_HOST = "www" + "." + "producthunt" + "." + "com"
-
-# 预编译单词边界正则，避免 Hawaiian 等词被误匹配
-AI_INDIE_PATTERN = re.compile(
-    r"\b(ai|llm|agent|mcp|open[- ]source|indie|saas|gpt|claude|rag|workflow|model|automation|crawler|bot)\b",
+HEADERS = {"User-Agent": "IM-Indie-Radar/2.0 (+https://github.com/zerokkcoder/im-indie-radar)"}
+INTEREST = re.compile(
+    r"\b(ai|llms?|agents?|mcp|open[- ]source|indie|saas|gpt|claude|rag|workflows?|models?|automation|crawler|bots?)\b",
     re.I,
 )
 
-def fetch_hn_top_ai_stories(limit: int = 35) -> list[dict]:
-    """1. 抓取 Hacker News 热门帖并正则精准初筛"""
-    results = []
-    api_base = f"https://{HN_HOST}/v0"
-    try:
-        with httpx.Client(timeout=10.0, headers=HEADERS) as client:
-            top_ids = client.get(f"{api_base}/topstories.json").json()[:limit]
-            for item_id in top_ids:
-                item = client.get(f"{api_base}/item/{item_id}.json").json()
-                if not item or "title" not in item:
-                    continue
-                if AI_INDIE_PATTERN.search(item["title"]):
-                    results.append({
-                        "id": f"hn_{item_id}",
-                        "source": "Hacker News",
-                        "title": item["title"],
-                        "url": item.get("url", f"https://{HN_WEB}/item?id={item_id}"),
-                        "description": item.get("text", "")[:1000],
-                    })
-    except Exception as e:
-        print(f"[Warn] Hacker News 抓取异常: {e}")
-    return results
 
-def fetch_github_trending(since: str = "daily") -> list[dict]:
-    """2. 抓取 GitHub Trending（支持 daily 日榜与 weekly 周榜）"""
-    results = []
-    source_label = "GitHub Trending (日榜)" if since == "daily" else "GitHub Trending (周榜)"
+def get(client, url):
+    return client.get(url).raise_for_status()
+
+
+def hn(client):
+    base = "https://hacker-news.firebaseio.com/v0"
+    ids = {}
+    for feed, limit in [("topstories", 35), ("showstories", 12), ("askstories", 12)]:
+        try:
+            ids.update(dict.fromkeys(get(client, f"{base}/{feed}.json").json()[:limit]))
+        except (ValueError, httpx.HTTPError) as exc:
+            print(f"[HN] {feed} {type(exc).__name__}")
+
+    def story(uid):
+        try:
+            row = get(client, f"{base}/item/{uid}.json").json() or {}
+            title = row.get("title", "")
+            if INTEREST.search(title):
+                return dict(id=f"hn_{uid}", source="Hacker News", title=title,
+                            url=row.get("url") or f"https://news.ycombinator.com/item?id={uid}",
+                            description=BeautifulSoup(row.get("text") or "", "html.parser").get_text(" ")[:1000])
+        except (ValueError, httpx.HTTPError) as exc:
+            print(f"[HN] {uid} {type(exc).__name__}")
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        return list(filter(None, pool.map(story, ids)))
+
+
+def github(client, since):
+    page = get(client, f"https://github.com/trending?since={since}")
+    result = []
+    for row in BeautifulSoup(page.text, "html.parser").select("article.Box-row"):
+        anchor = row.select_one("h2 a[href]")
+        if not anchor:
+            continue
+        name = anchor["href"].strip("/")
+        desc = row.p.get_text(" ", strip=True) if row.p else ""
+        stars = row.select_one('a[href$="/stargazers"]')
+        count = stars.get_text(strip=True).replace(",", "") if stars else ""
+        if INTEREST.search(f"{name} {desc}"):
+            result.append(dict(id="gh_" + name, title=name, url=f"https://github.com/{name}",
+                               source="GitHub Trending", description=desc,
+                               stars=int(count) if count.isdigit() else None))
+    return result
+
+
+def product_hunt(client):
+    feed = feedparser.parse(get(client, "https://www.producthunt.com/feed").content)
+    result = []
+    for entry in feed.entries[:25]:
+        title = entry.get("title", "").strip()
+        text = BeautifulSoup(entry.get("summary", ""), "html.parser").get_text(" ", strip=True)
+        link = entry.get("link", "")
+        if link and INTEREST.search(f"{title} {text}"):
+            result.append(dict(id=product_id(link), source="Product Hunt", title=title,
+                               url=link, description=text[:800]))
+    return result
+
+
+def issues(client, repo):
+    if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
+        raise ValueError("RADAR_ISSUES 需要 owner/repo")
+    rows = get(client, f"https://api.github.com/repos/{repo}/issues?state=open&per_page=10").json()
+    return [dict(id=f"issue_{row['id']}", source="GitHub Issues", title=f"{repo} · {row['title']}",
+                 description=(row.get("body") or "")[:600], url=row["html_url"])
+            for row in rows if "pull_request" not in row]
+
+
+def star_snapshot(client, url):
+    parts = urlsplit(url)
+    name = parts.path.strip("/")
+    if parts.hostname != "github.com" or not re.fullmatch(r"[\w.-]+/[\w.-]+", name):
+        return []
+    repo = get(client, f"https://api.github.com/repos/{name}").json()
+    return [dict(id="gh_" + name, title=name, url=url, source="Star 回访",
+                 description=repo.get("description") or "", stars=repo["stargazers_count"],
+                 snapshot=True)]
+
+
+def fetch_all_sources(watch=()):
+    jobs = [("GitHub 日榜", github, "daily"), ("GitHub 周榜", github, "weekly"),
+            ("Product Hunt", product_hunt), ("HN", hn)]
+    jobs.extend((repo, issues, repo) for repo in options("RADAR_ISSUES")[:5])
+    jobs.extend(("Star 回访", star_snapshot, url) for url in watch)
+    unique = {}
+    with httpx.Client(timeout=10, headers=HEADERS, follow_redirects=True) as client, \
+            ThreadPoolExecutor(WORKERS) as pool:
+        futures = [(name, pool.submit(func, client, *args)) for name, func, *args in jobs]
+        for name, future in futures:
+            try:
+                rows = future.result()
+                print(f"{name} · {len(rows)} 条")
+                for item in rows:
+                    if urlsplit(item["url"]).scheme not in ("http", "https"):
+                        continue
+                    key = canonical(item["url"])
+                    if not key:
+                        continue
+                    saved = unique.setdefault(key, item)
+                    if item.get("stars") is not None:
+                        saved["stars"] = item["stars"]
+                    sources = saved.setdefault("sources", [])
+                    if item["source"] not in sources:
+                        sources.append(item["source"])
+            except Exception as exc:
+                print(f"[采集失败] {name} {type(exc).__name__}")
+    return list(unique.values())
+
+
+def fetch_page_context(item):
+    """Only a genuine repository README qualifies for A. Never pass error pages to the model."""
     try:
-        with httpx.Client(timeout=10.0, headers=HEADERS) as client:
-            resp = client.get(f"https://{GH_HOST}/trending?since={since}")
+        with httpx.Client(timeout=10, headers=HEADERS, follow_redirects=True) as client:
+            resp = get(client, item["url"])
             soup = BeautifulSoup(resp.text, "html.parser")
-            for article in soup.select("article.Box-row"):
-                h2 = article.select_one("h2 a")
-                if not h2:
-                    continue
-                repo_path = h2["href"].strip("/")
-                desc_tag = article.select_one("p")
-                desc = desc_tag.get_text(strip=True) if desc_tag else ""
-                if AI_INDIE_PATTERN.search(f"{repo_path} {desc}"):
-                    results.append({
-                        # 日榜和周榜统一使用 gh_{repo_path} 作为 ID，天然去重
-                        "id": f"gh_{repo_path}",
-                        "source": source_label,
-                        "title": repo_path,
-                        "url": f"https://{GH_HOST}/{repo_path}",
-                        "description": desc,
-                    })
-    except Exception as e:
-        print(f"[Warn] {source_label} 抓取异常: {e}")
-    return results
-
-def fetch_product_hunt_ai(limit: int = 25) -> list[dict]:
-    """3. 通过官方 RSS 抓取 Product Hunt 最新 AI / 独立开发新品"""
-    results = []
-    feed_url = f"https://{PH_HOST}/feed"
-    try:
-        with httpx.Client(timeout=10.0, headers=HEADERS, follow_redirects=True) as client:
-            resp = client.get(feed_url)
-            feed = feedparser.parse(resp.text)
-            for entry in feed.entries[:limit]:
-                title = entry.get("title", "").strip()
-                summary_raw = entry.get("summary", "")
-                summary_clean = BeautifulSoup(summary_raw, "html.parser").get_text(" ", strip=True)
-                link = entry.get("link", "")
-                item_uid = entry.get("id", link or title)
-
-                if AI_INDIE_PATTERN.search(f"{title} {summary_clean}"):
-                    results.append({
-                        "id": f"ph_{abs(hash(item_uid))}",
-                        "source": "Product Hunt",
-                        "title": title,
-                        "url": link,
-                        "description": summary_clean[:800],
-                    })
-    except Exception as e:
-        print(f"[Warn] Product Hunt 抓取异常: {e}")
-    return results
-
-def fetch_all_sources() -> list[dict]:
-    """聚合四大情报源并做内存级 ID 去重"""
-    raw = (
-        fetch_github_trending(since="daily")
-        + fetch_github_trending(since="weekly")
-        + fetch_product_hunt_ai(limit=25)
-        + fetch_hn_top_ai_stories(limit=35)
-    )
-    seen = set()
-    unique_items = []
-    for item in raw:
-        if item["id"] not in seen:
-            seen.add(item["id"])
-            unique_items.append(item)
-    return unique_items
-
-def fetch_page_context(url: str) -> str:
-    """抓取目标链接纯文本内容（用于给 Agent B 提供深度分析素材）"""
-    try:
-        with httpx.Client(timeout=10.0, headers=HEADERS, follow_redirects=True) as client:
-            resp = client.get(url)
-            soup = BeautifulSoup(resp.text, "html.parser")
-            for tag in soup(["script", "style", "nav", "footer", "header"]):
-                tag.decompose()
-            text = " ".join(soup.stripped_strings)
-            return text[:6000]
-    except Exception as e:
-        return f"正文抓取失败({e})，请结合标题与简介进行分析。"
+            for node in soup.select("script,style,nav,footer,header,form,noscript"):
+                node.decompose()
+            readme = soup.select_one("article.markdown-body") if (
+                resp.url.host == "github.com" and len(resp.url.path.strip("/").split("/")) == 2
+            ) else None
+            content = readme or soup.select_one("main,article") or soup
+            text = " ".join(content.get_text(" ", strip=True).split())
+            if len(text) >= 160 and not re.search(
+                r"just a moment|challenge-platform|verify (you are|you're) human|access denied|enable javascript and cookies",
+                text[:1000], re.I
+            ):
+                return ("A" if readme else "B", text[:5000])
+    except (ValueError, httpx.HTTPError) as exc:
+        print(f"[正文不可用] {item['title']} {type(exc).__name__}")
+    summary = " ".join(item["description"].split())
+    return ("C", summary) if summary else ("D", "")

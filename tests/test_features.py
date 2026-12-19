@@ -1,0 +1,135 @@
+import json
+import os
+import re
+import unittest
+import xml.etree.ElementTree as ET
+from contextlib import closing
+from pathlib import Path
+from unittest.mock import patch
+
+import httpx
+from openai import APIStatusError
+
+import main
+from src import db
+from src.agents import evaluate_items_batch, generate_deep_dive, request_json
+from src.fetcher import fetch_page_context
+from src.notifier import notify_edition
+from src.ranking import score
+from src.trends import trends
+from test_pipeline import DAY, QUOTE, item, model, Offline
+
+
+class Sources(unittest.TestCase):
+    def test_versioned_evidence(self):
+        for url, html, code, grade in [
+            ("https://github.com/org/name", '<article class="markdown-body">' + QUOTE * 10 + "</article>", 200, "A"),
+            ("https://example.com", "<main>" + QUOTE * 8 + "</main>", 200, "B"),
+            ("https://example.com", "Just a moment " + QUOTE * 10, 200, "C"),
+            ("https://example.com", QUOTE * 10, 403, "C"),
+        ]:
+            response = httpx.Response(code, text=html, request=httpx.Request("GET", url))
+            with patch.object(httpx.Client, "get", return_value=response):
+                self.assertEqual(fetch_page_context(dict(item(), url=url))[0], grade)
+
+    def test_weights(self):
+        evaluation = dict(business=10, innovation=8, feasibility=6, reach=4, demand=2)
+        self.assertEqual(score(evaluation, "A"), 7.1)
+        self.assertEqual(score(evaluation, "C"), 6.6)
+
+    def test_validation(self):
+        obj = model("", [item()], 0)["results"][0]
+        with patch("src.agents.request_json", return_value={"results": [
+                dict(obj, business=12), dict(obj, id="mystery"), dict(obj, worth="false")]}):
+            self.assertEqual(evaluate_items_batch([item()]), {})
+        with patch("src.agents.request_json", return_value=dict(model("", {}, 0), summary="只需99美元")):
+            with self.assertRaises(ValueError):
+                generate_deep_dive(item(), "A", QUOTE)
+
+    def test_transient_retries_only(self):
+        with patch.dict(os.environ, {"LLM_API_KEY": "offline", "LLM_MODEL": "test"}, clear=True), \
+                patch("src.agents.OpenAI") as client, patch("src.agents.time.sleep") as sleep:
+            create = client.return_value.__enter__.return_value.chat.completions.create
+            for status, attempts in [(401, 1), (429, 3), (503, 3)]:
+                create.reset_mock()
+                response = httpx.Response(status, request=httpx.Request("POST", "https://example.org"))
+                create.side_effect = APIStatusError("unavailable", response=response, body=None)
+                with self.assertRaises(APIStatusError):
+                    request_json("", {}, 0.2)
+                self.assertEqual(create.call_count, attempts)
+            self.assertEqual(sleep.call_count, 4)
+
+    def test_deltas_require_exact_dates(self):
+        base = dict(item(), day=DAY, stars=100, title="Ask HN: Agent workflow?")
+        rows = [base, dict(base, day="2026-12-18", stars=91), dict(base, day="2026-11-19", stars=80),
+                dict(base, day="2026-12-13", source="Hacker News", stars=None)]
+        result = trends(rows, DAY)
+        self.assertEqual(result["growth"][0]["changes"], {"1": 9, "30": 20})
+        self.assertEqual(result["topics"]["Agent"], 1)
+        self.assertEqual(len(result["multi"]), 1)
+        self.assertEqual(len(result["demands"]), 1)
+
+
+class Publishing(Offline):
+
+    def test_revisit_does_not_count_as_a_second_mention(self):
+        repo = dict(item(), id="gh_x/y", url="https://github.com/x/y", score=9,
+                    source="GitHub Trending", stars=100)
+        with closing(db.connect()) as conn:
+            db.ingest(conn, [repo], DAY)
+            db.published(conn, [repo], DAY)
+            self.assertEqual(db.revisit(conn, "2026-12-20"), [repo["url"]])
+            self.assertEqual(db.revisit(conn, "2026-12-21"), [])
+            db.ingest(conn, [dict(repo, source="Star 回访", stars=108)], "2026-12-20")
+            stats = trends(db.history(conn, "2026-12-20"), "2026-12-20")
+            self.assertEqual(stats["growth"][0]["changes"], {"1": 8})
+            self.assertEqual(stats["multi"], [])
+
+    def test_retry_notification_after_unsuccessful_deploy(self):
+        os.environ["GITHUB_OUTPUT"] = "step.txt"
+        step = Path("step.txt")
+        main.run(DAY)
+        step.write_text("")
+        main.run(DAY)
+        self.assertEqual(step.read_text().strip(), "edition=" + DAY)
+        with patch("src.notifier.send_feishu_notify") as send:
+            notify_edition(DAY)
+            send.assert_called_once()
+        step.write_text("")
+        main.run(DAY)
+        self.assertEqual(step.read_text(), "")
+
+    def test_old_reports_search_and_link(self):
+        Path("output").mkdir()
+        md = "# Daily\n\n### 项目/动态名称：First\n" + "内容" * 700
+        md += "\n\n### 项目/动态名称：Nekt\n\n- **原址链接**：https://example.org/nekt"
+        Path("output/2026-12-19.md").write_text(md, encoding="utf-8")
+        main.run(DAY)
+        self.fetch.assert_not_called()
+        page = Path("index.html").read_text(encoding="utf-8")
+        data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', page)[1])
+        self.assertIn("Nekt", data["issues"][0]["cards"][1]["search"])
+        description = ET.parse("feed.xml").findtext("channel/item/description")
+        self.assertIn('href="https://example.org/nekt"', description)
+
+    def test_all_model_errors_persist(self):
+        with patch("src.ranking.generate_deep_dive", side_effect=RuntimeError("simulated")):
+            with self.assertRaises(RuntimeError):
+                main.run(DAY)
+        self.assertFalse(Path("output/2026-12-19.md").exists())
+        self.fetch.return_value = []
+        self.assertTrue(main.run(DAY))
+
+    def test_independent_source_and_interests(self):
+        os.environ["RADAR_INTERESTS"] = "Agent 7"
+        self.fetch.return_value = [item(i) for i in range(1, 8)] + [item(8, "Hacker News")]
+        main.run(DAY)
+        cards = json.loads(Path("output/cards/2026-12-19.json").read_text(encoding="utf-8"))["cards"]
+        self.assertEqual(cards[0]["title"], "Agent 7")
+        self.assertEqual(cards[1]["source"], "Hacker News")
+
+    def test_history_deduplicates_urls_across_sources(self):
+        with closing(db.connect()) as conn:
+            db.ingest(conn, [item(), dict(item(), source="Hacker News", id="hn_1")], DAY)
+            self.assertEqual(len(list(db.candidates(conn, ["new"]))), 1)
+            self.assertEqual(len(db.history(conn, DAY)), 2)

@@ -1,15 +1,12 @@
 import html
 import re
-import markdown
+from src.render import render_md
 
 def convert_md_to_wechat_html(md_text: str, titles: list[str] | None = None) -> str:
     """生成带【标题单点复制 + 富文本正文一键复制】工作台的莫奈黄公众号 HTML"""
     cleaned_md = re.sub(r"\n{3,}", "\n\n", md_text.strip())
 
-    html_body = markdown.markdown(
-        cleaned_md,
-        extensions=["extra", "sane_lists"]
-    )
+    html_body = render_md(cleaned_md)
 
     # 莫奈黄纯色色板（100% 通过微信深色模式检测）
     styles = {

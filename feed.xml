@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:atom="http://w3.org" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>🛰️ AI 开源与海外独立开发情报雷达</title>
     <link>https://zerokkcoder.github.io/im-indie-radar</link>
@@ -43,10 +43,10 @@
 &lt;p&gt;复制它：中高，Rust + GPUI 编译重、桌面音频采集需要分别处理三个平台、仓库是个 Russ+TS 多语言 monorepo（turbo + pnpm + Cargo + process-compose）。建议只 fork 转写和存储模块，UI 用自己的栈重写。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://github.com/fastrepl/anarlog&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://github.com/fastrepl/anarlog" rel="noopener noreferrer"&gt;https://github.com/fastrepl/anarlog&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：gpui（zed-industries/gpui）&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -74,10 +74,10 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：中。需要 Rust 基础，还要处理 Linux 下的 wayland、x11 等系统依赖，可能还要手动应用 EGL 和事件循环的上游补丁；文档以英文为主。但运行 &lt;code&gt;cargo add&lt;/code&gt; 后套用官方 hello_world 示例，十几分钟就能打开第一个窗口。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://github.com/zed-industries/gpui&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://github.com/zed-industries/gpui" rel="noopener noreferrer"&gt;https://github.com/zed-industries/gpui&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：B8Grid&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;核心定位&lt;/strong&gt;：解决“多个 AI coding agent 同时改同一个仓库会冲突”这个痛点；具体做法是给并行的 AI 写码任务提供一套类似源代码管理（Git）的隔离、编排与合并层。&lt;/li&gt;
@@ -92,9 +92,9 @@
 &lt;li&gt;&lt;strong&gt;内容矩阵素材&lt;/strong&gt;：多 agent 并行在 git 历史中处理冲突的画面感很强，天然适合做 Demo 视频、对比评测和“我让 10 个 AI 同时写代码”系列，先用内容吸引用户，再卖工具。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;兜底能力可以收费&lt;/strong&gt;：冲突自动解决、失败任务自动重试、token 消耗看板；这三块可直接作为 Pro 版功能。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：中 —— 需要熟悉 git worktree 和 agent CLI，而且多 agent 并发会成倍放大 token 账单与合并冲突治理成本，如果不理解问题根源，就很容易做成一个只能演示、无法实际使用的工具。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/b8grid&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/b8grid" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/b8grid&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：Leonxlnx/cinetic&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -121,10 +121,10 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：中（本地只需要 Python 3.10+ 和带 libx264 的 FFmpeg，不需要显卡；但还需要 Node 环境和一个会写代码的 Agent。整片 1080p60 渲染比较耗时，建议先用单帧和联系表验证，不必一开始就渲染全片。）&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://github.com/Leonxlnx/cinetic&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://github.com/Leonxlnx/cinetic" rel="noopener noreferrer"&gt;https://github.com/Leonxlnx/cinetic&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：unitycatalog/unitycatalog（Unity Catalog）&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -151,10 +151,10 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：中。用 &lt;code&gt;docker compose up&lt;/code&gt; 起服务本身门槛低，但要真正用起来，需要理解 catalog/metastore/对象模型和鉴权配置；并且本体层还在原型分支，文档以英文为主。不过它不依赖 GPU，笔记本就能跑。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://github.com/unitycatalog/unitycatalog&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://github.com/unitycatalog/unitycatalog" rel="noopener noreferrer"&gt;https://github.com/unitycatalog/unitycatalog&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr /&gt;</description>
+&lt;hr/&gt;</description>
       <pubDate>Sat, 19 Dec 2026 08:00:00 +0800</pubDate>
     </item>
     <item>
@@ -178,12 +178,12 @@
 &lt;li&gt;&lt;strong&gt;内容矩阵副产品&lt;/strong&gt;：每周“MCP 安全红黑榜”、可分享的扫描报告 PDF，天然是精准引流素材，也可反哺自家目录站的 SEO。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;横向平移&lt;/strong&gt;：同一套“预接入尽调”逻辑可以直接复刻到 n8n 社区工作流模板审核、Coze/Dify 插件市场上架检测、浏览器扩展权限审计、npm/PyPI 包的行为审计——赛道小、竞争少、痛点真实。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：低（做出可用 v1）；中（做到可商业化，难点在跨平台沙箱隔离、行为日志降噪以及把误报率压到客户敢用的水平）&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/plumbline&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/plumbline" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/plumbline&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;blockquote&gt;
 &lt;p&gt;注：该页面正文被 Cloudflare 拦截，以上拆解基于其公开定位（“连接前先看 MCP server 真实行为”）与 MCP 协议常识反推，具体实现细节建议直接跑一遍产物验证。&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：google-gemini/gemini-skills&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;核心定位&lt;/strong&gt;：官方出品的“技能包”合集，把 Gemini API 的最新用法压缩成轻量上下文并注入 AI 编程助手，解决“模型训练数据过期、写出来的代码是老版本接口”这一实际问题。&lt;/li&gt;
@@ -198,9 +198,9 @@
 &lt;li&gt;&lt;strong&gt;无需 GPU 的 B2B 自动化&lt;/strong&gt;：&lt;code&gt;gemini-api-cli&lt;/code&gt; 这类“命令行调用模型 + &lt;code&gt;--jq&lt;/code&gt;/&lt;code&gt;--body&lt;/code&gt; 脚本化”的技能，可直接包装成批处理服务（批量出图、文件/YouTube 分析、音频转写），售卖的核心是“省掉搭建 Pipeline 的时间”，并不是模型调用差价。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;新的变现方式&lt;/strong&gt;：Skill 是纯文本资产，边际成本为零。可以做“行业 skill 订阅包”，卖持续维护（跟随 SDK 更新），而不是一次性卖软件。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：低 —— &lt;code&gt;npx skills add google-gemini/gemini-skills --skill gemini-api-dev&lt;/code&gt; 一行即可安装，不需要显卡或微调环境，只要求一个按量付费的 Gemini API Key；但要把这套模式改造成自己的垂直 skill，需要先读懂它的目录结构与注入机制。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://github.com/google-gemini/gemini-skills&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://github.com/google-gemini/gemini-skills" rel="noopener noreferrer"&gt;https://github.com/google-gemini/gemini-skills&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：Ateve&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -223,13 +223,13 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：&lt;strong&gt;中&lt;/strong&gt;。作为使用者接入 API 门槛极低（兼容 OpenAI、Exa 风格接口，换一个 base_url 即可）；但要真正复制它“低成本”的架构，你必须自己解决抓取稳定性、反爬和缓存失效这三件事，这部分只靠调用 API 无法得到。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/ateve&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/ateve" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/ateve&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;blockquote&gt;
 &lt;p&gt;提醒：该站点正文被 Cloudflare 拦截，无法获取文档和定价细节。上线前建议先去 Product Hunt 评论区确认它是否真能“免 key 试用”，以及数据源是自建索引还是转售三方 SERP——这决定了它毛利率是 10% 还是 70%，也决定了你该自建还是转售。&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：Gemini Live 1 &amp;amp; Gemini Live Duplex 1&lt;/h3&gt;
 &lt;blockquote&gt;
 &lt;p&gt;备注：Product Hunt 原页面被 Cloudflare 拦截，未能抓到正文。以下拆解基于该系列公开的 Live API 能力，并结合 Product Hunt 简介（“能同时看、听、说的实时 AI”）整理，请以官方文档的版本号与价格为准。&lt;/p&gt;
@@ -257,10 +257,10 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：&lt;strong&gt;中&lt;/strong&gt;。不需要显卡，也不需要模型知识，它只是 API；但流式音频的 16kHz 输入、24kHz 输出采样处理、回声消除、麦克风降噪和打断状态机，才是真正需要花时间处理的地方。Web 端用 &lt;code&gt;getUserMedia&lt;/code&gt; 加 AudioWorklet 接入最快。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/google&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/google" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/google&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：EvalRouter by Kimpton&lt;/h3&gt;
 &lt;blockquote&gt;
 &lt;p&gt;说明：抓取到的 Product Hunt 页面被 Cloudflare 人机验证拦住，正文为空。以下基于官方标语 “One platform to run, compare and automate AI evals” 以及产品命名做拆解；涉及架构的部分为推断，不是官方原文。&lt;/p&gt;
@@ -285,10 +285,10 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：&lt;strong&gt;中&lt;/strong&gt;。零显卡完全可行，全程通过 API 调用即可；真正困难的是构造能反映真实业务的测试集，以及让 judge 模型的判定稳定，而不是安装工具。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/evalrouter-by-kimpton-2&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/evalrouter-by-kimpton-2" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/evalrouter-by-kimpton-2&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr /&gt;</description>
+&lt;hr/&gt;</description>
       <pubDate>Fri, 18 Dec 2026 08:00:00 +0800</pubDate>
     </item>
     <item>
@@ -325,11 +325,11 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：中 —— 模型调用零门槛（纯 API），难的是沙箱复现环境、会话回放采集和 CI 权限打通，这几块是纯工程活而非 AI 活。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/gleap"&gt;https://www.producthunt.com/products/gleap&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/gleap" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/gleap&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;em&gt;备注：Product Hunt 正文被 Cloudflare 的 JavaScript 校验页拦截，以上基于其公开定位与同类 agentic 修复流水线的常见实现拆解，具体功能细节请以官网为准。&lt;/em&gt;&lt;/p&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：Nemotron 3.5 Decision（NVIDIA）&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -351,13 +351,13 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：中 —— 调用模型本身不难，但要让它在你自己的流程里稳定输出可用决策，需要自己设计输出 schema、造评估集、写置信度兜底策略；本地跑量化版还需要一点 GPU 环境经验。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/nvidia&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/nvidia" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/nvidia&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;blockquote&gt;
 &lt;p&gt;⚠️ 核验提示：该 Product Hunt 页面存在反爬（正文未取到），上述技术细节基于 Nemotron 3 系列已公开信息与“Decision”命名推断，具体参数规格、许可证条款请以 NVIDIA 官方模型卡为准。&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：Zots&lt;/h3&gt;
 &lt;blockquote&gt;
 &lt;p&gt;⚠️ 信息受限说明：Product Hunt 原页被 Cloudflare 验证拦截，正文未抓取到。以下拆解基于其官方一句话定位（“The agent-to-agent layer for your coding agents”）加上同类 agent 通信层的通用工程形态推演；“技术架构亮点”部分属于&lt;strong&gt;口径推断&lt;/strong&gt;，不是已验证事实，建议自行打开原链接核对细节。&lt;/p&gt;
@@ -385,10 +385,10 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：&lt;strong&gt;中&lt;/strong&gt;。不需要显卡、不需要训练，纯 API + 状态机即可复刻；但要真正做好，得能理清 agent 循环、上下文窗口管理和失败重试，这是精力成本而不是硬件成本。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/zots&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/zots" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/zots&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：Cap Table by Lovie&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -415,10 +415,10 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：中 —— 技术上不难（API + 字段抽取 + 一个 MCP server 的量级），难在把 SAFE 的 pre/post-money、MFN、pro-rata 和多轮堆叠转换算对；算错一次，B 端客户就没了。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/captable-by-lovie&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/captable-by-lovie" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/captable-by-lovie&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：Freesolo Gym&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -442,11 +442,11 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：中（概念成熟、不用发明算法，难度在于整理干净的交互数据和搭建评测集；零 GPU 也能跑通，但没有 1k+ 条干净样本就不要开始）&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/freesolo-gym&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/freesolo-gym" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/freesolo-gym&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;em&gt;注：该页正文被 Cloudflare 拦截（仅可见 Product Hunt 一句话简介 “Turn your AI product into a model you own” 及产品名中的 “Gym”），以上架构与变现拆解基于定位推断，非官方文档确认；建议实机验证其是否支持 RL/偏好优化而非仅 SFT。&lt;/em&gt;&lt;/p&gt;
-&lt;hr /&gt;</description>
+&lt;hr/&gt;</description>
       <pubDate>Thu, 17 Dec 2026 08:00:00 +0800</pubDate>
     </item>
     <item>
@@ -468,12 +468,12 @@
   3. &lt;strong&gt;做流量型的流量入口&lt;/strong&gt;：把降噪前后对比做成可在线试听的小工具或对比视频，以免费试用 1 分钟为入口，再做付费导出；短视频素材“人声清洗前后对比”，本身就有天然传播性。
   4. &lt;strong&gt;封装成插件和虚拟麦克风&lt;/strong&gt;：OBS 插件、桌面虚拟音频设备、剪辑软件插件、会议软件增强，这些形态按席位或买断收费，比 API 计费更容易被个人和小团队接受。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：中。调用 API 本身很低门槛，但把实时音频链路接对（采样率、帧长、抖动缓冲、AEC 与 VAD 的顺序）是真正容易踩坑的地方；另外商用按分钟计费，需要先算清单位成本再定价。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/krisp&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/krisp" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/krisp&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;blockquote&gt;
 &lt;p&gt;注：Product Hunt 详情页正文被 Cloudflare 拦截，抓取失败，以上拆解基于 Krisp 公开产品资料和其降噪 API/SDK 的通用实现路径；具体延迟、定价和接入形态以官方文档为准。&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：Stack Overflow for Agents&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -498,13 +498,13 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：中。技术栈不需要 GPU、不需要模型训练（检索 + 沙箱 + MCP 封装即可），难点在&lt;strong&gt;领域知识的持续投入&lt;/strong&gt;和验证环境的维护成本，而非算力门槛。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/stack-overflow&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/stack-overflow" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/stack-overflow&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;blockquote&gt;
 &lt;p&gt;注：该 Product Hunt 页面受 Cloudflare 拦截，正文未能抓取，以上架构判断基于其公开定位与同类 Agent 知识库的通行做法推演；建议自行访问原链接核对实际形态（是否已提供 MCP Server、验证机制的具体实现方式）再决定是否投入。&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：Stoic Browser&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;核心定位&lt;/strong&gt;：给每个 AI Agent 一个“自己登录过”的独立浏览器身份，独立 Cookie、独立会话、独立登录态，互不串号。&lt;/li&gt;
@@ -518,9 +518,9 @@
 &lt;li&gt;&lt;strong&gt;零显卡可行，预算极低&lt;/strong&gt;。这是纯 CPU 工作负载：本地用 Playwright 加 profile 目录即可跑通 MVP，一台 1C2G 的小 VPS 就能支撑数个并发工作区。整条链路不需要 GPU、不需要模型微调，难点在工程细节，不在算力。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;真正的成本在合规&lt;/strong&gt;。平台的反自动化检测、账号封禁和 ToS 风险，才是这类产品最大的隐性成本和护城河，因此优先选择客户自己拥有账号的 B2B 场景，避开灰色多开养号业务。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：中（浏览器自动化和 profile 隔离两天就能出 demo；难的是登录态的安全加密存储、并发资源控制，以及对抗反自动化检测并让流程稳定运行。）&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/stoic-browser&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/stoic-browser" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/stoic-browser&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：Recallnor&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -546,13 +546,13 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：低（只需要扫描本地目录，使用纯文件操作，没有模型依赖；读者无需具备机器学习背景，一个周末可以写出 MVP）。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/recallnor&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/recallnor" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/recallnor&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;blockquote&gt;
 &lt;p&gt;备注：该页面受 Cloudflare 保护，正文未能抓取；以上工程细节是根据 Claude Code 本地会话存储机制做出的合理推断，具体实现以官方仓库为准。&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;hr /&gt;
+&lt;hr/&gt;
 &lt;h3&gt;项目/动态名称：Nekt&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -576,13 +576,13 @@
 &lt;p&gt;&lt;strong&gt;上手门槛&lt;/strong&gt;：&lt;strong&gt;中&lt;/strong&gt;。协议和 SDK 现成、完全不碰 GPU，但多数据源鉴权、token 预算控制、Agent 反复调用工具时的稳定性，是真正会消耗时间的地方。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：https://www.producthunt.com/products/nekt&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原址链接&lt;/strong&gt;：&lt;a href="https://www.producthunt.com/products/nekt" rel="noopener noreferrer"&gt;https://www.producthunt.com/products/nekt&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;blockquote&gt;
 &lt;p&gt;备注：该产品官网受 Cloudflare 拦截（正文未取到），以上架构判断基于其公开定位“Context platform for AI agents through a single MCP”推断，细节请以实际文档为准。&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;hr /&gt;</description>
+&lt;hr/&gt;</description>
       <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
     </item>
   </channel>

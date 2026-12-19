@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>独立开发情报雷达 · Indie Radar</title>
+<link rel="alternate" type="application/rss+xml" href="feed.xml">
+<style>__CSS__</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" href="?"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f5b832"/><path d="M16 5a11 11 0 1 0 11 11M16 10a6 6 0 1 0 6 6M16 16 26 6" stroke="currentColor" stroke-width="2" fill="none"/></svg>INDIE RADAR</a>
+  <a href="https://github.com/__REPO__" target="_blank" rel="noopener">GitHub ↗</a><a href="feed.xml">订阅 RSS</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div><div class="eyebrow" id="stats"></div><h1>独立开发情报雷达</h1><p>发现 AI 工具、开源项目与值得验证的产品机会。</p></div>
+    <svg class="scope" viewBox="0 0 360 180" aria-hidden="true">
+      <g fill="none" stroke="#bc861b" opacity=".55"><circle cx="196" cy="90" r="40"/><circle cx="196" cy="90" r="78"/><circle cx="196" cy="90" r="117"/><circle cx="196" cy="90" r="154"/><path d="M0 90h360M196 0v180M106 0l180 180M106 180 286 0" stroke-dasharray="4 5"/></g>
+      <path d="M196 90 315 2 A148 148 0 0 1 344 90Z" fill="#ffbd26" opacity=".48"/><path d="M196 90 315 2" stroke="#8e5d0f" stroke-width="2"/>
+      <g fill="#3b3224"><circle cx="196" cy="90" r="5"/><circle cx="125" cy="57" r="4"/><circle cx="99" cy="155" r="4"/></g>
+      <g fill="#da7c12"><circle cx="262" cy="46" r="7"/><circle cx="296" cy="149" r="4"/></g>
+    </svg>
+  </section>
+  <nav id="tabs" class="row" aria-label="主栏目">
+    <button data-tab="cards">项目发现</button><button data-tab="daily">每日简报</button>
+    <button data-tab="studio">选题工作台</button><button data-tab="trends">需求与趋势</button><button data-tab="week">周报</button>
+  </nav>
+  <div id="filters" class="row">
+    <input type="search" id="q" placeholder="搜索所有期次的项目、技术或需求" aria-label="全文搜索">
+    <select id="category" aria-label="分类"></select><select id="source" aria-label="来源"></select>
+    <select id="status" aria-label="阅读状态"><option value="">全部状态</option><option>已收藏</option><option>稍后读</option><option>已发布</option></select>
+  </div>
+  <div class="row" id="datebar"><select id="date" aria-label="选择日期"></select><div id="links" class="row"></div></div>
+  <div id="body"></div>
+  <div id="toast" role="status" hidden></div>
+</main>
+<footer>Indie Radar · 模型分析仅供参考，请以原始资料为准。收藏与偏好仅保存在当前浏览器。</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>__JS__</script>
+</body></html>

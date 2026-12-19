@@ -13,12 +13,12 @@
   3. <strong>做流量型的流量入口</strong>：把降噪前后对比做成可在线试听的小工具或对比视频，以免费试用 1 分钟为入口，再做付费导出；短视频素材“人声清洗前后对比”，本身就有天然传播性。
   4. <strong>封装成插件和虚拟麦克风</strong>：OBS 插件、桌面虚拟音频设备、剪辑软件插件、会议软件增强，这些形态按席位或买断收费，比 API 计费更容易被个人和小团队接受。</li>
 <li><strong>上手门槛</strong>：中。调用 API 本身很低门槛，但把实时音频链路接对（采样率、帧长、抖动缓冲、AEC 与 VAD 的顺序）是真正容易踩坑的地方；另外商用按分钟计费，需要先算清单位成本再定价。</li>
-<li><strong>原址链接</strong>：https://www.producthunt.com/products/krisp</li>
+<li><strong>原址链接</strong>：<a href="https://www.producthunt.com/products/krisp" rel="noopener noreferrer">https://www.producthunt.com/products/krisp</a></li>
 </ul>
 <blockquote>
 <p>注：Product Hunt 详情页正文被 Cloudflare 拦截，抓取失败，以上拆解基于 Krisp 公开产品资料和其降噪 API/SDK 的通用实现路径；具体延迟、定价和接入形态以官方文档为准。</p>
 </blockquote>
-<hr />
+<hr/>
 <h3>项目/动态名称：Stack Overflow for Agents</h3>
 <ul>
 <li>
@@ -43,13 +43,13 @@
 <p><strong>上手门槛</strong>：中。技术栈不需要 GPU、不需要模型训练（检索 + 沙箱 + MCP 封装即可），难点在<strong>领域知识的持续投入</strong>和验证环境的维护成本，而非算力门槛。</p>
 </li>
 <li>
-<p><strong>原址链接</strong>：https://www.producthunt.com/products/stack-overflow</p>
+<p><strong>原址链接</strong>：<a href="https://www.producthunt.com/products/stack-overflow" rel="noopener noreferrer">https://www.producthunt.com/products/stack-overflow</a></p>
 </li>
 </ul>
 <blockquote>
 <p>注：该 Product Hunt 页面受 Cloudflare 拦截，正文未能抓取，以上架构判断基于其公开定位与同类 Agent 知识库的通行做法推演；建议自行访问原链接核对实际形态（是否已提供 MCP Server、验证机制的具体实现方式）再决定是否投入。</p>
 </blockquote>
-<hr />
+<hr/>
 <h3>项目/动态名称：Stoic Browser</h3>
 <ul>
 <li><strong>核心定位</strong>：给每个 AI Agent 一个“自己登录过”的独立浏览器身份，独立 Cookie、独立会话、独立登录态，互不串号。</li>
@@ -63,9 +63,9 @@
 <li><strong>零显卡可行，预算极低</strong>。这是纯 CPU 工作负载：本地用 Playwright 加 profile 目录即可跑通 MVP，一台 1C2G 的小 VPS 就能支撑数个并发工作区。整条链路不需要 GPU、不需要模型微调，难点在工程细节，不在算力。</li>
 <li><strong>真正的成本在合规</strong>。平台的反自动化检测、账号封禁和 ToS 风险，才是这类产品最大的隐性成本和护城河，因此优先选择客户自己拥有账号的 B2B 场景，避开灰色多开养号业务。</li>
 <li><strong>上手门槛</strong>：中（浏览器自动化和 profile 隔离两天就能出 demo；难的是登录态的安全加密存储、并发资源控制，以及对抗反自动化检测并让流程稳定运行。）</li>
-<li><strong>原址链接</strong>：https://www.producthunt.com/products/stoic-browser</li>
+<li><strong>原址链接</strong>：<a href="https://www.producthunt.com/products/stoic-browser" rel="noopener noreferrer">https://www.producthunt.com/products/stoic-browser</a></li>
 </ul>
-<hr />
+<hr/>
 <h3>项目/动态名称：Recallnor</h3>
 <ul>
 <li>
@@ -91,13 +91,13 @@
 <p><strong>上手门槛</strong>：低（只需要扫描本地目录，使用纯文件操作，没有模型依赖；读者无需具备机器学习背景，一个周末可以写出 MVP）。</p>
 </li>
 <li>
-<p><strong>原址链接</strong>：https://www.producthunt.com/products/recallnor</p>
+<p><strong>原址链接</strong>：<a href="https://www.producthunt.com/products/recallnor" rel="noopener noreferrer">https://www.producthunt.com/products/recallnor</a></p>
 </li>
 </ul>
 <blockquote>
 <p>备注：该页面受 Cloudflare 保护，正文未能抓取；以上工程细节是根据 Claude Code 本地会话存储机制做出的合理推断，具体实现以官方仓库为准。</p>
 </blockquote>
-<hr />
+<hr/>
 <h3>项目/动态名称：Nekt</h3>
 <ul>
 <li>
@@ -121,10 +121,10 @@
 <p><strong>上手门槛</strong>：<strong>中</strong>。协议和 SDK 现成、完全不碰 GPU，但多数据源鉴权、token 预算控制、Agent 反复调用工具时的稳定性，是真正会消耗时间的地方。</p>
 </li>
 <li>
-<p><strong>原址链接</strong>：https://www.producthunt.com/products/nekt</p>
+<p><strong>原址链接</strong>：<a href="https://www.producthunt.com/products/nekt" rel="noopener noreferrer">https://www.producthunt.com/products/nekt</a></p>
 </li>
 </ul>
 <blockquote>
 <p>备注：该产品官网受 Cloudflare 拦截（正文未取到），以上架构判断基于其公开定位“Context platform for AI agents through a single MCP”推断，细节请以实际文档为准。</p>
 </blockquote>
-<hr />
+<hr/>

@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+:root{--ink:#272820;--muted:#716e62;--accent:#f6bd38;--stroke:#e3dfd4;--paper:#fffefa}
+body{margin:0;background:#f8f7f2;color:var(--ink);font:15px/1.7 system-ui,"Microsoft Yahei",sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 24px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{background:var(--paper);border-bottom:1px solid var(--stroke)}
+header .row{height:66px;gap:24px;font-size:14px}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;font:800 18px system-ui;letter-spacing:1px}
+.brand svg{width:32px}
+a{color:inherit;text-decoration:none}
+a:hover,.prose a{color:#895509;text-decoration:underline}
+.hero{margin:24px 0 16px;position:relative;overflow:hidden;padding:28px 34px;background:#fce9b5;border:1px solid #edd79f;border-radius:18px}
+.hero div{position:relative;z-index:1}
+.eyebrow,small,.meta{font-size:13px;color:var(--muted)}
+.eyebrow{font-weight:600;color:#735411;letter-spacing:1px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:1px;margin:3px 0}
+.hero p{color:#60512e}
+.scope{position:absolute;right:0;top:0;height:100%}
+button,select,input,textarea,.button{border:1px solid var(--stroke);border-radius:8px;color:var(--ink);background:var(--paper);font:inherit;font-size:14px;padding:8px 12px;min-width:0}
+button,select,.button{cursor:pointer}select{max-width:100%}
+button:hover,.button:hover,button[aria-pressed=true]{background:#fff1c7;border-color:#dfb044;text-decoration:none;color:#654207}
+button.strong{background:var(--ink);border-color:var(--ink);color:white}
+button.strong:hover{background:#544929}
+nav.row{gap:24px;border-bottom:1px solid var(--stroke);margin-bottom:20px}
+nav button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;font-size:16px;padding:12px 0}
+nav button.active{font-weight:700;border-color:#e7a611}
+input{flex:1;min-width:170px}
+#filters,#datebar{margin:14px 0}
+#datebar select{margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel{padding:22px;border-radius:14px;border:1px solid var(--stroke);background:var(--paper);overflow-wrap:anywhere}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.card .actions{margin-top:auto;width:100%;gap:6px;border-top:1px solid #eeeae0;padding-top:14px}
+.actions button,.actions a{font-size:13px;padding:5px 9px}
+.card p{color:#514f46;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+h2{font-size:20px;line-height:1.42}
+.tag{font-size:12px;background:#fcf0cd;color:#76500c;font-weight:600;border-radius:5px;padding:2px 8px}
+.heading{justify-content:space-between;margin:22px 0 14px}
+summary{cursor:pointer}
+details{margin:12px 0}
+details input{margin-top:12px}
+.prose{max-width:850px;margin:0 auto;line-height:1.9}
+.prose p,.prose h2,.prose h3,.prose li{margin:12px 0}
+.prose h3{border-left:4px solid var(--accent);padding-left:10px}
+hr{border:0;border-top:1px solid var(--stroke);margin:24px 0}
+blockquote{background:#fff5dc;margin:10px 0;padding:10px}
+textarea{width:100%;display:block;margin:12px 0;background:#faf9f4;resize:vertical;line-height:1.75}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#302f25;color:white;padding:10px 18px;border-radius:30px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:36px 20px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+.wrap{padding:0 14px}.grid{grid-template-columns:1fr}.hero{padding:20px;margin-top:14px}.scope{right:-100px;opacity:.28}
+nav.row{gap:16px;flex-wrap:nowrap;overflow:auto;white-space:nowrap}nav button{font-size:14px}
+#q{flex-basis:100%}#filters select{flex:1;padding:7px 3px}.panel{padding:16px}
+header .row{gap:12px;font-size:12px}.brand{font-size:15px}.hero p{font-size:13px}
+}
+@media(max-width:380px){
+header .row{gap:8px}.brand{font-size:13px;gap:5px}.brand svg{width:24px}
+.hero{padding:16px}.eyebrow{letter-spacing:0;font-size:12px}
+nav.row{justify-content:space-between;gap:6px}nav button{flex:none;font-size:12px}
+.actions button,.actions a{font-size:12px}
+}

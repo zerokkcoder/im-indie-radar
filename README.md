@@ -1,168 +1,88 @@
-<div align="center">
+# 🛰️ IM Indie Radar · AI 开源与独立开发情报雷达
 
-# 🛰️ IM Indie Radar — AI 开源与海外独立开发情报雷达
+每天从 GitHub Trending、Hacker News、Product Hunt 和可选的 GitHub Issues 发现项目与需求。站点提供全文搜索、选题工作台、七日趋势、周报和 RSS。Python 3.11+、SQLite、GitHub Actions 和 GitHub Pages 即可运行，模型费用取决于所选服务和调用量。
 
-**零服务器成本 · 多 Agent 漏斗架构 · 自动聚合 · 一键生成自媒体排版工作台**
+[打开本站首页](index.html) · [RSS](feed.xml) · [MIT 许可证](LICENSE)
 
-<p align="center">
-  <kbd>🐍 Python 3.11+</kbd> &nbsp;
-  <kbd>⚙️ GitHub Actions 自动化</kbd> &nbsp;
-  <kbd>💰 $0/月 零服务器成本</kbd> &nbsp;
-  <a href="LICENSE"><kbd>⚖️ MIT License</kbd></a>
-</p>
+## 本地查看与测试
 
-*每天全自动扫描 GitHub Trending、Hacker News 与 Product Hunt，用多 Agent 剔除套壳噪声、拆解技术与独立开发变现思路，并自动渲染莫奈黄公众号排版工作台与 X 推文串，直推飞书。*
-
-</div>
-
----
-
-## 💡 为什么做这个项目？
-
-每天海外社区都会涌现大量 AI 开源仓库与微型 SaaS，但真正值得关注的不到 5%：
-- **信息噪声极大**：充斥着简单的 API 套壳与营销软文，人工刷榜单极其耗时。
-- **只有“新闻”没有“洞察”**：只看 README 很难快速判断“零显卡/低预算的个人开发者怎么借鉴它的架构或商业切入点”。
-- **内容生产链路割裂**：从发现好项目，到整理成适合微信公众号或 X (Twitter) 发布的排版成品，往往还要手动改写和调格式。
-
-**IM Indie Radar** 用一套**完全无需本地显卡、无需购买云服务器**的自动化流水线，把“情报采集 -> 价值过滤 -> 深度拆解 -> 多平台发布排版 -> 飞书推送”全部打通。
-
----
-
-## 📱 实际运行效果（飞书直推 + 莫奈黄公众号工作台）
-
-<table align="center">
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/feishu_demo.png" alt="飞书每日情报卡片实拍" width="280" style="border-radius: 12px;" />
-      <br />
-      <sub><b>1. 飞书交互式卡片直达推送</b><br />备选标题 + X 推文串 + 工作台跳转按钮</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/wechat_workbench.png" alt="莫奈黄公众号排版工作台" width="280" style="border-radius: 12px;" />
-      <br />
-      <sub><b>2. 莫奈黄公众号发布工作台</b><br />标题单点复制 + 适配深色模式富文本一键复制</sub>
-    </td>
-  </tr>
-</table>
-
----
-
-## 🏗️ 多 Agent 漏斗系统架构
-
-```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│                       1. 四源并发采集 & 单词边界正则初筛                   │
-│   GitHub Trending (日榜/周榜)  +  Hacker News  +  Product Hunt RSS      │
-└────────────────────────────────────┬────────────────────────────────────┘
-                                     ▼  SQLite 增量持久化去重 (radar.db)
-┌─────────────────────────────────────────────────────────────────────────┐
-│               2. Agent A（批量价值评估器 · 单次调用防限流）                │
-│     一次性批量打分 (1-10分) · 剔除纯套壳 · 筛选高含金量 Top 5 项目        │
-└────────────────────────────────────┬────────────────────────────────────┘
-                                     ▼  自动抓取目标网页 / README 正文上下文
-┌─────────────────────────────────────────────────────────────────────────┐
-│               3. Agent B（硬核架构与独立开发商业分析师）                   │
-│     提炼核心痛点 · 工程实现亮点 · 零显卡/低成本变现切入点 · 上手门槛       │
-└────────────────────────────────────┬────────────────────────────────────┘
-                                     ▼  输出每日结构化简报 (output/YYYY-MM-DD.md)
-┌─────────────────────────────────────────────────────────────────────────┐
-│               4. Agent C（多平台分发改写 & 莫奈黄工作台渲染）              │
-│   • 微信公众号：爆款标题池 + 去 AI 味真人随笔 + 适配深色模式 HTML 工作台    │
-│   • X (Twitter)：高网感中文 Thread 推文串（严格控字数，开箱即发）          │
-└────────────────────────────────────┬────────────────────────────────────┘
-                                     ▼  GitHub Pages 静态托管
-┌─────────────────────────────────────────────────────────────────────────┐
-│                         5. 飞书交互式卡片直达推送                         │
-│     每日定时发送备选标题、X 推文与工作台直达按钮，手机端一键复制发布       │
-└─────────────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## ✨ 核心特性
-
-- **💰 极致零成本工程设计**：依托 **GitHub Actions** 定时调度 + 仓库自带 **SQLite** 持久化去重，无需购买 VPS 或云数据库；支持任何 OpenAI 兼容接口（DeepSeek、Google AI Studio 免费层、Groq、SiliconFlow 等），单日运行成本趋近于零。
-- **🧠 漏斗式批量评分 + 多模型自动降级**：Agent A 采用单次 JSON 批量打分大幅降低 API 请求频率；内置指数退避重试与多模型 Fallback 机制，彻底解决免费/低价 API 高峰期 `429` 限流与 `503` 拥堵。
-- **🎨 莫奈黄公众号发布工作台**：自动生成符合微信深色模式检测规范（无渐变警告）的内联样式 HTML 页面，支持**备选标题单点复制**与**富文本正文一键复制**，直接粘贴进公众号后台即可发布。
-- **📲 飞书卡片闭环触达**：运行完毕自动向飞书群发送交互式卡片，手机端点击按钮即可打开工作台复制发布，实现每天 3 分钟无人值守运营。
-
----
-
-## 🚀 3 分钟一键部署指南
-
-### 第一步：Fork 本仓库
-点击页面右上角的 **`Fork`** 按钮，将 `im-indie-radar` 复制到你自己的 GitHub 账号下。
-
-### 第二步：配置 GitHub Secrets
-进入你 Fork 后的仓库，点击 **`Settings` -> `Secrets and variables` -> `Actions` -> `New repository secret`**，添加以下环境变量：
-
-| Secret 名称 | 必填 | 示例值 / 说明 |
-| :--- | :---: | :--- |
-| `LLM_API_KEY` | ✅ | 你的大模型 API Key（推荐 DeepSeek / Google AI Studio / Groq） |
-| `LLM_BASE_URL` | ✅ | OpenAI 兼容端点，例如 `https://deepseek.com` 或 `https://groq.com` |
-| `LLM_MODEL` | ✅ | 模型名称，例如 `deepseek-chat` 或 `gemini-2.5-flash` |
-| `FEISHU_WEBHOOK_URL` | ⬜ | 飞书自定义机器人 Webhook 地址（不填则自动跳过推送） |
-
-### 第三步：开启 GitHub Pages（用于在线打开排版工作台）
-1. 进入仓库 **`Settings` -> `Pages`**。
-2. 在 `Build and deployment` 下，将 **Source** 设为 `Deploy from a branch`。
-3. **Branch** 选择 **`main`**，目录保持 **`/ (root)`**，点击 **Save**。
-
-### 第四步：手动触发第一次运行
-1. 点击仓库顶部的 **`Actions`** 标签页（首次 Fork 需点击绿色按钮启用 Workflows）。
-2. 在左侧选择 **`Daily AI Indie Radar`** -> 点击右侧 **`Run workflow`**。
-3. 等待约 1 分钟，即可在 `output/` 目录查看今日技术简报，并在 `output/social/` 目录下获取渲染好的公众号 HTML 工作台与 X 推文串！
-
----
-
-## 📂 项目目录结构
-
-```text
-im-indie-radar/
-├── .github/workflows/
-│   └── daily_radar.yml          # GitHub Actions 定时任务与自动提交配置
-├── data/
-│   └── radar.db                 # SQLite 历史去重数据库（自动维护）
-├── output/
-│   ├── YYYY-MM-DD.md            # 每日原始技术与商业拆解简报
-│   └── social/
-│       ├── YYYY-MM-DD_wechat.html  # 莫奈黄公众号发布工作台（支持一键复制）
-│       ├── YYYY-MM-DD_wechat.md    # 公众号成稿 Markdown 备份
-│       └── YYYY-MM-DD_x_thread.md  # 中文 X (Twitter) Thread 推文串
-├── src/
-│   ├── fetcher.py               # 四源并发采集与单词边界正则初筛
-│   ├── prompts.py               # Agent A / B / C 核心提示词工程
-│   ├── agents.py                # 批量打分、深度拆解与多模型 Fallback 调度
-│   ├── wechat_formatter.py      # 莫奈黄内联 CSS 渲染与剪贴板工作台生成
-│   ├── notifier.py              # 飞书交互式卡片推送模块
-│   └── db.py                    # SQLite 初始化与去重持久化
-├── main.py                      # 主流程编排入口
-└── requirements.txt             # 轻量级依赖清单
-```
-
----
-
-## 🛠️ 本地运行与二次开发
-
-如果你想在本地调试 Prompt 或扩展新的情报源（如 Reddit、ArXiv 等）：
+在仓库根目录运行以下命令。查看现成的首页可以直接打开 `index.html`，通过本地 HTTP 服务还可查看七期以前的简报。
 
 ```bash
-# 1. 克隆仓库
-git clone https://github.com
-cd im-indie-radar
-
-# 2. 安装依赖
-pip install -r requirements.txt
-
-# 3. 设置环境变量并运行
-export LLM_API_KEY="your_api_key"
-export LLM_BASE_URL="https://deepseek.com"
-export LLM_MODEL="deepseek-chat"
-python -u main.py
+python -m venv .venv
+# Windows PowerShell 激活方式为 .\.venv\Scripts\Activate.ps1
+# macOS 或 Linux 使用 source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python main.py --build
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
----
+浏览器访问 [本地首页](http://127.0.0.1:8000/)。`--build` 从已有稿件重建首页、历史片段和 RSS。`python main.py --weekly` 还会生成截至北京时间当天的七日周报。这两个命令和测试均不调用模型、采集网络或发送飞书。
 
-## 🤝 参与贡献与反馈
+## 部署和升级
 
-欢迎提交 Issue 推荐更多高质量海外信息源，或通过 Pull Request 分享更好用的排版主题样式。如果这个项目帮你省下了每天刷信息流的时间，欢迎点右上角一个 **Star ⭐** 支持！
+1. Fork 仓库并启用 GitHub Actions。使用已有仓库时保留 `data/radar.db`、`output/` 和原来的 Secrets。
+2. **在 Settings → Pages → Build and deployment 选择 GitHub Actions。** 旧版从 main 分支根目录部署的仓库也需要切换。工作流会上传首页、RSS、历史片段和平台稿件。自定义域名可用 `SITE_URL` 指定。
+3. 在 Settings → Secrets and variables → Actions 中设置下表的 Secrets 和 Variables。工作流需要能向默认分支提交数据，并有部署 Pages 的权限。
+4. 在默认分支手动运行 **Daily AI Indie Radar**。也可等每天北京时间 08:00 的定时任务。首次测试前请检查当天是否已有简报，同一天的完整稿件会复用。
+
+| 配置 | 存放位置 | 用途 |
+| --- | --- | --- |
+| `LLM_API_KEY` | Secret | 在线生成必填。本地执行 `python main.py` 时从环境变量读取 |
+| `LLM_BASE_URL` | Secret | OpenAI 兼容 API 的根地址，默认使用 Google Gemini 兼容接口。DeepSeek 示例为 `https://api.deepseek.com` |
+| `LLM_MODEL` | Secret | 默认 `gemini-2.5-flash`，更换服务时同步指定该服务支持的模型 |
+| `FEISHU_WEBHOOK_URL` | Secret | 可选。成功部署后向飞书群发送标题、工作台链接和 X 稿预览 |
+| `LLM_FALLBACK_MODELS` | Variable | 同一端点的备用模型，按优先级用英文逗号分隔 |
+| `RADAR_INTERESTS` | Variable | 全站排序偏好，例如 `MCP,自动化,个人效率` |
+| `RADAR_ISSUES` | Variable | 可选。以英文逗号分隔的公开 `owner/repo`，最多五个仓库，每个读取前十条开放记录并跳过 PR |
+| `SITE_URL` | Variable | 自定义公共站点根地址，默认按 GitHub 仓库名推导 |
+
+模型需要支持 Chat Completions 和 JSON 对象输出。每批最多评估 40 个项目。网络异常、408、429 和 5xx 会指数退避重试，每个模型最多尝试三次。Google 官方接口默认允许使用 Gemini 备用模型。运行日志包含用时、模型名及服务返回的 Token 用量。
+
+本地运行 `python main.py` 会采集公开来源、向所配置的模型发送候选资料并更新 SQLite 和稿件。飞书发送由 Actions 在 Pages 部署成功后单独执行。公众号、X、小红书与即刻生成的是待审核稿，不会自动发布到个人账号。
+
+## 阅读和选题
+
+- **项目发现** 支持搜索历史全文、日期、标题、来源和主题，按类别和阅读状态筛选。浏览器本地保存收藏、稍后读、已发布和个人排序关键词。它们不会同步到其他设备。
+- **每日简报** 可以用 `?date=YYYY-MM-DD` 直达。旧稿保留原文并标注未分级。历史内容不会自动追溯核验。
+- **选题工作台** 支持技术拆解、商业验证、体验计划三种角度，可切换切入点、编辑复制提纲和封面提示词。切换前请先复制修改。这里使用本地模板，不在浏览器中调用私有模型。新一期包含三个标题及推荐理由，公众号工作台支持复制排版正文。
+- **需求与趋势** 展示近七天的需求线索、热词和跨平台提及，网址相同的项目只计一次。尚无新版观测时，仅从历史入选项目统计热词。GitHub 仓库入选后的第 1、7、30 天会尝试回访。缺少对应日期快照时不推算增长，回访不计作榜单推荐。
+- **周报** 每周日按北京时间汇总最近七天的已有简报，展示最多十个去重项目和需求线索。RSS 保留最近二十期日报。
+
+## 内容质量与重跑
+
+评分权重为变现潜力 25%、技术创新 20%、个人复刻可行性 20%、传播潜力 15%、需求明确度 10%、资料可信度 10%。模型给出前五项，程序根据实际取得的资料调整最后一项。最终至少 7 分并通过价值判断才有机会入选，每日最多五项。排序优先覆盖不同来源，同来源优先匹配偏好。关键词加分只影响排序。
+
+| 资料等级 | 依据 | 发布规则 |
+| --- | --- | --- |
+| A | GitHub README 正文 | 保留原文引用，工程设计标为推演 |
+| B | 普通网页正文 | 标明网页来源，区分定位与验证建议 |
+| C | 仅有简介 | 使用简介原文片段，标注待核实 |
+| D | 无有效资料 | 跳过，尝试候补 |
+
+程序核对引用是否出现在输入资料中，并检查摘要数字。引用匹配无法证明整段分析正确，发布前仍需查看原始链接。模型生成的需求假设、难度估计和商业实验供读者判断。
+
+SQLite 保留旧版 `processed_items`，通过规范化网址识别旧 Product Hunt 数字 ID。候选、评分、待重试和未入选候补保存在 `queue`，逐日数据保存在 `observations`。旧库中已处理的记录不会再自动评估。新版只有成功写入简报的项目才计为已处理。
+
+- 拆解失败会保留候选，成功数为零时不生成空简报。生成分发稿失败会保留卡片，重跑可从卡片恢复。
+- 同一天的完整简报不会再次消耗模型额度。旧版只有 Markdown 的日期保留原稿。
+- 工作流串行执行，先保存队列和稿件，再部署页面。最新一期的待通知状态保存在 `data/notification.json`。部署或飞书失败后可重跑，下一期成功生成时将取代未发的旧通知。没有配置 Webhook 时跳过发送。若飞书已接收但回执提交失败，重跑可能重复通知。
+
+## 目录
+
+| 路径 | 内容 |
+| --- | --- |
+| `main.py`、`src/config.py` | 每日任务、命令行、配置 |
+| `src/fetcher.py`、`src/db.py` | 并发采集、去重、回访与队列 |
+| `src/agents.py`、`src/prompts.py`、`src/ranking.py` | 模型请求、结构校验、评分和候补 |
+| `src/reports.py`、`src/trends.py` | 技术简报、分发稿、趋势与周报 |
+| `src/web/`、`src/site_builder.py`、`src/rss_builder.py` | 前端源文件和静态构建，修改后执行 `python main.py --build` |
+| `output/cards/`、`output/social/`、`output/weekly/` | 结构化稿件、各平台文稿、周报 |
+| `tests/` | 本地模拟数据源和模型响应的离线测试 |
+
+<details>
+<summary>飞书卡片和公众号工作台示例</summary>
+<img src="docs/feishu_demo.png" width="280" alt="飞书简报卡片">
+<img src="docs/wechat_workbench.png" width="280" alt="公众号编辑工作台">
+</details>
