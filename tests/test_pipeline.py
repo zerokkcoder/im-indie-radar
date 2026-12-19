@@ -5,6 +5,8 @@ from contextlib import chdir, closing
 from pathlib import Path
 from unittest.mock import patch
 
+from bs4 import BeautifulSoup
+
 import main
 from src import db
 from src.agents import get_candidate_models
@@ -72,6 +74,20 @@ class Pipeline(Offline):
             self.assertIn("仅有简介", text)
             self.assertNotIn("未核实实现", text)
         self.assertIn("原文摘录", (OUTPUT / f"{DAY}.md").read_text(encoding="utf-8"))
+
+    def test_wechat_preserves_daily_fields_and_full_urls_inside_copy_area(self):
+        self.fetch.return_value = [item(1), item(2)]
+        main.run(DAY)
+        md = (OUTPUT / "social" / f"{DAY}_wechat.md").read_text(encoding="utf-8")
+        html = (OUTPUT / "social" / f"{DAY}_wechat.html").read_text(encoding="utf-8")
+        body = BeautifulSoup(html, "html.parser").select_one("#wechat-article-body")
+        self.assertEqual(len(body.select("h3")), 2)
+        for name in ["定位摘要", "原文摘录", "工程建议（推演）", "需求假设", "商业验证建议", "预计难度", "原址链接"]:
+            self.assertEqual(md.count(f"**{name}**"), 2)
+            self.assertEqual(len(body.find_all("strong", string=name)), 2)
+        self.assertEqual([(a["href"], a.get_text()) for a in body.select("a")],
+                         [(row["url"], row["url"]) for row in self.fetch.return_value])
+        self.assertNotIn("备选标题", body.get_text())
 
     def test_invented_quote_triggers_backup(self):
         self.fetch.return_value = [item(1), item(2)]
