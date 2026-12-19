@@ -4,7 +4,7 @@ from pathlib import Path
 
 from src.config import OUTPUT, write_file
 from src.render import plain
-from src.wechat_formatter import convert_md_to_wechat_html
+from src.wechat_formatter import article_from_report, convert_md_to_wechat_html
 
 GRADES = {"A": "README 原文", "B": "网页资料", "C": "仅有简介，细节待核实"}
 SOCIAL = OUTPUT / "social"
@@ -43,32 +43,34 @@ def shorten(text, limit):
     return text if len(text) <= limit else text[:limit-1] + "…"
 
 
+def write_wechat(day, title_md, titles):
+    source = (OUTPUT / f"{day}.md").read_text(encoding="utf-8")
+    body = article_from_report(source)
+    page = convert_md_to_wechat_html(body, titles)
+    write_file(SOCIAL / f"{day}_wechat.md", f"### 备选标题\n{title_md}\n\n---\n\n{body}\n")
+    write_file(SOCIAL / f"{day}_wechat.html", page + "\n")
+
+
 def social(day, cards, editorial):
     titles = [t["title"] for t in editorial["titles"]]
     tips = {row["id"]: row["tip"] for row in editorial["ideas"]}
     n = len(cards)
     intro = f"今天挑了 {n} 个项目。哪些值得动手试？我把来源和自己的验证思路分开写了。"
-    wechat = [intro]
     x = [f"1/{n+2} {intro} #AI #独立开发 #开源工具"]
     notes = [f"{titles[0]}\n\n{intro}"]
     jike = ["这次挑了几个值得聊的独立开发问题。"]
     for i, c in enumerate(cards, 1):
         label = GRADES[c["grade"]]
         title, tip = c["title"], tips[c["id"]]
-        wechat.append(f"### {i}. {plain(title)}\n\n**{label}** · {plain(c['summary'])}\n\n"
-                      f"我的假设是，{plain(c['need'])}\n\n不妨先试试，{plain(tip)}\n\n[查看原文]({c['url']})")
         message = f"{shorten(title, 28)}（{label}）· 验证建议 {tip}"
         x.append(f"{i+1}/{n+2} {shorten(message, 116)} {c['url']}")
         notes.append(f"{i:02d}｜{shorten(title, 32)} · {label}\n待验证 · {shorten(tip, 55)}")
         jike.append(f"· {shorten(title, 24)}（{label}） {shorten(c['angle'], 50)}")
-    wechat.append("如果这份笔记对你有用，欢迎关注，后面继续聊独立开发。")
     x.append(f"{n+2}/{n+2} 这些都是待验证的方向。关注我，一起看哪些想法值得做。")
     notes.append("#独立开发 #AI工具 #产品灵感")
-    body = "\n\n".join(wechat)
     title_md = "\n".join(f"- {plain(t['title'])}（{plain(t['reason'])}）" for t in editorial["titles"])
+    write_wechat(day, title_md, titles)
     files = {
-        "wechat.md": f"### 备选标题\n{title_md}\n\n---\n\n{body}",
-        "wechat.html": convert_md_to_wechat_html(body, titles),
         "x_thread.md": "\n\n---\n\n".join(x),
         "xiaohongshu.md": "\n\n".join(notes),
         "jike.md": "\n\n".join(jike),

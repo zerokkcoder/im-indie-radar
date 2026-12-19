@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
+    inputs:
+      deploy_only:
+        description: 仅部署已提交的页面和工作台，跳过采集、模型生成及飞书推送
+        type: boolean
+        default: false
 
 concurrency:
   group: daily-indie-radar
@@ -32,6 +37,7 @@ jobs:
 
       - name: Generate edition
         id: radar
+        if: inputs.deploy_only != true
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
@@ -70,7 +76,7 @@ jobs:
       - id: deploy
         uses: actions/deploy-pages@v4
       - name: Notify after deployment
-        if: steps.radar.outputs.edition != ''
+        if: inputs.deploy_only != true && steps.radar.outputs.edition != ''
         env:
           EDITION: ${{ steps.radar.outputs.edition }}
           FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}

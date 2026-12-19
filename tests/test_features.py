@@ -17,10 +17,21 @@ from src.fetcher import fetch_page_context
 from src.notifier import notify_edition
 from src.ranking import score
 from src.trends import trends
+from src.wechat_formatter import article_from_report, convert_md_to_wechat_html
 from test_pipeline import DAY, QUOTE, item, model, Offline
 
 
 class Sources(unittest.TestCase):
+    def test_legacy_wechat_preserves_lists_notes_and_source(self):
+        report = ("# Daily\n\n### 项目/动态名称：项目一\n- **核心定位**：示例\n"
+                  "- **技术架构亮点**：\n  1. 第一项\n  - 补充\n"
+                  "- **原址链接**：https://example.org/demo\n\n> 资料受限\n\n---\n")
+        body = convert_md_to_wechat_html(article_from_report(report))
+        self.assertIn("第一项</li>", body)
+        self.assertIn("补充</li>", body)
+        self.assertIn("资料受限", body)
+        self.assertIn('href="https://example.org/demo"', body)
+
     def test_versioned_evidence(self):
         for url, html, code, grade in [
             ("https://github.com/org/name", '<article class="markdown-body">' + QUOTE * 10 + "</article>", 200, "A"),

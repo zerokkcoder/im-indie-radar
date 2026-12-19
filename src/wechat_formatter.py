@@ -2,6 +2,50 @@ import html
 import re
 from src.render import render_md
 
+
+def _list_kind(line):
+    if line.startswith("- "):
+        return "bullet"
+    if re.match(r"^\d+\. ", line):
+        return "number"
+    return None
+
+
+def article_from_report(report: str) -> str:
+    """Keep each daily field, including sourcing notes, inside the copyable article."""
+    projects = report.partition("\n## 产品机会与选题")[0]
+    parts = re.split(r"(?m)^### 项目/动态名称[：:]\s*", projects)[1:]
+    if not parts:
+        raise ValueError("简报没有项目段落，保留已有公众号稿")
+    sections = []
+    for number, part in enumerate(parts, 1):
+        title, _, fields = part.partition("\n")
+        lines = [f"### {number:02d} · {title.strip()}"]
+        for line in fields.strip().removesuffix("---").splitlines():
+            field = re.match(r"^- \*\*(.+?)\*\*[：:]?(.*)$", line)
+            if field:
+                label, value = field.groups()
+                value = value.strip()
+                if label == "原址链接" and value.startswith(("https://", "http://")):
+                    value = f"<{value}>"
+                lines.append(f"\n#### **{label}**\n")
+                if value:
+                    lines.append(value)
+            elif line.startswith("  "):
+                # Subpoints in older reports become top-level lists below the field heading.
+                current = line[2:]
+                kind = _list_kind(current)
+                same_list = kind and kind == _list_kind(lines[-1])
+                if lines[-1] and not lines[-1].endswith("\n") and not same_list:
+                    lines.append("")
+                lines.append(current)
+            else:
+                lines.append(line)
+        sections.append("\n".join(lines).strip())
+    intro = f"今天选了 {len(parts)} 个项目。每个项目都附上原址，方便你对照资料，挑一个动手试试。"
+    return re.sub(r"\n{3,}", "\n\n", intro + "\n\n" + "\n\n---\n\n".join(sections))
+
+
 def convert_md_to_wechat_html(md_text: str, titles: list[str] | None = None) -> str:
     """生成带【标题单点复制 + 富文本正文一键复制】工作台的莫奈黄公众号 HTML"""
     cleaned_md = re.sub(r"\n{3,}", "\n\n", md_text.strip())
@@ -21,12 +65,13 @@ def convert_md_to_wechat_html(md_text: str, titles: list[str] | None = None) -> 
             "margin: 22px 0 10px; line-height: 1.4;"
         ),
         "h3": (
-            "display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; "
+            "display: block; font-size: 17px; font-weight: bold; color: #5C3D0C; "
             "background-color: #FDF3D7; border-left: 4px solid #E0A836; "
             "padding: 6px 14px; border-radius: 4px; "
             "margin: 22px 0 10px; line-height: 1.4; max-width: 100%; "
-            "white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+            "box-sizing: border-box; overflow-wrap: anywhere; word-break: break-word;"
         ),
+        "h4": "font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;",
         "p": (
             "font-size: 15px; color: #3A3327; line-height: 1.72; "
             "margin: 0 0 11px; letter-spacing: 0.4px;"
@@ -54,7 +99,7 @@ def convert_md_to_wechat_html(md_text: str, titles: list[str] | None = None) -> 
             "border-radius: 3px; font-size: 13px; font-family: Menlo, Monaco, Consolas, monospace;"
         ),
         "hr": "border: none; border-top: 1px dashed #E6CFA0; margin: 22px 0;",
-        "a": "color: #B87314; text-decoration: none; word-break: break-all;",
+        "a": "color: #875208; text-decoration: underline; word-break: break-all;",
     }
 
     for tag, style in styles.items():
@@ -98,7 +143,7 @@ def convert_md_to_wechat_html(md_text: str, titles: list[str] | None = None) -> 
         <button id="copy-body-btn" onclick="copyRichBody(this)" style="flex-shrink:0; white-space:nowrap; background:#D49B2A; color:#FFFFFF; border:none; border-radius:6px; padding:7px 14px; font-size:13px; font-weight:bold; cursor:pointer;">✨ 一键复制正文</button>
     </div>
 
-    <section id="wechat-article-body" style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
+    <section id="wechat-article-body" style="overflow-wrap: anywhere; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
 {html_body}
     </section>
 </div>
