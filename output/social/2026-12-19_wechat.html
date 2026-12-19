@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微信公众号发布工作台（莫奈黄定制版）</title>
+</head>
+<body style="margin:0; padding:16px; background-color:#F6F3EC; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
+
+
+    <div style="max-width:650px; margin:0 auto 18px; background:#FAF5E8; border:1px solid #EAD8B1; border-radius:12px; padding:16px;">
+        <div style="font-size:13px; font-weight:bold; color:#7A5210; margin-bottom:10px;">📌 备选爆款标题（点击右侧直接复制纯文本）</div>
+        
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-1" style="font-size:14px; color:#3B3427; font-weight:500;">不装机器人进会，会议纪要还能全本地</span>
+            <button onclick="copyPlainText('title-text-1', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-2" style="font-size:14px; color:#3B3427; font-weight:500;">零显卡也能做的三个开源变现方向</span>
+            <button onclick="copyPlainText('title-text-2', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-3" style="font-size:14px; color:#3B3427; font-weight:500;">让 Agent 自己验收成片，这条路走得通</span>
+            <button onclick="copyPlainText('title-text-3', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+    </div>
+    
+
+<div style="max-width:650px; margin:0 auto; background:#FFFFFF; border:1px solid #EAE2D0; border-radius:12px; padding:16px 20px 26px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid #F0E6CE; padding-bottom:12px; margin-bottom:18px;">
+        <span style="font-size:13px; font-weight:bold; color:#7A5210;">📄 正文预览（适配深色模式）</span>
+        <button id="copy-body-btn" onclick="copyRichBody(this)" style="flex-shrink:0; white-space:nowrap; background:#D49B2A; color:#FFFFFF; border:none; border-radius:6px; padding:7px 14px; font-size:13px; font-weight:bold; cursor:pointer;">✨ 一键复制正文</button>
+    </div>
+
+    <section id="wechat-article-body" style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">今天扫了一圈动态，5 个项目里有两个特别值得说：一个把会议纪要这件事从云端拉回本机，一个用 Git 的思路解开了“多个 AI 同时写代码”的老问题。共同点是都不需要显卡，也都能直接接到收入上。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">1. 不开机器人的会议助手</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Granola 的开源平替，思路很直接：不让一个虚拟账号加入会议，直接从本机环回音频抓声音，转写和纪要都落在自己的 SQLite 里。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">说白了，这是厂商之间的真实分水岭。Otter、Fireflies 那套靠机器人集群进会，服务器成本、并发、还有参会名单里多出个陌生人的尴尬，全都得扛。走本机采集，这些全省了。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">对做 B2B 的人，一句“音频不出内网”就是合规弹药。律所、医院、投顾、猎头，人家不缺 AI 也不缺钱，缺的就是这一句话。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">变现上别去跟飞书妙记、通义听悟拼 To C 订阅，会被按在地上打。该做的是业务连接层——接 CRM、把 action item 推给钉钉或 Notion、走完开票流程，这些它没做，才是收钱的地方。成本结构也舒服，本地 SQLite 加 BYOK，推理的边际成本几乎为零。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">2. Rust 原生 GUI 框架</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Zed 编辑器团队自己磨出来的 Rust GUI 框架。声明式视图、显式状态、没有虚拟 DOM，改完状态调一次 notify 就重绘下一帧。省下来的是 CPU 时间，换来的是 120fps 的底气。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">金属、DX11、wgpu、WebAssembly 四个后端各自实现同一套绘制抽象，业务代码不用动。布局用 Flexbox，样式写成 Rust 方法链，UI 逻辑和渲染彻底解耦。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">对我们的启发不是照搬代码，而是那套“声明式构建 + 显式状态 + 不做 diff”的模型。日志流、行情页、大表格，凡是列表密集的场景，去掉 diff 成本都是通用解法，跟用什么语言无关。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">真要变现，就做面向开发者的本地小工具：SSH、日志查看器、剪贴板管理、数据库客户端。竞品普遍是笨重的 Electron，你做个“同功能它 200MB 我 8MB”的对比，获客成本极低。WebAssembly 版挂到静态托管上，就是一个零成本的引流 Demo。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">3. 多 Agent 并行编排层</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">现在大家都有“让 AI 同时写代码”的冲动，问题是一开多路文件就打架。这个项目不把 agent 当成一次会话里的聊天机器人，而是给每个 agent 分配独立的 git worktree 和分支，互不覆盖文件。比养一堆容器或者远程沙箱便宜得多，也快得多。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">真正值钱的是合并前那一段：diff 要过自动测试、lint、变更范围检查，还要做文件级的所有权划分和冲突仲裁。AI 写代码本身早就不是瓶颈了，评估与提交才是。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">它全是 CPU 侧的工程活，模型调用直接复用现成的订阅额度，零显卡零自建推理，很合适个人开发者直接抄。但别做通用的“agent 管理器”，切一个垂直场景——批量补单测、大版本升级后的回归修复、老项目 lint 清洗——场景越窄，越容易打包成能卖钱的工具。冲突自动解决、失败重试、token 看板，这三块天然是 Pro 版的功能。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">4. 动效视频生成技能</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">这个有点意思：把“做一条产品发布短片”写成一份给编码 Agent 的需求说明，Agent 自己写脚本、写动画代码、配乐、检查导出，最后交付成片加一份能改源码的项目。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">整个能力就是一个技能文件夹，通过插件市场装进 Claude Code 或 Codex，跨 Agent 复用，不绑死厂商。工具链全是本地 CPU：Remotion 逐帧渲染 React 组件、skia 栅格化矢量图、uharfbuzz 排字形、FFmpeg 做 libx264 编码，没有一处依赖显卡。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">最值得抄的是它让 Agent 检查自己的方式：先渲染单帧看配色，再生成联系表缩略图和 tempo 分析，最后才决定要不要渲染整片。迭代成本从分钟级降到秒级，这套做法搬到图表、海报、PPT 生成上同样成立。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">接单角度更直接：独立开发者和 SaaS 小团队的发布短片、功能演示、更新日志视频，外包一条几千到上万，用它把工时压到小时级，还能连源码一起交付——源码本身就是卖点。卖模板比卖片子稳，按套出售模板包，或者做“每月发版视频”的订阅服务。多语言尤其赚，同一套动画输出多个语言版本，边际成本接近零。提醒一句，Remotion 的商用许可和字体授权得提前确认，别做到交付才发现问题。</p>
+<h3 style="display: inline-block; font-size: 15px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">5. 数据资产统一登记处</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">最后这个是正经企业基建：开源的数据 + AI 资产统一登记处，把表、文件、函数、模型、Agent 甚至 MCP 服务登记进同一个目录，统一做权限、审计和检索。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">它的生态打法很聪明：除了自己的 OpenAPI 接口，还兼容 Hive Metastore API 和 Iceberg REST Catalog API，Spark、Trino、DuckDB、StarRocks 这些引擎几乎不用改代码就能把它当目录用。不抢入口，而是让自己变成那个标准接口。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">新加的那层本体有个细节值得记：返回给 Agent 的每条 page 和 snippet，都按调用方的表级读权限过滤。企业 RAG 不敢上线，真实原因不是答得不好，是权限泄漏。它在元数据层拦截，而不是靠 prompt 约束，这才是能落地的那条路。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">个人别正面碰 Catalog，大厂站台已经够多了。可扩展点在它的 Python connector 和知识同步层：给飞书、语雀、Confluence、钉钉文档写同步 connector，纯 IO 零显卡，是接定制单最容易的入口。再往上一层，做“治理型 RAG”的中文轻量版——元数据放 SQLite 或 Postgres，Markdown 目录当知识源，挂一个 MCP server，权限过滤直接写进 SQL 的 WHERE 条件。笔记本能跑，不用向量库，卖给有合规要求的数据团队和律所。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">中文资料这块几乎是空白，做一组横向实测——同一份 Iceberg 表在 DuckDB、StarRocks、Spark 里挂同一个目录到底要几行配置——步骤越具体越稀缺。也提醒一下，本体层还在原型分支，商业方案别建在未稳定的 API 上，核心 Catalog 部分已经比较成熟了。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">这几个东西放一起看有个共同点：都不靠显卡，也不靠堆算力，靠的是把一件具体的事做对——本机采集、不打架的隔离、自己检查自己的输出、权限在元数据层拦住。对预算不多的独立开发者，这种路子比追着模型跑踏实得多。</p>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">如果今天挖到的这几个项目对你有启发，欢迎点个【关注】或【在看】，后续继续分享一线实测好用的工具与独立开发思路。</p>
+    </section>
+</div>
+
+<script>
+function copyPlainText(elementId, btn) {
+    const text = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '已复制 ✓';
+        btn.style.background = '#D49B2A';
+        btn.style.color = '#FFF';
+        setTimeout(() => {
+            btn.innerText = orig;
+            btn.style.background = '#FDF3D7';
+            btn.style.color = '#7A5210';
+        }, 1800);
+    });
+}
+
+function copyRichBody(btn) {
+    const container = document.getElementById('wechat-article-body');
+    const range = document.createRange();
+    range.selectNodeContents(container);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try {
+        document.execCommand('copy');
+        selection.removeAllRanges();
+        const orig = btn.innerText;
+        btn.innerText = '已复制，去粘贴 ✓';
+        btn.style.background = '#2E7D32';
+        setTimeout(() => {
+            btn.innerText = orig;
+            btn.style.background = '#D49B2A';
+        }, 2500);
+    } catch (err) {
+        alert('复制失败，请手动选中正文区域复制');
+    }
+}
+</script>
+</body>
+</html>
