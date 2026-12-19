@@ -94,7 +94,7 @@ def ingest(conn: sqlite3.Connection, items: list[Item], day: str) -> None:
 
 
 def candidates(conn: sqlite3.Connection, states: list[str]) -> Iterator[Item]:
-    query = ("SELECT * FROM queue WHERE state IN (" +
+    query = ("SELECT item,attempts,evaluation FROM queue WHERE state IN (" +
              ",".join("?" for _ in states) + ") ORDER BY attempts,added,id")
     rows = cast(Iterator[tuple[str, int, str | None]], conn.execute(query, states))
     for item_json, attempts, evaluation_json in rows:
