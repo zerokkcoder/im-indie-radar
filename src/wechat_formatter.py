@@ -3,7 +3,7 @@ import re
 from src.render import render_md
 
 
-def _list_kind(line):
+def _list_kind(line: str) -> str | None:
     if line.startswith("- "):
         return "bullet"
     if re.match(r"^\d+\. ", line):
@@ -17,7 +17,7 @@ def article_from_report(report: str) -> str:
     parts = re.split(r"(?m)^### 项目/动态名称[：:]\s*", projects)[1:]
     if not parts:
         raise ValueError("简报没有项目段落，保留已有公众号稿")
-    sections = []
+    sections: list[str] = []
     for number, part in enumerate(parts, 1):
         title, _, fields = part.partition("\n")
         lines = [f"### {number:02d} · {title.strip()}"]

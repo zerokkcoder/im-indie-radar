@@ -14,7 +14,7 @@ def safe_link(url):
         return False
 
 
-def render_md(raw, strip_heading=False):
+def render_md(raw: str, strip_heading: bool = False) -> str:
     if strip_heading:
         raw = re.sub(r"^#\s+.*?\n+", "", raw.strip(), count=1)
     # Older reports used bare URLs for project links.
