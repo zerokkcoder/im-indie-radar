@@ -42,7 +42,7 @@ def article_from_report(report: str) -> str:
             else:
                 lines.append(line)
         sections.append("\n".join(lines).strip())
-    intro = f"今天选了 {len(parts)} 个项目。每个项目都附上原址，方便你对照资料，挑一个动手试试。"
+    intro = f"今天选了 {len(parts)} 个项目，挑一个动手试试。"
     return re.sub(r"\n{3,}", "\n\n", intro + "\n\n" + "\n\n---\n\n".join(sections))
 
 
