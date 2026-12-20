@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微信公众号发布工作台（莫奈黄定制版）</title>
+</head>
+<body style="margin:0; padding:16px; background-color:#F6F3EC; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
+
+
+    <div style="max-width:650px; margin:0 auto 18px; background:#FAF5E8; border:1px solid #EAD8B1; border-radius:12px; padding:16px;">
+        <div style="font-size:13px; font-weight:bold; color:#7A5210; margin-bottom:10px;">📌 备选爆款标题（点击右侧直接复制纯文本）</div>
+        
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-1" style="font-size:14px; color:#3B3427; font-weight:500;">安全工具接MCP，先做全家桶还是小闭环？</span>
+            <button onclick="copyPlainText('title-text-1', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-2" style="font-size:14px; color:#3B3427; font-weight:500;">个人做渗透MCP，合规边界怎么划？</span>
+            <button onclick="copyPlainText('title-text-2', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-3" style="font-size:14px; color:#3B3427; font-weight:500;">少接几个工具，MCP编排能先跑通吗？</span>
+            <button onclick="copyPlainText('title-text-3', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+    </div>
+    
+
+<div style="max-width:650px; margin:0 auto; background:#FFFFFF; border:1px solid #EAE2D0; border-radius:12px; padding:16px 20px 26px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid #F0E6CE; padding-bottom:12px; margin-bottom:18px;">
+        <span style="font-size:13px; font-weight:bold; color:#7A5210;">📄 正文预览（适配深色模式）</span>
+        <button id="copy-body-btn" onclick="copyRichBody(this)" style="flex-shrink:0; white-space:nowrap; background:#D49B2A; color:#FFFFFF; border:none; border-radius:6px; padding:7px 14px; font-size:13px; font-weight:bold; cursor:pointer;">✨ 一键复制正文</button>
+    </div>
+
+    <section id="wechat-article-body" style="overflow-wrap: anywhere; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">今天选了 1 个项目，挑一个动手试试。</p>
+<h3 style="display: block; font-size: 17px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; word-break: break-word;">01 · 0x4m4/hexstrike-ai</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">7.20 / 10</strong> · AI 工具 · GitHub Trending · 资料 A（README 原文）</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">定位摘要</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">HexStrike AI 是 AI 驱动的渗透测试 MCP 框架，集成 150+ 安全工具与 12+ 自主 AI 智能体。</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">原文摘录</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Advanced AI-powered penetration testing MCP framework with 150+ security tools and 12+ autonomous AI agents</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">工程建议（推演）</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">个人开发者可先假设只做本地 MCP 工具编排层，选 3–5 个高频工具实现统一发现、参数校验、进程管理与结果缓存，而不复刻 150+ 工具。</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">需求假设</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">安全学习者或小团队在授权测试与 CTF 场景中，可能希望通过 Claude、Cursor 等 MCP 客户端统一调用多工具，减少切换和结果整理成本。</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">商业验证建议</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">假设用落地页面向 5 名安全学习者，以 9.9 元早鸟价预售一个仅封装 nmap、httpx、ffuf 的本地 MCP 接入包，并约定 48 小时内交付；少于 3 人付款则停止。</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">预计难度</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">中</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">原址链接</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;"><a style="color: #875208; text-decoration: underline; word-break: break-all;" href="https://github.com/0x4m4/hexstrike-ai" rel="noopener noreferrer">https://github.com/0x4m4/hexstrike-ai</a></p>
+    </section>
+</div>
+
+<script>
+function copyPlainText(elementId, btn) {
+    const text = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '已复制 ✓';
+        btn.style.background = '#D49B2A';
+        btn.style.color = '#FFF';
+        setTimeout(() => {
+            btn.innerText = orig;
+            btn.style.background = '#FDF3D7';
+            btn.style.color = '#7A5210';
+        }, 1800);
+    });
+}
+
+function copyRichBody(btn) {
+    const container = document.getElementById('wechat-article-body');
+    const range = document.createRange();
+    range.selectNodeContents(container);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try {
+        document.execCommand('copy');
+        selection.removeAllRanges();
+        const orig = btn.innerText;
+        btn.innerText = '已复制，去粘贴 ✓';
+        btn.style.background = '#2E7D32';
+        setTimeout(() => {
+            btn.innerText = orig;
+            btn.style.background = '#D49B2A';
+        }, 2500);
+    } catch (err) {
+        alert('复制失败，请手动选中正文区域复制');
+    }
+}
+</script>
+</body>
+</html>
