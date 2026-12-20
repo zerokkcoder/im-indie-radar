@@ -1,5 +1,7 @@
+import os
 import re
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 import feedparser
@@ -18,6 +20,47 @@ INTEREST = re.compile(
 
 def get(client, url):
     return client.get(url).raise_for_status()
+
+
+def request_headers():
+    headers = HEADERS.copy()
+    token = os.getenv("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
+def _commit_time(row: dict[str, object]) -> datetime | None:
+    commit = row.get("commit")
+    author = commit.get("author") if isinstance(commit, dict) else None
+    raw = author.get("date") if isinstance(author, dict) else None
+    if not isinstance(raw, str):
+        return None
+    try:
+        return datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def repo_signals(client, url: str) -> dict[str, object]:
+    """Read only facts GitHub actually reports; an API failure means no signals."""
+    parts = urlsplit(url)
+    name = parts.path.strip("/")
+    if parts.hostname != "github.com" or not re.fullmatch(r"[\w.-]+/[\w.-]+", name):
+        return {}
+    base = f"https://api.github.com/repos/{name}"
+    try:
+        repo = get(client, base).json()
+        commits = get(client, f"{base}/commits?per_page=100").json()
+    except (ValueError, httpx.HTTPError):
+        return {}
+    if not isinstance(repo, dict) or not isinstance(commits, list):
+        return {}
+    cutoff = datetime.now(timezone.utc) - timedelta(days=7)
+    recent = [row for row in commits if (when := _commit_time(row)) is not None and when >= cutoff]
+    return dict(stars=repo.get("stargazers_count"), forks=repo.get("forks_count"),
+                open_issues=repo.get("open_issues_count"), pushed_at=repo.get("pushed_at"),
+                commits_7d=len(recent), commits_sampled=len(commits))
 
 
 def hn(client):
@@ -101,7 +144,7 @@ def fetch_all_sources(watch=()):
     jobs.extend((repo, issues, repo) for repo in options("RADAR_ISSUES")[:5])
     jobs.extend(("Star 回访", star_snapshot, url) for url in watch)
     unique = {}
-    with httpx.Client(timeout=10, headers=HEADERS, follow_redirects=True) as client, \
+    with httpx.Client(timeout=10, headers=request_headers(), follow_redirects=True) as client, \
             ThreadPoolExecutor(WORKERS) as pool:
         futures = [(name, pool.submit(func, client, *args)) for name, func, *args in jobs]
         for name, future in futures:
@@ -117,6 +160,8 @@ def fetch_all_sources(watch=()):
                     saved = unique.setdefault(key, item)
                     if item.get("stars") is not None:
                         saved["stars"] = item["stars"]
+                    if item.get("signals"):
+                        saved["signals"] = item["signals"]
                     sources = saved.setdefault("sources", [])
                     if item["source"] not in sources:
                         sources.append(item["source"])
@@ -128,7 +173,10 @@ def fetch_all_sources(watch=()):
 def fetch_page_context(item):
     """Only a genuine repository README qualifies for A. Never pass error pages to the model."""
     try:
-        with httpx.Client(timeout=10, headers=HEADERS, follow_redirects=True) as client:
+        with httpx.Client(timeout=10, headers=request_headers(), follow_redirects=True) as client:
+            signals = repo_signals(client, item["url"])
+            if signals:
+                item["signals"] = signals
             resp = get(client, item["url"])
             soup = BeautifulSoup(resp.text, "html.parser")
             for node in soup.select("script,style,nav,footer,header,form,noscript"):

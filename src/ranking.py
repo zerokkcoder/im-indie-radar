@@ -40,7 +40,7 @@ def select(conn, pool):
             retry(conn, item["id"])
             continue
         try:
-            analysis = generate_deep_dive(item, grade, text)
+            analysis = generate_deep_dive(item, grade, text, item.get("signals"))
         except Exception as exc:
             print(f"[待重试] {item['title']} {type(exc).__name__}")
             retry(conn, item["id"])
@@ -52,10 +52,8 @@ def select(conn, pool):
             continue
         failures = 0
         card = {k: item[k] for k in ("id", "title", "url", "source", "eval")}
-        if grade == "C":
-            # No article was available. Only the actual feed excerpt may describe the product.
-            analysis["summary"] = analysis["quote"]
-            analysis["approach"] = "先查阅官方文档，核实功能边界和实现条件。"
+        if item.get("signals"):
+            card["signals"] = item["signals"]
         cards.append(dict(card, grade=grade, score=value, **analysis))
         counts[item["source"]] += 1
         if len(cards) == TOP_N:

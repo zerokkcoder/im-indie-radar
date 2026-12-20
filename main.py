@@ -5,11 +5,11 @@ from contextlib import closing
 from datetime import date
 
 from src import db
-from src.agents import evaluate_items_batch, generate_social_posts
+from src.agents import evaluate_items_batch
 from src.config import OUTPUT, today
 from src.fetcher import fetch_all_sources
 from src.ranking import eligible, select
-from src.reports import SOCIAL, read_json, report, save_json, social
+from src.reports import SOCIAL, build_editorial, read_json, report, save_json, social
 from src.rss_builder import build_rss_feed
 from src.site_builder import build_site_index
 from src.trends import trends, weekly
@@ -57,7 +57,7 @@ def edition(conn, day):
     db.published(conn, cards, day)
     new = "editorial" not in data
     if new:
-        data["editorial"] = generate_social_posts(cards)
+        data["editorial"] = build_editorial(day, cards)
     social(day, cards, data["editorial"])
     if new:
         save_json(path, data)

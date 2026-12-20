@@ -42,7 +42,8 @@ def article_from_report(report: str) -> str:
             else:
                 lines.append(line)
         sections.append("\n".join(lines).strip())
-    intro = f"今天选了 {len(parts)} 个项目，挑一个动手试试。"
+    lead = re.search(r"(?m)^>\s*(.+)$", report)
+    intro = lead.group(1).strip() if lead else f"本期 {len(parts)} 条，来源与推演分开列。"
     return re.sub(r"\n{3,}", "\n\n", intro + "\n\n" + "\n\n---\n\n".join(sections))
 
 

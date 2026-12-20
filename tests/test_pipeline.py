@@ -23,12 +23,16 @@ def item(i=1, source="Product Hunt"):
 
 
 def model(prompt, payload, temperature):
-    if isinstance(payload, dict):
-        return dict(quote=QUOTE, summary="未核实实现", approach="不确定的实现", need="需求假设",
-                    experiment="访谈", difficulty="低", angle="如何测试？")
-    if "score" in payload[0]:
-        return {"titles": [dict(title=f"标题{i}？", reason="测试") for i in range(3)],
-                "ideas": [dict(id=i["id"], tip="邀请用户验证") for i in payload]}
+    if isinstance(payload, dict) and "grade" in payload:
+        grade = payload["grade"]
+        result = dict(quote=QUOTE, summary="一条 agent 产品线索", headline="Agent 线索待核实",
+                      angle="这条简介没有说明适用范围，先核对什么？")
+        if grade == "A":
+            result.update(approach="按 README 的结构复现", need="可能需要自动化场景（推断）",
+                          experiment="核对近期提交与开放问题", difficulty="低")
+        elif grade == "B":
+            result["observation"] = "网页说明了一个具体用法"
+        return result
     return {"results": [dict(id=i["id"], business=9, innovation=9, feasibility=9, reach=9, demand=9,
                              category="开发工具", topic="Agent", reason="测试", worth=True) for i in payload]}
 
@@ -73,16 +77,37 @@ class Pipeline(Offline):
             text = (OUTPUT / "social" / f"{DAY}_{suffix}").read_text(encoding="utf-8")
             self.assertIn("仅有简介", text)
             self.assertNotIn("未核实实现", text)
-        self.assertIn("原文摘录", (OUTPUT / f"{DAY}.md").read_text(encoding="utf-8"))
+        report = (OUTPUT / f"{DAY}.md").read_text(encoding="utf-8")
+        self.assertIn("原文摘录", report)
+        self.assertNotIn("验证动作", report)
+        card = read_json(OUTPUT / "cards" / f"{DAY}.json")["cards"][0]
+        for invented in ("approach", "need", "experiment", "difficulty", "observation"):
+            self.assertNotIn(invented, card)
+
+    def test_no_second_pass_generation(self):
+        main.run(DAY)
+        # 一次评分 + 一次证据分析；标题与分发稿不再交给第二个模型调用。
+        self.assertEqual(self.model.call_count, 2)
+
+    def test_real_signals_reach_the_report(self):
+        self.fetch.return_value = [dict(item(), signals={"stars": 42, "open_issues": 3, "commits_7d": 1})]
+        main.run(DAY)
+        report = (OUTPUT / f"{DAY}.md").read_text(encoding="utf-8")
+        self.assertIn("来源信号", report)
+        self.assertIn("Star 42", report)
+        self.assertIn("开放 issue/PR 3", report)
+        card = read_json(OUTPUT / "cards" / f"{DAY}.json")["cards"][0]
+        self.assertEqual(card["signals"]["commits_7d"], 1)
 
     def test_wechat_preserves_daily_fields_and_full_urls_inside_copy_area(self):
         self.fetch.return_value = [item(1), item(2)]
+        self.context.return_value = ("A", QUOTE * 6)
         main.run(DAY)
         md = (OUTPUT / "social" / f"{DAY}_wechat.md").read_text(encoding="utf-8")
         html = (OUTPUT / "social" / f"{DAY}_wechat.html").read_text(encoding="utf-8")
         body = BeautifulSoup(html, "html.parser").select_one("#wechat-article-body")
         self.assertEqual(len(body.select("h3")), 2)
-        for name in ["定位摘要", "原文摘录", "工程建议（推演）", "需求假设", "商业验证建议", "预计难度", "原址链接"]:
+        for name in ["定位摘要", "原文摘录", "工程线索（据原文）", "需求线索", "验证动作", "预计难度", "原址链接"]:
             self.assertEqual(md.count(f"**{name}**"), 2)
             self.assertEqual(len(body.find_all("strong", string=name)), 2)
         self.assertEqual([(a["href"], a.get_text()) for a in body.select("a")],
@@ -97,7 +122,7 @@ class Pipeline(Offline):
         self.assertEqual([c["grade"] for c in cards], ["B"])
 
     def test_editorial_failure_resume(self):
-        with patch("main.generate_social_posts", side_effect=ValueError):
+        with patch("main.build_editorial", side_effect=ValueError):
             with self.assertRaises(ValueError):
                 main.run(DAY)
         # 失败版次不得重建对外产物,保留上次站点,不发布半成品。

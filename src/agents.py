@@ -8,10 +8,11 @@ from openai import APIConnectionError, APIStatusError, OpenAI
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from src.config import options
-from src.prompts import AGENT_A_BATCH_SYSTEM, AGENT_B_ANALYST_SYSTEM, AGENT_C_SOCIAL_SYSTEM
+from src.prompts import AGENT_A_BATCH_SYSTEM, AGENT_B_ANALYST_SYSTEM, AGENT_B_GRADE_RULES
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 Rating = Annotated[int, Field(strict=True, ge=1, le=10)]
+NUMBERS = re.compile(r"\d+(?:\.\d+)?%?")
 
 
 class Evaluation(BaseModel):
@@ -28,29 +29,32 @@ class Evaluation(BaseModel):
     worth: bool
 
 
-class Analysis(BaseModel):
+class Evidence(BaseModel):
+    """Fields every evidence tier can support, however thin the source is."""
+    model_config: ClassVar[ConfigDict] = ConfigDict(strict=True, extra="forbid")
     quote: Annotated[Text, Field(min_length=8, max_length=180)]
     summary: Text
+    headline: Annotated[Text, Field(max_length=22)]
+    angle: Text
+
+
+class AnalysisA(Evidence):
     approach: Text
     need: Text
     experiment: Text
     difficulty: Literal["低", "中", "高"]
-    angle: Text
 
 
-class Headline(BaseModel):
-    title: Annotated[Text, Field(max_length=22)]
-    reason: Text
+class AnalysisB(Evidence):
+    observation: Text
 
 
-class Idea(BaseModel):
-    id: Text
-    tip: Text
+class AnalysisC(Evidence):
+    pass
 
 
-class Editorial(BaseModel):
-    titles: list[Headline] = Field(min_length=3, max_length=3)
-    ideas: list[Idea]
+ANALYSIS_MODELS = {"A": AnalysisA, "B": AnalysisB, "C": AnalysisC}
+Analysis = Evidence  # 兼容旧调用方；新版按 grade 从 ANALYSIS_MODELS 取具体类型。
 
 
 def get_candidate_models():
@@ -119,21 +123,28 @@ def evaluate_items_batch(items):
     return results
 
 
-def generate_deep_dive(item, grade, text):
-    raw = request_json(AGENT_B_ANALYST_SYSTEM, dict(title=item["title"], grade=grade, text=text), 0.3)
-    analysis = Analysis.model_validate(raw)
+def _signal_text(value: object) -> str:
+    if isinstance(value, dict):
+        return " ".join(_signal_text(v) for v in value.values())
+    if isinstance(value, (list, tuple)):
+        return " ".join(_signal_text(v) for v in value)
+    return "" if value is None else str(value)
+
+
+def generate_deep_dive(item, grade, text, signals=None):
+    rules = AGENT_B_GRADE_RULES.get(grade)
+    if not rules:
+        raise ValueError(f"未知资料等级: {grade}")
+    raw = request_json(
+        AGENT_B_ANALYST_SYSTEM + rules,
+        dict(title=item["title"], grade=grade, text=text, signals=signals or {}),
+        0.3,
+    )
+    analysis = ANALYSIS_MODELS[grade].model_validate(raw)
     if " ".join(analysis.quote.split()) not in " ".join(text.split()):
         raise ValueError("引用与原文不匹配")
-    if grade != "C":
-        numbers = r"\d+(?:\.\d+)?%?"
-        supported = set(re.findall(numbers, text + " " + item["title"]))
-        if set(re.findall(numbers, analysis.summary)) - supported:
-            raise ValueError("摘要出现来源未提到的数字")
+    supported = set(NUMBERS.findall(f"{text} {item['title']} {_signal_text(signals)}"))
+    for value in analysis.model_dump().values():
+        if isinstance(value, str) and set(NUMBERS.findall(value)) - supported:
+            raise ValueError("输出出现来源未提到的数字")
     return analysis.model_dump()
-
-
-def generate_social_posts(cards):
-    editorial = Editorial.model_validate(request_json(AGENT_C_SOCIAL_SYSTEM, cards, 0.5))
-    if {i.id for i in editorial.ideas} != {c["id"] for c in cards}:
-        raise ValueError("编辑建议缺少项目")
-    return editorial.model_dump()

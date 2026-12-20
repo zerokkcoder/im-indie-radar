@@ -1,10 +1,11 @@
 import os
 import unittest
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
 import httpx
 
-from src.fetcher import fetch_all_sources, github, hn, issues, product_hunt, star_snapshot
+from src.fetcher import fetch_all_sources, github, hn, issues, product_hunt, repo_signals, star_snapshot
 
 TRENDING_HTML = """<html><body>
 <article class="Box-row">
@@ -114,6 +115,31 @@ class Scrapers(unittest.TestCase):
         self.assertTrue(rows[0]["snapshot"])
         self.assertEqual(rows[0]["stars"], 42)
         self.assertEqual(rows[0]["description"], "desc")
+
+    def test_repo_signals_read_only_real_github_facts(self):
+        now = datetime.now(timezone.utc)
+        recent = (now - timedelta(days=1)).isoformat().replace("+00:00", "Z")
+        old = (now - timedelta(days=30)).isoformat().replace("+00:00", "Z")
+        routes = {
+            "api.github.com/repos/foo/bar/commits": (200, [
+                {"commit": {"author": {"date": recent}}},
+                {"commit": {"author": {"date": old}}},
+            ]),
+            "api.github.com/repos/foo/bar": (200, {
+                "stargazers_count": 123, "forks_count": 45, "open_issues_count": 6,
+                "pushed_at": recent,
+            }),
+        }
+        with client_for(routes) as client:
+            signals = repo_signals(client, "https://github.com/foo/bar")
+        self.assertEqual(signals["stars"], 123)
+        self.assertEqual(signals["forks"], 45)
+        self.assertEqual(signals["open_issues"], 6)
+        self.assertEqual(signals["commits_7d"], 1)
+        self.assertEqual(signals["commits_sampled"], 2)
+        with client_for({}) as client:
+            self.assertEqual(repo_signals(client, "https://github.com/foo/bar"), {})
+        self.assertEqual(repo_signals(client_for({}), "https://example.com/foo/bar"), {})
 
 
 class Aggregation(unittest.TestCase):

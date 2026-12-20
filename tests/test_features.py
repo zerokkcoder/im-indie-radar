@@ -23,6 +23,21 @@ from src.wechat_formatter import article_from_report, convert_md_to_wechat_html
 from test_pipeline import DAY, QUOTE, item, model, Offline
 
 
+class Voice(unittest.TestCase):
+    """文案由证据字段直接生成，不依赖文案变体池。"""
+
+    def test_prompts_forbid_stock_phrases(self):
+        from src.prompts import COMMON, AGENT_B_ANALYST_SYSTEM, AGENT_B_GRADE_RULES
+        self.assertIn("不要写", COMMON)
+        self.assertIn("9.9元早鸟价", AGENT_B_ANALYST_SYSTEM)
+        self.assertNotIn('"approach"', AGENT_B_GRADE_RULES["C"])
+        self.assertIn("禁止输出 approach", AGENT_B_GRADE_RULES["C"])
+
+    def test_no_second_social_generator(self):
+        import src.agents as agents
+        self.assertFalse(hasattr(agents, "generate_social_posts"))
+
+
 class Sources(unittest.TestCase):
     def test_legacy_wechat_preserves_lists_notes_and_source(self):
         report = ("# Daily\n\n### 项目/动态名称：项目一\n- **核心定位**：示例\n"
@@ -51,13 +66,32 @@ class Sources(unittest.TestCase):
         self.assertEqual(score(evaluation, "C"), 6.6)
 
     def test_validation(self):
-        obj = model("", [item()], 0)["results"][0]
+        evaluation = model("", [item()], 0)["results"][0]
         with patch("src.agents.request_json", return_value={"results": [
-                dict(obj, business=12), dict(obj, id="mystery"), dict(obj, worth="false")]}):
+                dict(evaluation, business=12), dict(evaluation, id="mystery"),
+                dict(evaluation, worth="false")]}):
             self.assertEqual(evaluate_items_batch([item()]), {})
-        with patch("src.agents.request_json", return_value=dict(model("", {}, 0), summary="只需99美元")):
+        analysis = model("", dict(grade="A"), 0)
+        with patch("src.agents.request_json", return_value=dict(analysis, summary="只需99美元")):
             with self.assertRaises(ValueError):
                 generate_deep_dive(item(), "A", QUOTE)
+        with patch("src.agents.request_json", return_value=dict(analysis, difficulty="很高")):
+            with self.assertRaises(ValueError):
+                generate_deep_dive(item(), "A", QUOTE)
+
+    def test_analysis_fields_follow_evidence_tier(self):
+        for grade in ("B", "C"):
+            payload = model("", dict(grade=grade), 0)
+            with patch("src.agents.request_json", return_value=payload):
+                result = generate_deep_dive(item(), grade, QUOTE)
+            self.assertNotIn("approach", result)
+            self.assertNotIn("experiment", result)
+            self.assertNotIn("difficulty", result)
+            self.assertIn("headline", result)
+        with patch("src.agents.request_json", return_value=dict(
+                model("", dict(grade="C"), 0), experiment="做一个落地页预售")):
+            with self.assertRaises(ValueError):
+                generate_deep_dive(item(), "C", QUOTE)
 
     def test_transient_retries_only(self):
         with patch.dict(os.environ, {"LLM_API_KEY": "offline", "LLM_MODEL": "test"}, clear=True), \
