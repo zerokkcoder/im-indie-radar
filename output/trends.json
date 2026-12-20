@@ -1,0 +1,35 @@
+{
+  "day": "2026-12-20",
+  "topics": {
+    "Agent": 21,
+    "Claude": 8,
+    "MCP": 5,
+    "LLM": 4,
+    "Automation": 2,
+    "Workflow": 1
+  },
+  "growth": [],
+  "multi": [],
+  "demands": [
+    {
+      "title": "Tell HN: Experiment in untokenized models –. looking for volunteers",
+      "url": "https://news.ycombinator.com/item?id=50971546"
+    },
+    {
+      "title": "Ask HN: How do you responsibly submit a paper co-written by AI?",
+      "url": "https://news.ycombinator.com/item?id=50971229"
+    },
+    {
+      "title": "Ask HN: Are we seeing a decline in em-dashes in AI generated text?",
+      "url": "https://news.ycombinator.com/item?id=50970960"
+    },
+    {
+      "title": "Ask HN: How can one help improve open models?",
+      "url": "https://news.ycombinator.com/item?id=50960937"
+    },
+    {
+      "title": "Ask HN: What is the point of LICENCE in the AI age?",
+      "url": "https://news.ycombinator.com/item?id=50954030"
+    }
+  ]
+}
