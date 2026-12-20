@@ -17,7 +17,11 @@ def archive(path, inline):
     frag = OUTPUT / "fragments" / f"{day}.html"
     write_file(frag, fragment)
     sidecar = OUTPUT / "cards" / f"{day}.json"
-    data = read_json(sidecar) if sidecar.exists() else {"cards": legacy_cards(raw)}
+    try:
+        data = read_json(sidecar) if sidecar.exists() else {"cards": legacy_cards(raw)}
+    except (OSError, ValueError):
+        print(f"[首页跳过] {day} 卡片 JSON 损坏，改用正文推导")
+        data = {"cards": legacy_cards(raw)}
     parts = re.split(r"(?m)^###\s+项目/动态名称[：:]", raw)[1:]
     for i, card in enumerate(data["cards"]):
         card["search"] = parts[i] if i < len(parts) else raw
@@ -37,7 +41,11 @@ def build_site_index():
     issues = [archive(path, i < 7) for i, path in enumerate(paths)]
     trend_file = OUTPUT / "trends.json"
     weeks = sorted((OUTPUT / "weekly").glob("20??-??-??.md"), reverse=True)
-    stats = read_json(trend_file) if trend_file.exists() else {}
+    try:
+        stats = read_json(trend_file) if trend_file.exists() else {}
+    except (OSError, ValueError):
+        print("[首页跳过] trends.json 读取失败，改用简报数据推导趋势")
+        stats = {}
     if issues and not stats:
         stats = archive_trends(issues[0]["date"], [
             dict(card, date=issue["date"]) for issue in issues for card in issue["cards"]])

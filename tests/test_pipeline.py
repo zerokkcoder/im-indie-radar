@@ -100,10 +100,25 @@ class Pipeline(Offline):
         with patch("main.generate_social_posts", side_effect=ValueError):
             with self.assertRaises(ValueError):
                 main.run(DAY)
-        self.assertTrue(Path("feed.xml").exists())
+        # 失败版次不得重建对外产物,保留上次站点,不发布半成品。
+        self.assertFalse(Path("feed.xml").exists())
+        self.assertFalse(Path("index.html").exists())
         self.fetch.reset_mock()
         self.assertTrue(main.run(DAY))
         self.fetch.assert_not_called()
+        self.assertTrue(Path("feed.xml").exists())
+
+    def test_corrupt_history_json_is_skipped(self):
+        cards_dir = OUTPUT / "cards"
+        cards_dir.mkdir(parents=True, exist_ok=True)
+        (cards_dir / "2026-12-18.json").write_text("{broken json", encoding="utf-8")
+        self.assertTrue(main.run(DAY))
+        self.assertTrue((OUTPUT / f"{DAY}.md").exists())
+
+    def test_corrupt_trends_json_does_not_crash_weekly(self):
+        OUTPUT.mkdir(parents=True, exist_ok=True)
+        (OUTPUT / "trends.json").write_text("{broken json", encoding="utf-8")
+        main.build("2026-12-20", force_weekly=True)
 
     def test_no_cross_provider_fallback(self):
         os.environ["LLM_MODEL"] = "deepseek-chat"

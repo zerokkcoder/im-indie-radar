@@ -7,6 +7,8 @@ from pathlib import Path
 from typing import NotRequired, TypedDict, cast
 from urllib.parse import urlsplit, urlunsplit
 
+from src.config import MAX_ATTEMPTS, REJECTED_TTL_DAYS
+
 DB_PATH = Path("data/radar.db")
 
 
@@ -65,6 +67,10 @@ def connect() -> sqlite3.Connection:
 
 
 def ingest(conn: sqlite3.Connection, items: list[Item], day: str) -> None:
+    # 清理过期的终态记录,避免 rejected 永久滞留、无界增长。
+    cutoff = (date.fromisoformat(day) - timedelta(days=REJECTED_TTL_DAYS)).isoformat()
+    with conn:
+        _ = conn.execute("DELETE FROM queue WHERE state='rejected' AND added < ?", (cutoff,))
     known: set[str] = set()
     urls: set[str] = set()
     for item_id, old_url in cast(Iterator[tuple[str, str]],
@@ -74,10 +80,12 @@ def ingest(conn: sqlite3.Connection, items: list[Item], day: str) -> None:
             urls.add(canonical(old_url))
         if item_id.startswith("ph_") and old_url:
             known.add(product_id(old_url))
+    # 只把活跃状态载入去重表,rejected 已不再占用 URL。
     queued: dict[str, str] = {
         canonical(cast(str, json.loads(item_json)["url"])): item_id
         for item_json, item_id in cast(Iterator[tuple[str, str]],
-                                       conn.execute("SELECT item,id FROM queue"))
+                                       conn.execute(
+                                           "SELECT item,id FROM queue WHERE state IN ('new','ready','retry')"))
     }
     with conn:
         for item in items:
@@ -112,8 +120,12 @@ def scored(conn: sqlite3.Connection, item_id: str, evaluation: dict[str, object]
 
 
 def retry(conn: sqlite3.Connection, item_id: str) -> None:
+    # 达到上限后转入终态 rejected,不再每天重抓。
     with conn:
-        _ = conn.execute("UPDATE queue SET state='retry',attempts=attempts+1 WHERE id=?", (item_id,))
+        _ = conn.execute(
+            "UPDATE queue SET state=CASE WHEN attempts+1 >= ? THEN 'rejected' ELSE 'retry' END,"
+            + " attempts=attempts+1 WHERE id=?",
+            (MAX_ATTEMPTS, item_id))
 
 
 def published(conn: sqlite3.Connection, cards: list[Card], day: str) -> None:

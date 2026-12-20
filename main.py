@@ -64,10 +64,18 @@ def edition(conn, day):
     return new
 
 
-def build(day, force_weekly=False):
+def build(day, force_weekly=False, publish_ready=True):
+    """重建静态站点与 RSS。publish_ready=False 时只保留上次产物,不发布半成品。"""
+    if not publish_ready:
+        print(f"[跳过发布] {day} 版次未完整生成，保留上次站点产物")
+        return
     if force_weekly or date.fromisoformat(day).weekday() == 6:
         path = OUTPUT / "trends.json"
-        stats = read_json(path) if path.exists() else {}
+        try:
+            stats = read_json(path) if path.exists() else {}
+        except (OSError, ValueError):
+            print("[周报跳过] trends.json 读取失败，按空数据生成")
+            stats = {}
         weekly(day, stats if stats.get("day") == day else {})
     build_site_index()
     build_rss_feed()
@@ -97,17 +105,22 @@ def queue_notification(day):
 def run(day=None):
     day = day or today()
     new = False
+    publish_ready = False
     try:
         with closing(db.connect()) as conn:
             for path in sorted((OUTPUT / "cards").glob("20??-??-??.json")):
-                if path.stem < day and "editorial" not in read_json(path):
-                    try:
+                if path.stem >= day:
+                    continue
+                try:
+                    if "editorial" not in read_json(path):
                         edition(conn, path.stem)
-                    except Exception as exc:
-                        print(f"[旧稿待补] {path.stem} {type(exc).__name__}")
+                except Exception as exc:
+                    print(f"[旧稿待补] {path.stem} {type(exc).__name__}")
             new = edition(conn, day)
+            publish_ready = True
     finally:
-        build(day)
+        # 版次任何环节失败都不重建对外产物,避免把半成品写进 index.html/feed.xml。
+        build(day, publish_ready=publish_ready)
     if os.getenv("GITHUB_OUTPUT"):
         queue_notification(day)
     return new

@@ -14,6 +14,7 @@ from openai import APIStatusError
 import main
 from src import db
 from src.agents import evaluate_items_batch, generate_deep_dive, request_json
+from src.config import MAX_ATTEMPTS
 from src.fetcher import fetch_page_context
 from src.notifier import notify_edition
 from src.ranking import score
@@ -198,3 +199,27 @@ class Publishing(Offline):
             db.ingest(conn, [item(), dict(item(), source="Hacker News", id="hn_1")], DAY)
             self.assertEqual(len(list(db.candidates(conn, ["new"]))), 1)
             self.assertEqual(len(db.history(conn, DAY)), 2)
+
+    def test_rejected_expires_and_releases_url(self):
+        stale = dict(item(), id="stale", added="2020-01-01")
+        with closing(db.connect()) as conn:
+            conn.execute("INSERT INTO queue(id,item,state,added) VALUES(?,?,'rejected',?)",
+                         (stale["id"], json.dumps(stale, ensure_ascii=False), stale["added"]))
+            # 过期 rejected 被清理,且其 URL 不再占用,新条目可入队。
+            fresh = dict(item(), source="Hacker News", id="fresh")
+            db.ingest(conn, [fresh], DAY)
+            rows = list(conn.execute("SELECT id,state FROM queue"))
+            self.assertEqual([(r["id"], r["state"]) for r in rows], [("fresh", "new")])
+
+    def test_retry_reaches_terminal_state(self):
+        with closing(db.connect()) as conn:
+            db.ingest(conn, [item()], DAY)
+            target = list(db.candidates(conn, ["new"]))[0]
+            for _ in range(MAX_ATTEMPTS - 1):
+                db.retry(conn, target["id"])
+                self.assertEqual(len(list(db.candidates(conn, ["retry"]))), 1)
+            # 达到上限后转入终态,不再进入 retry 队列。
+            db.retry(conn, target["id"])
+            self.assertEqual(list(db.candidates(conn, ["retry"])), [])
+            state = conn.execute("SELECT state,attempts FROM queue WHERE id=?", (target["id"],)).fetchone()
+            self.assertEqual((state["state"], state["attempts"]), ("rejected", MAX_ATTEMPTS))

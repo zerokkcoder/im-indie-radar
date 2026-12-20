@@ -48,21 +48,26 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
         run: python -u main.py
 
-      - name: Persist reports and retry queue
+      - name: Persist database and retry queue
         if: always() && (steps.radar.outcome == 'success' || steps.radar.outcome == 'failure')
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "AI Radar Bot"
-          git add data/radar.db output/
-          for page in index.html feed.xml data/notification.json; do
-            if test -f "$page"; then git add "$page"; fi
-          done
+          # 无论成败都持久化候选/重试队列;失败时只提交数据库,不提交半成品产物。
+          git add data/radar.db
+          if [ "${{ steps.radar.outcome }}" = "success" ]; then
+            git add output/
+            for page in index.html feed.xml data/notification.json; do
+              if test -f "$page"; then git add "$page"; fi
+            done
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: update daily radar report"
             git push
           fi
 
       - name: Prepare static site
+        if: always() && (steps.radar.outcome == 'success' || inputs.deploy_only == true)
         run: |
           mkdir -p _site/output
           cp index.html _site/
@@ -71,9 +76,11 @@ jobs:
             if test -d "output/$dir"; then cp -r "output/$dir" _site/output/; fi
           done
       - uses: actions/upload-pages-artifact@v3
+        if: always() && (steps.radar.outcome == 'success' || inputs.deploy_only == true)
         with:
           path: _site
       - id: deploy
+        if: always() && (steps.radar.outcome == 'success' || inputs.deploy_only == true)
         uses: actions/deploy-pages@v4
       - name: Notify after deployment
         if: inputs.deploy_only != true && steps.radar.outputs.edition != ''

@@ -6,6 +6,8 @@ OUTPUT = Path("output")
 TOP_N = 5
 MIN_SCORE = 7
 WORKERS = 6
+MAX_ATTEMPTS = 3  # 候选项最多重试次数,超限转入 rejected 终态
+REJECTED_TTL_DAYS = 30  # rejected 记录保留天数,过期清理避免无界增长
 BJ = timezone(timedelta(hours=8))
 
 
