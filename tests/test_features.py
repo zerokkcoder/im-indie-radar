@@ -5,6 +5,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from contextlib import closing
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import httpx
@@ -69,6 +70,29 @@ class Sources(unittest.TestCase):
                     request_json("", {}, 0.2)
                 self.assertEqual(create.call_count, attempts)
             self.assertEqual(sleep.call_count, 4)
+
+    def test_empty_or_invalid_json_retries_then_recovers_or_raises(self):
+        def response(content):
+            return SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content=content))],
+                usage=SimpleNamespace(total_tokens=1),
+            )
+
+        with patch.dict(os.environ, {"LLM_API_KEY": "offline", "LLM_MODEL": "test"}, clear=True), \
+                patch("src.agents.OpenAI") as client, patch("src.agents.time.sleep") as sleep:
+            create = client.return_value.__enter__.return_value.chat.completions.create
+            # 一次空响应后恢复：应重试成功
+            create.side_effect = [response(""), response('{"ok": true}')]
+            self.assertEqual(request_json("", {}, 0.2), {"ok": True})
+            self.assertEqual(create.call_count, 2)
+            # 持续返回空响应：应重试 3 次后抛出错误
+            sleep.reset_mock()
+            create.reset_mock()
+            create.side_effect = lambda *a, **k: response("not json")
+            with self.assertRaises(json.JSONDecodeError):
+                request_json("", {}, 0.2)
+            self.assertEqual(create.call_count, 3)
+            self.assertEqual(sleep.call_count, 2)
 
     def test_deltas_require_exact_dates(self):
         base = dict(item(), day=DAY, stars=100, title="Ask HN: Agent workflow?")

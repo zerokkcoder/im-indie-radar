@@ -13,7 +13,7 @@ def today():
     return datetime.now(BJ).date().isoformat()
 
 
-def options(name):
+def options(name: str) -> list[str]:
     return list(dict.fromkeys(s.strip() for s in os.getenv(name, "").split(",") if s.strip()))
 
 
@@ -28,9 +28,9 @@ def site_url():
     return (os.getenv("SITE_URL") or default).rstrip("/")
 
 
-def write_file(path, content):
+def write_file(path: str | Path, content: str) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(content, encoding="utf-8")
-    tmp.replace(path)
+    _ = tmp.write_text(content, encoding="utf-8")
+    _ = tmp.replace(path)

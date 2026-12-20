@@ -2,7 +2,7 @@ import json
 import os
 import re
 import time
-from typing import Annotated, Literal
+from typing import Annotated, ClassVar, Literal
 
 from openai import APIConnectionError, APIStatusError, OpenAI
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
@@ -15,7 +15,7 @@ Rating = Annotated[int, Field(strict=True, ge=1, le=10)]
 
 
 class Evaluation(BaseModel):
-    model_config = ConfigDict(strict=True)
+    model_config: ClassVar[ConfigDict] = ConfigDict(strict=True)
     id: Text
     business: Rating
     innovation: Rating
@@ -63,7 +63,12 @@ def get_candidate_models():
     return list(dict.fromkeys([primary, *fallbacks]))
 
 
-def request_json(system, payload, temperature):
+def _backoff_seconds(attempt: int) -> float:
+    """Exponential backoff: 2s, 4s, 8s for attempts 0, 1, 2."""
+    return (2.0, 4.0, 8.0)[attempt]
+
+
+def request_json(system: str, payload: object, temperature: float):
     key = os.getenv("LLM_API_KEY", "").strip()
     if not key:
         raise ValueError("缺少 LLM_API_KEY")
@@ -87,9 +92,16 @@ def request_json(system, payload, temperature):
                     if code is not None and code not in (408, 429) and code < 500:
                         raise
                     if attempt < 2:
-                        time.sleep(2 ** (attempt + 1))
+                        time.sleep(_backoff_seconds(attempt))
                     elif index == len(models) - 1:
                         raise
+                except json.JSONDecodeError:
+                    print(f"[LLM] {model} {time.monotonic()-start:.1f}s 响应不是合法 JSON，重试")
+                    if attempt < 2:
+                        time.sleep(_backoff_seconds(attempt))
+                    elif index == len(models) - 1:
+                        raise
+    raise RuntimeError("没有可用的 LLM 模型")
 
 
 def evaluate_items_batch(items):
