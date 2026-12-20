@@ -1,0 +1,33 @@
+{
+  "day": "2026-12-20",
+  "scanned": 51,
+  "cards": [
+    {
+      "id": "gh_0x4m4/hexstrike-ai",
+      "title": "0x4m4/hexstrike-ai",
+      "url": "https://github.com/0x4m4/hexstrike-ai",
+      "source": "GitHub Trending",
+      "eval": {
+        "id": "gh_0x4m4/hexstrike-ai",
+        "business": 7,
+        "innovation": 6,
+        "feasibility": 7,
+        "reach": 7,
+        "demand": 8,
+        "category": "AI 工具",
+        "topic": "安全自动化",
+        "reason": "MCP 连接渗透工具，需求明确但合规风险高",
+        "worth": true
+      },
+      "grade": "A",
+      "score": 7.2,
+      "quote": "Advanced AI-powered penetration testing MCP framework with 150+ security tools and 12+ autonomous AI agents",
+      "summary": "HexStrike AI 是 AI 驱动的渗透测试 MCP 框架，集成 150+ 安全工具与 12+ 自主 AI 智能体。",
+      "approach": "个人开发者可先假设只做本地 MCP 工具编排层，选 3–5 个高频工具实现统一发现、参数校验、进程管理与结果缓存，而不复刻 150+ 工具。",
+      "need": "安全学习者或小团队在授权测试与 CTF 场景中，可能希望通过 Claude、Cursor 等 MCP 客户端统一调用多工具，减少切换和结果整理成本。",
+      "experiment": "假设用落地页面向 5 名安全学习者，以 9.9 元早鸟价预售一个仅封装 nmap、httpx、ffuf 的本地 MCP 接入包，并约定 48 小时内交付；少于 3 人付款则停止。",
+      "difficulty": "中",
+      "angle": "把 150+ 安全工具接入 MCP，个人开发者应先做“全家桶”还是验证 3 个高频工具的付费闭环？"
+    }
+  ]
+}
