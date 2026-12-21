@@ -1,16 +1,134 @@
 {
-  "day": "2026-12-20",
+  "day": "2026-12-21",
   "topics": {
-    "Agent": 21,
-    "Claude": 8,
-    "MCP": 5,
+    "Agent": 31,
+    "Claude": 12,
+    "MCP": 6,
     "LLM": 4,
     "Automation": 2,
-    "Workflow": 1
+    "Workflow": 2,
+    "SaaS": 1
   },
-  "growth": [],
+  "growth": [
+    {
+      "title": "0x4m4/hexstrike-ai",
+      "url": "https://github.com/0x4m4/hexstrike-ai",
+      "changes": {
+        "1": 358
+      }
+    },
+    {
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/bittersecurity/decepticon",
+      "changes": {
+        "1": 570
+      }
+    },
+    {
+      "title": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "changes": {
+        "1": 757
+      }
+    },
+    {
+      "title": "google-gemini/gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "changes": {
+        "1": 326
+      }
+    },
+    {
+      "title": "google/GNM",
+      "url": "https://github.com/google/gnm",
+      "changes": {
+        "1": 1472
+      }
+    },
+    {
+      "title": "HiveForensics-AI/knolo-core",
+      "url": "https://github.com/hiveforensics-ai/knolo-core",
+      "changes": {
+        "1": 406
+      }
+    },
+    {
+      "title": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/langbot",
+      "changes": {
+        "1": 273
+      }
+    },
+    {
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/leonxlnx/cinetic",
+      "changes": {
+        "1": 1738
+      }
+    },
+    {
+      "title": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "changes": {
+        "1": 462
+      }
+    },
+    {
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "changes": {
+        "1": 819
+      }
+    },
+    {
+      "title": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "changes": {
+        "1": 380
+      }
+    },
+    {
+      "title": "NousResearch/hermes-agent",
+      "url": "https://github.com/nousresearch/hermes-agent",
+      "changes": {
+        "1": 309
+      }
+    },
+    {
+      "title": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "changes": {
+        "1": 386
+      }
+    },
+    {
+      "title": "shiyu-coder/Kronos",
+      "url": "https://github.com/shiyu-coder/kronos",
+      "changes": {
+        "1": 95
+      }
+    },
+    {
+      "title": "sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "changes": {
+        "1": 691
+      }
+    },
+    {
+      "title": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "changes": {
+        "1": 2605
+      }
+    }
+  ],
   "multi": [],
   "demands": [
+    {
+      "title": "Ask HN: Future of AI?",
+      "url": "https://news.ycombinator.com/item?id=50977135"
+    },
     {
       "title": "Tell HN: Experiment in untokenized models –. looking for volunteers",
       "url": "https://news.ycombinator.com/item?id=50971546"
