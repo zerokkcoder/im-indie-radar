@@ -1,125 +1,125 @@
 {
-  "day": "2026-12-21",
+  "day": "2026-12-22",
   "topics": {
-    "Agent": 31,
-    "Claude": 12,
-    "MCP": 6,
-    "LLM": 4,
-    "Automation": 2,
-    "Workflow": 2,
+    "Agent": 45,
+    "Claude": 18,
+    "MCP": 10,
+    "LLM": 7,
+    "Automation": 3,
+    "Workflow": 3,
     "SaaS": 1
   },
   "growth": [
     {
-      "title": "0x4m4/hexstrike-ai",
-      "url": "https://github.com/0x4m4/hexstrike-ai",
-      "changes": {
-        "1": 358
-      }
-    },
-    {
       "title": "BitterSecurity/Decepticon",
       "url": "https://github.com/bittersecurity/decepticon",
       "changes": {
-        "1": 570
+        "1": 839
       }
     },
     {
       "title": "fastrepl/anarlog",
       "url": "https://github.com/fastrepl/anarlog",
       "changes": {
-        "1": 757
+        "1": 808
       }
     },
     {
       "title": "google-gemini/gemini-skills",
       "url": "https://github.com/google-gemini/gemini-skills",
       "changes": {
-        "1": 326
+        "1": 168
       }
     },
     {
       "title": "google/GNM",
       "url": "https://github.com/google/gnm",
       "changes": {
-        "1": 1472
+        "1": 2555
       }
     },
     {
       "title": "HiveForensics-AI/knolo-core",
       "url": "https://github.com/hiveforensics-ai/knolo-core",
       "changes": {
-        "1": 406
-      }
-    },
-    {
-      "title": "langbot-app/LangBot",
-      "url": "https://github.com/langbot-app/langbot",
-      "changes": {
-        "1": 273
+        "1": 349
       }
     },
     {
       "title": "Leonxlnx/cinetic",
       "url": "https://github.com/leonxlnx/cinetic",
       "changes": {
-        "1": 1738
+        "1": 2067
       }
     },
     {
       "title": "magnitudedev/magnitude",
       "url": "https://github.com/magnitudedev/magnitude",
       "changes": {
-        "1": 462
+        "1": 503
       }
     },
     {
       "title": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills",
       "changes": {
-        "1": 819
+        "1": 860
       }
     },
     {
       "title": "mksglu/context-mode",
       "url": "https://github.com/mksglu/context-mode",
       "changes": {
-        "1": 380
+        "1": 414
       }
     },
     {
       "title": "NousResearch/hermes-agent",
       "url": "https://github.com/nousresearch/hermes-agent",
       "changes": {
-        "1": 309
+        "1": 339
       }
     },
     {
       "title": "shanraisshan/claude-code-best-practice",
       "url": "https://github.com/shanraisshan/claude-code-best-practice",
       "changes": {
-        "1": 386
+        "1": 402
       }
     },
     {
       "title": "shiyu-coder/Kronos",
       "url": "https://github.com/shiyu-coder/kronos",
       "changes": {
-        "1": 95
+        "1": 67
       }
     },
     {
       "title": "sickn33/agentic-awesome-skills",
       "url": "https://github.com/sickn33/agentic-awesome-skills",
       "changes": {
-        "1": 691
+        "1": 707
       }
     },
     {
-      "title": "stablyai/orca",
-      "url": "https://github.com/stablyai/orca",
+      "title": "1jehuang/jcode",
+      "url": "https://github.com/1jehuang/jcode",
       "changes": {
-        "1": 2605
+        "1": 364
+      }
+    },
+    {
+      "title": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/voicestudio",
+      "changes": {
+        "1": 1753
+      }
+    },
+    {
+      "title": "openhackai/OpenHack",
+      "url": "https://github.com/openhackai/openhack",
+      "changes": {
+        "1": 1192
       }
     }
   ],
