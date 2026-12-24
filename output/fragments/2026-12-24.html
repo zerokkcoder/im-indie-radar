@@ -1,0 +1,23 @@
+<blockquote>
+<p>采集 49 条，入选 1 条（A 1 / B 0 / C 0）。来源与推演分开标注，没有实测的部分不当结论。</p>
+</blockquote>
+<hr/>
+<h3>项目/动态名称：kalil0321/reverse-api-engineer</h3>
+<p><strong>7.00 / 10</strong> · 开发工具 · GitHub Trending · 资料 A（README 原文）</p>
+<ul>
+<li><strong>定位摘要</strong>：Reverse API Engineer 通过浏览器访问目标网站并捕获 HAR 流量，再由配置的模型生成类型化 API 客户端。</li>
+<li><strong>原文摘录</strong>：You give it a website and a goal ("fetch all Apple jobs"). A browser visits the site, either driven by you or by an AI agent. Network traffic is captured to a HAR file.</li>
+<li><strong>来源信号</strong>：Star 8839 · Fork 872 · 开放 issue/PR 8 · 7日提交 100 · 最近推送 2026-12-23T04:26:08Z · 采样提交 100</li>
+<li><strong>工程线索（据原文）</strong>：README 的做法是给出网站和目标，由人工或代理驱动浏览器并捕获 HAR，再让配置的模型读取流量，生成 Python、JavaScript、TypeScript、Go、Java、C#、PHP、Ruby、C 或 PowerShell 客户端。提供 manual、agent、engineer 三种模式：manual 驱动本地 Playwright，agent 使用 Playwright/Chrome MCP 或 agent-browser CLI，engineer 基于已有 HAR 重跑生成；chrome-mcp 不保存 HAR，因此不能用于 engineer 重跑。</li>
+<li><strong>需求线索</strong>：原文面向希望把网站接口转成类型化客户端的开发者，以及 Claude Code、Codex、Cursor、OpenCode 等编码代理；示例场景包括抓取 Apple 招聘页面和 Airbnb 搜索结果。这些场景可能适合需要复用站点接口数据、又不愿手工打开 DevTools 复制 cURL 的自动化流程。</li>
+<li><strong>验证动作</strong>：按 Quick start 执行 reverse-api-engineer，输入“fetch all apple jobs from their careers page”，核查是否生成 ./scripts/apple_jobs_api/ 下的 api_client.py、README.md、example_usage.py。选这个动作是因为仓库当前有 8839 stars、872 forks、8 open issues，且 pushed_at 为 2026-12-23T04:26:08Z，可直接用最小示例核查 README 描述的主路径。</li>
+<li><strong>预计难度</strong>：中</li>
+<li><strong>选题问题</strong>：生成的客户端在登录态或接口变更后，如何判断是否需要重新抓取 HAR？</li>
+<li><strong>原址链接</strong>：<a href="https://github.com/kalil0321/reverse-api-engineer" rel="noopener noreferrer">https://github.com/kalil0321/reverse-api-engineer</a></li>
+</ul>
+<hr/>
+<h2>产品机会与选题</h2>
+<ul>
+<li><strong>用 HAR 流量生成 API 客户端</strong> — 生成的客户端在登录态或接口变更后，如何判断是否需要重新抓取 HAR？
+  验证 · 按 Quick start 执行 reverse-api-engineer，输入“fetch all apple jobs from their careers page”，核查是否生成 ./scripts/apple_jobs_api/ 下的 api_client.py、README.md、example_usage.py。选这个动作是因为仓库当前有 8839 stars、872 forks、8 open issues，且 pushed_at 为 2026-12-23T04:26:08Z，可直接用最小示例核查 README 描述的主路径。</li>
+</ul>

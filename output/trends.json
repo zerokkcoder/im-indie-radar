@@ -1,130 +1,137 @@
 {
-  "day": "2026-12-22",
+  "day": "2026-12-24",
   "topics": {
-    "Agent": 45,
-    "Claude": 18,
-    "MCP": 10,
-    "LLM": 7,
-    "Automation": 3,
-    "Workflow": 3,
-    "SaaS": 1
+    "Agent": 68,
+    "Claude": 29,
+    "LLM": 14,
+    "MCP": 11,
+    "Workflow": 7,
+    "Automation": 5,
+    "SaaS": 2,
+    "RAG": 1
   },
   "growth": [
+    {
+      "title": "0x4m4/hexstrike-ai",
+      "url": "https://github.com/0x4m4/hexstrike-ai",
+      "changes": {
+        "1": 132
+      }
+    },
     {
       "title": "BitterSecurity/Decepticon",
       "url": "https://github.com/bittersecurity/decepticon",
       "changes": {
-        "1": 839
+        "1": 516
       }
     },
     {
       "title": "fastrepl/anarlog",
       "url": "https://github.com/fastrepl/anarlog",
       "changes": {
-        "1": 808
+        "1": 496
       }
     },
     {
       "title": "google-gemini/gemini-skills",
       "url": "https://github.com/google-gemini/gemini-skills",
       "changes": {
-        "1": 168
+        "1": 124
       }
     },
     {
-      "title": "google/GNM",
-      "url": "https://github.com/google/gnm",
+      "title": "HKUDS/Vibe-Trading",
+      "url": "https://github.com/hkuds/vibe-trading",
       "changes": {
-        "1": 2555
-      }
-    },
-    {
-      "title": "HiveForensics-AI/knolo-core",
-      "url": "https://github.com/hiveforensics-ai/knolo-core",
-      "changes": {
-        "1": 349
+        "1": 631
       }
     },
     {
       "title": "Leonxlnx/cinetic",
       "url": "https://github.com/leonxlnx/cinetic",
       "changes": {
-        "1": 2067
-      }
-    },
-    {
-      "title": "magnitudedev/magnitude",
-      "url": "https://github.com/magnitudedev/magnitude",
-      "changes": {
-        "1": 503
+        "1": 1126
       }
     },
     {
       "title": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills",
       "changes": {
-        "1": 860
-      }
-    },
-    {
-      "title": "mksglu/context-mode",
-      "url": "https://github.com/mksglu/context-mode",
-      "changes": {
-        "1": 414
-      }
-    },
-    {
-      "title": "NousResearch/hermes-agent",
-      "url": "https://github.com/nousresearch/hermes-agent",
-      "changes": {
-        "1": 339
+        "1": 776
       }
     },
     {
       "title": "shanraisshan/claude-code-best-practice",
       "url": "https://github.com/shanraisshan/claude-code-best-practice",
       "changes": {
-        "1": 402
-      }
-    },
-    {
-      "title": "shiyu-coder/Kronos",
-      "url": "https://github.com/shiyu-coder/kronos",
-      "changes": {
-        "1": 67
+        "1": 273
       }
     },
     {
       "title": "sickn33/agentic-awesome-skills",
       "url": "https://github.com/sickn33/agentic-awesome-skills",
       "changes": {
-        "1": 707
+        "1": 455
       }
     },
     {
-      "title": "1jehuang/jcode",
-      "url": "https://github.com/1jehuang/jcode",
+      "title": "deepseek-ai/3FS",
+      "url": "https://github.com/deepseek-ai/3fs",
       "changes": {
-        "1": 364
+        "1": 361
       }
     },
     {
-      "title": "debpalash/VoiceStudio",
-      "url": "https://github.com/debpalash/voicestudio",
+      "title": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
       "changes": {
-        "1": 1753
+        "1": 396
       }
     },
     {
-      "title": "openhackai/OpenHack",
-      "url": "https://github.com/openhackai/openhack",
+      "title": "earendil-works/pi",
+      "url": "https://github.com/earendil-works/pi",
       "changes": {
-        "1": 1192
+        "1": 425
+      }
+    },
+    {
+      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "changes": {
+        "1": 1222
+      }
+    },
+    {
+      "title": "NVIDIA/NOCA",
+      "url": "https://github.com/nvidia/noca",
+      "changes": {
+        "1": 2133
       }
     }
   ],
   "multi": [],
   "demands": [
+    {
+      "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+      "url": "https://news.ycombinator.com/item?id=51020354"
+    },
+    {
+      "title": "Ask HN: AI Labs, are there adults in the room?",
+      "url": "https://news.ycombinator.com/item?id=51017485"
+    },
+    {
+      "title": "Ask HN: Are you going to stop using Claude at work?",
+      "url": "https://news.ycombinator.com/item?id=51010756"
+    },
+    {
+      "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+      "url": "https://news.ycombinator.com/item?id=51004044"
+    },
+    {
+      "title": "Ask HN: Where did you move to from Claude Code",
+      "url": "https://news.ycombinator.com/item?id=51002896"
+    },
     {
       "title": "Ask HN: Future of AI?",
       "url": "https://news.ycombinator.com/item?id=50977135"
