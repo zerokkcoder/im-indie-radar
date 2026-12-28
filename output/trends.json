@@ -1,117 +1,178 @@
 {
-  "day": "2026-12-24",
+  "day": "2026-12-28",
   "topics": {
-    "Agent": 68,
-    "Claude": 29,
-    "LLM": 14,
-    "MCP": 11,
+    "Agent": 73,
+    "Claude": 31,
+    "LLM": 17,
+    "MCP": 13,
     "Workflow": 7,
-    "Automation": 5,
-    "SaaS": 2,
-    "RAG": 1
+    "Automation": 4,
+    "RAG": 1,
+    "SaaS": 1
   },
   "growth": [
-    {
-      "title": "0x4m4/hexstrike-ai",
-      "url": "https://github.com/0x4m4/hexstrike-ai",
-      "changes": {
-        "1": 132
-      }
-    },
-    {
-      "title": "BitterSecurity/Decepticon",
-      "url": "https://github.com/bittersecurity/decepticon",
-      "changes": {
-        "1": 516
-      }
-    },
     {
       "title": "fastrepl/anarlog",
       "url": "https://github.com/fastrepl/anarlog",
       "changes": {
-        "1": 496
+        "1": 278,
+        "7": 3072
       }
     },
     {
-      "title": "google-gemini/gemini-skills",
-      "url": "https://github.com/google-gemini/gemini-skills",
+      "title": "google/GNM",
+      "url": "https://github.com/google/gnm",
       "changes": {
-        "1": 124
+        "1": 473,
+        "7": 6170
       }
     },
     {
       "title": "HKUDS/Vibe-Trading",
       "url": "https://github.com/hkuds/vibe-trading",
       "changes": {
-        "1": 631
+        "1": 345
       }
     },
     {
       "title": "Leonxlnx/cinetic",
       "url": "https://github.com/leonxlnx/cinetic",
       "changes": {
-        "1": 1126
-      }
-    },
-    {
-      "title": "mattpocock/skills",
-      "url": "https://github.com/mattpocock/skills",
-      "changes": {
-        "1": 776
-      }
-    },
-    {
-      "title": "shanraisshan/claude-code-best-practice",
-      "url": "https://github.com/shanraisshan/claude-code-best-practice",
-      "changes": {
-        "1": 273
+        "1": 756,
+        "7": 7378
       }
     },
     {
       "title": "sickn33/agentic-awesome-skills",
       "url": "https://github.com/sickn33/agentic-awesome-skills",
       "changes": {
-        "1": 455
+        "1": 266,
+        "7": 2601
+      }
+    },
+    {
+      "title": "openhackai/OpenHack",
+      "url": "https://github.com/openhackai/openhack",
+      "changes": {
+        "7": 3194
       }
     },
     {
       "title": "deepseek-ai/3FS",
       "url": "https://github.com/deepseek-ai/3fs",
       "changes": {
-        "1": 361
+        "1": 95
       }
     },
     {
-      "title": "alibaba/open-code-review",
-      "url": "https://github.com/alibaba/open-code-review",
+      "title": "NVIDIA/garak",
+      "url": "https://github.com/nvidia/garak",
       "changes": {
-        "1": 396
+        "1": 137
       }
     },
     {
-      "title": "earendil-works/pi",
-      "url": "https://github.com/earendil-works/pi",
+      "title": "Jakubantalik/transitions.dev",
+      "url": "https://github.com/jakubantalik/transitions.dev",
       "changes": {
-        "1": 425
+        "1": 200
       }
     },
     {
-      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "title": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
       "changes": {
-        "1": 1222
+        "1": 988
       }
     },
     {
-      "title": "NVIDIA/NOCA",
-      "url": "https://github.com/nvidia/noca",
+      "title": "mlflow/mlflow",
+      "url": "https://github.com/mlflow/mlflow",
       "changes": {
-        "1": 2133
+        "1": 111
+      }
+    },
+    {
+      "title": "google-gemini/demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "changes": {
+        "1": 573
+      }
+    },
+    {
+      "title": "Thysrael/Horizon",
+      "url": "https://github.com/thysrael/horizon",
+      "changes": {
+        "1": 1662
+      }
+    },
+    {
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "changes": {
+        "1": 1220
+      }
+    },
+    {
+      "title": "agegr/pi-web",
+      "url": "https://github.com/agegr/pi-web",
+      "changes": {
+        "1": 261
+      }
+    },
+    {
+      "title": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/mineru",
+      "changes": {
+        "1": 982
+      }
+    },
+    {
+      "title": "sergebulaev/linkedin-skills",
+      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "changes": {
+        "1": 866
       }
     }
   ],
   "multi": [],
   "demands": [
+    {
+      "title": "Ask HN: Google AI CLI/API users, what are you doing to reduce the blast radius?",
+      "url": "https://news.ycombinator.com/item?id=51081334"
+    },
+    {
+      "title": "Ask HN: What does your local LLM setup look like?",
+      "url": "https://news.ycombinator.com/item?id=51081027"
+    },
+    {
+      "title": "Ask HN: Forward AI Deploy Engineer. How to Get Ready?",
+      "url": "https://news.ycombinator.com/item?id=51080572"
+    },
+    {
+      "title": "Ask HN: How Would AI Smell?",
+      "url": "https://news.ycombinator.com/item?id=51069669"
+    },
+    {
+      "title": "Ask HN: How are you hoping to build a business in the AI era?",
+      "url": "https://news.ycombinator.com/item?id=51063812"
+    },
+    {
+      "title": "Ask HN: How to use left over tokens of LLM subscriptions",
+      "url": "https://news.ycombinator.com/item?id=51053043"
+    },
+    {
+      "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+      "url": "https://news.ycombinator.com/item?id=51050528"
+    },
+    {
+      "title": "Ask HN: Tips to distribute AI agent product",
+      "url": "https://news.ycombinator.com/item?id=51045045"
+    },
+    {
+      "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
+      "url": "https://news.ycombinator.com/item?id=51039208"
+    },
     {
       "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
       "url": "https://news.ycombinator.com/item?id=51020354"
@@ -135,26 +196,6 @@
     {
       "title": "Ask HN: Future of AI?",
       "url": "https://news.ycombinator.com/item?id=50977135"
-    },
-    {
-      "title": "Tell HN: Experiment in untokenized models –. looking for volunteers",
-      "url": "https://news.ycombinator.com/item?id=50971546"
-    },
-    {
-      "title": "Ask HN: How do you responsibly submit a paper co-written by AI?",
-      "url": "https://news.ycombinator.com/item?id=50971229"
-    },
-    {
-      "title": "Ask HN: Are we seeing a decline in em-dashes in AI generated text?",
-      "url": "https://news.ycombinator.com/item?id=50970960"
-    },
-    {
-      "title": "Ask HN: How can one help improve open models?",
-      "url": "https://news.ycombinator.com/item?id=50960937"
-    },
-    {
-      "title": "Ask HN: What is the point of LICENCE in the AI age?",
-      "url": "https://news.ycombinator.com/item?id=50954030"
     }
   ]
 }
