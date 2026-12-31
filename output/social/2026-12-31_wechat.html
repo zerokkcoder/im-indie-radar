@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微信公众号发布工作台（莫奈黄定制版）</title>
+</head>
+<body style="margin:0; padding:16px; background-color:#F6F3EC; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
+
+
+    <div style="max-width:650px; margin:0 auto 18px; background:#FAF5E8; border:1px solid #EAD8B1; border-radius:12px; padding:16px;">
+        <div style="font-size:13px; font-weight:bold; color:#7A5210; margin-bottom:10px;">📌 备选爆款标题（点击右侧直接复制纯文本）</div>
+        
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-1" style="font-size:14px; color:#3B3427; font-weight:500;">Firecrawl 提供本地与自托管部署</span>
+            <button onclick="copyPlainText('title-text-1', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+    </div>
+    
+
+<div style="max-width:650px; margin:0 auto; background:#FFFFFF; border:1px solid #EAE2D0; border-radius:12px; padding:16px 20px 26px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid #F0E6CE; padding-bottom:12px; margin-bottom:18px;">
+        <span style="font-size:13px; font-weight:bold; color:#7A5210;">📄 正文预览（适配深色模式）</span>
+        <button id="copy-body-btn" onclick="copyRichBody(this)" style="flex-shrink:0; white-space:nowrap; background:#D49B2A; color:#FFFFFF; border:none; border-radius:6px; padding:7px 14px; font-size:13px; font-weight:bold; cursor:pointer;">✨ 一键复制正文</button>
+    </div>
+
+    <section id="wechat-article-body" style="overflow-wrap: anywhere; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">采集 45 条，入选 1 条（A 1 / B 0 / C 0）。来源与推演分开标注，没有实测的部分不当结论。</p>
+<h3 style="display: block; font-size: 17px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; word-break: break-word;">01 · firecrawl/firecrawl</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">7.05 / 10</strong> · 开发工具 · GitHub Trending · 资料 A（README 原文）</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">定位摘要</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Firecrawl 是一个把 AI agent 连接到网页的知识基础设施仓库，同时包含本地版与自托管服务器的代码。</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">原文摘录</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">One binary on your own machine. Clean Markdown, an MCP server for your agent, and the Firecrawl API on localhost.</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">工程线索（据原文）</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">仓库内同时提供本地与自托管两种形态的代码；它对外提供 Python、Node.js、cURL 与 CLI 四种接入方式，并统一调用 search、scrape、interact 等接口；抓取结果可以输出 Markdown、结构化 JSON 与截图，目的是减少 token 消耗；无 key 模式在 MCP、CLI 与 API 上可用，并按 IP 每日限额，免费账号另附每月额度。</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">需求线索</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">原文中的使用场景包括：让 agent 搜索网页并读取任意页面后继续操作页面；通过 Alexandria 向数据提供方获取公司文件、法院记录、研究论文等并取得源头答案；以及在已有的 MCP、CLI、API 工具链内接入。推断：使用者可能是正在为 agent 补充网页读写能力的开发者，其具体业务场景资料未说明。</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">验证动作</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">在本地执行 README 给出的 npx -y firecrawl-cli@latest scrape https://firecrawl.dev，核对输出是否为干净的 Markdown。选这一步是因为原文明确声明该命令无需注册与 API key；本次没有 signals 可用，无法依据仓库活跃度或星标数来挑选验证动作。</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">预计难度</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">中</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">选题问题</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">本地单二进制与自托管 apps/api 在支持抓取的页面类型上的边界在哪里，资料未说明。</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">原址链接</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;"><a style="color: #875208; text-decoration: underline; word-break: break-all;" href="https://github.com/firecrawl/firecrawl" rel="noopener noreferrer">https://github.com/firecrawl/firecrawl</a></p>
+    </section>
+</div>
+
+<script>
+function copyPlainText(elementId, btn) {
+    const text = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '已复制 ✓';
+        btn.style.background = '#D49B2A';
+        btn.style.color = '#FFF';
+        setTimeout(() => {
+            btn.innerText = orig;
+            btn.style.background = '#FDF3D7';
+            btn.style.color = '#7A5210';
+        }, 1800);
+    });
+}
+
+function copyRichBody(btn) {
+    const container = document.getElementById('wechat-article-body');
+    const range = document.createRange();
+    range.selectNodeContents(container);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try {
+        document.execCommand('copy');
+        selection.removeAllRanges();
+        const orig = btn.innerText;
+        btn.innerText = '已复制，去粘贴 ✓';
+        btn.style.background = '#2E7D32';
+        setTimeout(() => {
+            btn.innerText = orig;
+            btn.style.background = '#D49B2A';
+        }, 2500);
+    } catch (err) {
+        alert('复制失败，请手动选中正文区域复制');
+    }
+}
+</script>
+</body>
+</html>
