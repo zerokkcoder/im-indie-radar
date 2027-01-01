@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微信公众号发布工作台（莫奈黄定制版）</title>
+</head>
+<body style="margin:0; padding:16px; background-color:#F6F3EC; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
+
+
+    <div style="max-width:650px; margin:0 auto 18px; background:#FAF5E8; border:1px solid #EAD8B1; border-radius:12px; padding:16px;">
+        <div style="font-size:13px; font-weight:bold; color:#7A5210; margin-bottom:10px;">📌 备选爆款标题（点击右侧直接复制纯文本）</div>
+        
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#FFFDF9; border:1px solid #EFE2C4; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+            <span id="title-text-1" style="font-size:14px; color:#3B3427; font-weight:500;">Shannon 分析源码并执行真实利用</span>
+            <button onclick="copyPlainText('title-text-1', this)" style="flex-shrink:0; background:#FDF3D7; color:#7A5210; border:1px solid #E2A93B; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer;">复制标题</button>
+        </div>
+    </div>
+    
+
+<div style="max-width:650px; margin:0 auto; background:#FFFFFF; border:1px solid #EAE2D0; border-radius:12px; padding:16px 20px 26px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid #F0E6CE; padding-bottom:12px; margin-bottom:18px;">
+        <span style="font-size:13px; font-weight:bold; color:#7A5210;">📄 正文预览（适配深色模式）</span>
+        <button id="copy-body-btn" onclick="copyRichBody(this)" style="flex-shrink:0; white-space:nowrap; background:#D49B2A; color:#FFFFFF; border:none; border-radius:6px; padding:7px 14px; font-size:13px; font-weight:bold; cursor:pointer;">✨ 一键复制正文</button>
+    </div>
+
+    <section id="wechat-article-body" style="overflow-wrap: anywhere; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">采集 41 条，入选 1 条（A 1 / B 0 / C 0）。来源与推演分开标注，没有实测的部分不当结论。</p>
+<h3 style="display: block; font-size: 17px; font-weight: bold; color: #5C3D0C; background-color: #FDF3D7; border-left: 4px solid #E0A836; padding: 6px 14px; border-radius: 4px; margin: 22px 0 10px; line-height: 1.4; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; word-break: break-word;">01 · KeygraphHQ/shannon</h3>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">7.00 / 10</strong> · 开发工具 · GitHub Trending · 资料 A（README 原文）</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">定位摘要</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Shannon 是可在命令行本地运行的开源自主 AI 渗透测试代理，结合源码分析与实时利用验证 Web 应用和 API 漏洞。</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">原文摘录</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Shannon is an autonomous, AI pentester for web applications and APIs.</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">来源信号</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">Star 56076 · Fork 6621 · 开放 issue/PR 32 · 7日提交 2 · 最近推送 2026-12-30T20:22:47Z · 采样提交 100</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">工程线索（据原文）</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">README 给出的做法是先读源码定位攻击路径，再用浏览器自动化和命令行工具对运行中的应用及 API 执行真实利用，最终只报告带可用 proof-of-concept 的漏洞；运行依赖 Docker worker 与 Node.js 22+，模型走 BYOK，并支持自定义 base URL、针对慢模型端点的扫描调优，以及扫描前检查 OpenAI cyber 访问权限。</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">需求线索</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">原文场景是开发团队持续交付、渗透测试却一年一次，安全团队覆盖不了大量内部应用、API 和快速迭代服务；Shannon 被放在 staging 与发布节奏中做利用验证。可能适合缺少专职安全人力、但仍需在每次构建或发布前检查漏洞的团队。</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">验证动作</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">在本地 Docker 环境按 Quick Start 运行 npx @keygraph/shannon@latest，暂不提供 OpenAI 访问权限，确认是否在扫描开始前报错。该检查在 README 中被明确提及，仓库有 56076 stars、32 open issues，便于对照公开反馈。</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">预计难度</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">中</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">选题问题</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;">接入 CI 后，哪些结果必须人工复核、测试范围由谁界定？</p>
+<h4 style="font-size: 15px; line-height: 1.6; margin: 18px 0 6px; color: #805309;"><strong style="color: #9E5E08; font-weight: 600; background-color: #FEF5D8; padding: 1px 4px; border-radius: 3px;">原址链接</strong></h4>
+<p style="font-size: 15px; color: #3A3327; line-height: 1.72; margin: 0 0 11px; letter-spacing: 0.4px;"><a style="color: #875208; text-decoration: underline; word-break: break-all;" href="https://github.com/KeygraphHQ/shannon" rel="noopener noreferrer">https://github.com/KeygraphHQ/shannon</a></p>
+    </section>
+</div>
+
+<script>
+function copyPlainText(elementId, btn) {
+    const text = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '已复制 ✓';
+        btn.style.background = '#D49B2A';
+        btn.style.color = '#FFF';
+        setTimeout(() => {
+            btn.innerText = orig;
+            btn.style.background = '#FDF3D7';
+            btn.style.color = '#7A5210';
+        }, 1800);
+    });
+}
+
+function copyRichBody(btn) {
+    const container = document.getElementById('wechat-article-body');
+    const range = document.createRange();
+    range.selectNodeContents(container);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try {
+        document.execCommand('copy');
+        selection.removeAllRanges();
+        const orig = btn.innerText;
+        btn.innerText = '已复制，去粘贴 ✓';
+        btn.style.background = '#2E7D32';
+        setTimeout(() => {
+            btn.innerText = orig;
+            btn.style.background = '#D49B2A';
+        }, 2500);
+    } catch (err) {
+        alert('复制失败，请手动选中正文区域复制');
+    }
+}
+</script>
+</body>
+</html>

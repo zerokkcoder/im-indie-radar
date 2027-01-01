@@ -1,11 +1,11 @@
 {
-  "day": "2026-12-31",
+  "day": "2027-01-01",
   "topics": {
-    "Agent": 71,
-    "Claude": 26,
-    "LLM": 15,
-    "MCP": 7,
-    "Workflow": 5,
+    "Agent": 62,
+    "Claude": 27,
+    "LLM": 13,
+    "MCP": 6,
+    "Workflow": 6,
     "Automation": 3,
     "RAG": 1,
     "Crawler": 1
@@ -15,116 +15,97 @@
       "title": "BitterSecurity/Decepticon",
       "url": "https://github.com/bittersecurity/decepticon",
       "changes": {
-        "1": 1625,
-        "7": 9086
+        "1": 974
       }
     },
     {
       "title": "Leonxlnx/cinetic",
       "url": "https://github.com/leonxlnx/cinetic",
       "changes": {
-        "1": 596,
-        "7": 4716
+        "1": 535,
+        "7": 4596
       }
     },
     {
       "title": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills",
       "changes": {
-        "1": 1518,
-        "7": 6286
-      }
-    },
-    {
-      "title": "NousResearch/hermes-agent",
-      "url": "https://github.com/nousresearch/hermes-agent",
-      "changes": {
-        "1": 699
+        "1": 1106
       }
     },
     {
       "title": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "changes": {
-        "1": 844,
-        "7": 8022
-      }
-    },
-    {
-      "title": "NVIDIA/NOCA",
-      "url": "https://github.com/nvidia/noca",
-      "changes": {
-        "1": 424,
-        "7": 3667
+        "1": 666,
+        "7": 7078
       }
     },
     {
       "title": "kalil0321/reverse-api-engineer",
       "url": "https://github.com/kalil0321/reverse-api-engineer",
       "changes": {
-        "1": 692,
-        "7": 7371
+        "1": 1264,
+        "7": 7191
       }
     },
     {
       "title": "Thysrael/Horizon",
       "url": "https://github.com/thysrael/horizon",
       "changes": {
-        "1": 642
+        "1": 368,
+        "7": 7873
       }
     },
     {
       "title": "0x0funky/agent-sprite-forge",
       "url": "https://github.com/0x0funky/agent-sprite-forge",
       "changes": {
-        "1": 1548
+        "1": 1076
       }
     },
     {
       "title": "opendatalab/MinerU",
       "url": "https://github.com/opendatalab/mineru",
       "changes": {
-        "1": 812
+        "1": 776
       }
     },
     {
       "title": "sergebulaev/linkedin-skills",
       "url": "https://github.com/sergebulaev/linkedin-skills",
       "changes": {
-        "1": 198
+        "1": 170
       }
     },
     {
       "title": "Panniantong/Agent-Reach",
       "url": "https://github.com/panniantong/agent-reach",
       "changes": {
-        "1": 831
+        "1": 469
       }
     },
     {
-      "title": "thisnick/agent-wechat",
-      "url": "https://github.com/thisnick/agent-wechat",
+      "title": "anhao/ai-pose-gallery-zh",
+      "url": "https://github.com/anhao/ai-pose-gallery-zh",
       "changes": {
-        "1": 439
+        "1": 329
       }
     },
     {
-      "title": "infiniflow/ragflow",
-      "url": "https://github.com/infiniflow/ragflow",
+      "title": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
       "changes": {
-        "1": 513
-      }
-    },
-    {
-      "title": "pbakaus/impeccable",
-      "url": "https://github.com/pbakaus/impeccable",
-      "changes": {
-        "1": 994
+        "1": 925
       }
     }
   ],
   "multi": [],
   "demands": [
+    {
+      "title": "Ask HN: Good alternatives to Claude?",
+      "url": "https://news.ycombinator.com/item?id=51139409"
+    },
     {
       "title": "Ask HN: What is the end game of AI?",
       "url": "https://news.ycombinator.com/item?id=51108165"
@@ -164,18 +145,6 @@
     {
       "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
       "url": "https://news.ycombinator.com/item?id=51050528"
-    },
-    {
-      "title": "Ask HN: Tips to distribute AI agent product",
-      "url": "https://news.ycombinator.com/item?id=51045045"
-    },
-    {
-      "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
-      "url": "https://news.ycombinator.com/item?id=51039208"
-    },
-    {
-      "title": "Ask HN: Where did you move to from Claude Code",
-      "url": "https://news.ycombinator.com/item?id=51002896"
     }
   ]
 }
